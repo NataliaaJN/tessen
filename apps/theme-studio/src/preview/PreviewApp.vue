@@ -16,7 +16,10 @@ function onMessage(event: MessageEvent): void {
   if (!isApplyMessage(event.data)) return;
   const { css, mode, motion, scene: next } = event.data;
   const style = document.getElementById('studio-theme');
-  if (style) style.textContent = css;
+  // The bundled fonts register as "<name> Variable"; the exported theme names the plain family.
+  if (style) {
+    style.textContent = css.replace(/"(Manrope|Outfit|JetBrains Mono)",/g, '"$1 Variable", "$1",');
+  }
   const root = document.documentElement;
   root.dataset.tessenTheme = mode;
   if (motion === 'full') delete root.dataset.tessenMotion;
