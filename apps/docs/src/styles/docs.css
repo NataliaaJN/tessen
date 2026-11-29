@@ -325,6 +325,14 @@ table.api tbody tr:hover {
   color: var(--x-ink);
   font-weight: 700;
 }
+.chips em {
+  margin-left: 0.25rem;
+  color: var(--x-faint);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
 .filter-search {
   order: -1;
   display: flex;
@@ -1050,6 +1058,9 @@ table.api tbody tr:hover {
 }
 
 /* ---------- Motion ---------- */
+[data-tabs] {
+  scroll-margin-top: 4rem;
+}
 .catalog .motion-stage {
   flex-direction: column;
   gap: 0.75rem;

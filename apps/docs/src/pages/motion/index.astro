@@ -19,13 +19,24 @@ if (missing.length > 0) {
     {motionComponents.length} piezas para tocar. Pasa por una tarjeta para verla en movimiento. Todas respetan «reducir movimiento» del sistema.
   </p>
 
-  <nav class="badges" aria-label="Grupos">
-    {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
-  </nav>
+  <div data-tabs>
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Grupo">
+        <button type="button" data-tab="all" aria-pressed="true">
+          Todos <em>{motionComponents.length}</em>
+        </button>
+        {
+          groups.map((g) => (
+            <button type="button" data-tab={g.id} aria-pressed="false">
+              {g.title} <em>{g.list.length}</em>
+            </button>
+          ))
+        }
+      </div>
+    </div>
 
-  {
-    groups.map((g) => (
-      <section aria-labelledby={g.id}>
+    {groups.map((g) => (
+      <section aria-labelledby={g.id} data-tab-panel={g.id}>
         <h2 id={g.id}>{g.title}</h2>
         <p>{g.lead}</p>
         <ul class="catalog">
@@ -53,6 +64,6 @@ if (missing.length > 0) {
           ))}
         </ul>
       </section>
-    ))
-  }
+    ))}
+  </div>
 </Base>

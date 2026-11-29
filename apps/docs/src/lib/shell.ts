@@ -103,3 +103,29 @@ if (catalog) {
   );
   search?.addEventListener('input', run);
 }
+
+// Motion: one tab per group, plus «Todos». The hash keeps the tab, so it can be linked.
+const tabbed = document.querySelector<HTMLElement>('[data-tabs]');
+if (tabbed) {
+  const tabs = [...tabbed.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  const panels = [...tabbed.querySelectorAll<HTMLElement>('[data-tab-panel]')];
+  const select = (id: string): void => {
+    const next = tabs.some((t) => t.dataset['tab'] === id) ? id : 'all';
+    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset['tab'] === next)));
+    panels.forEach((p) => (p.hidden = next !== 'all' && p.dataset['tabPanel'] !== next));
+  };
+  tabs.forEach((tab) =>
+    tab.addEventListener('click', () => {
+      const id = tab.dataset['tab'] ?? 'all';
+      select(id);
+      history.replaceState(null, '', id === 'all' ? location.pathname + location.search : `#${id}`);
+      // Further down the page, start the new tab from its top.
+      const bar = tab.closest('.filters');
+      if (bar && tabbed.getBoundingClientRect().top < bar.getBoundingClientRect().top) {
+        tabbed.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    }),
+  );
+  addEventListener('hashchange', () => select(location.hash.slice(1)));
+  select(location.hash.slice(1));
+}
