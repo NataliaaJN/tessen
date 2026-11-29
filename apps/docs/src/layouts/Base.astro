@@ -8,7 +8,8 @@ import '../styles/chrome.css';
 import '../styles/docs.css';
 import Icon from '../components/Icon.astro';
 import type { IconName } from '../components/Icon.astro';
-import { byCategory, categoryLabel, components } from '../lib/data';
+import { byCategory, categoryLabel } from '../lib/data';
+import { MOTION, motionComponents, staticComponents } from '../lib/motion';
 
 interface Props {
   title: string;
@@ -45,8 +46,9 @@ const sections: { id: string; label: string; href: string; icon: IconName; count
     label: 'Componentes',
     href: '/components/',
     icon: 'grid',
-    count: components.length,
+    count: staticComponents.length,
   },
+  { id: 'motion', label: 'Motion', href: '/motion/', icon: 'motion', count: motionComponents.length },
   { id: 'get-started', label: 'Empezar', href: '/get-started/', icon: 'bolt' },
   { id: 'tokens', label: 'Tokens', href: '/tokens/', icon: 'layers' },
   { id: 'guidelines', label: 'Guías', href: '/guidelines/', icon: 'book' },
@@ -55,7 +57,9 @@ const tools: { label: string; href: string; icon: IconName }[] = [
   { label: 'Playground', href: '/playground/', icon: 'play' },
   { label: 'Theme Studio', href: '/studio/', icon: 'palette' },
 ];
-const isActive = (id: string) => current === id || (id === 'components' && side);
+/** En la ficha de una pieza se marca su sección. */
+const section = motionComponents.some((c) => c.slug === current) ? MOTION : 'components';
+const isActive = (id: string) => current === id || (side && id === section);
 const trail = crumbs ?? [{ label: title }];
 const surfaces = [
   ['grafito', 'Grafito'],

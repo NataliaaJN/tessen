@@ -1,0 +1,44 @@
+/* RollText: letters roll over to a twin on hover or focus. Contract: @tessen-ui/core rollTextContract. */
+@layer tessen.components {
+  .t-roll-text {
+    position: relative;
+    display: inline-block;
+    line-height: 1.25;
+    cursor: default;
+  }
+  .t-roll-text__letter {
+    display: inline-block;
+    height: 1.25em;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .t-roll-text__reel {
+    display: grid;
+    white-space: pre;
+    transition: translate var(--tessen-motion-duration-slow) cubic-bezier(0.77, 0, 0.175, 1);
+    transition-delay: calc(var(--_i) * 22ms);
+  }
+  .t-roll-text__reel > span {
+    height: 1.25em;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .t-roll-text:hover .t-roll-text__reel,
+    :is(a, button):hover .t-roll-text__reel {
+      translate: 0 -1.25em;
+    }
+  }
+  :is(a, button):focus-visible .t-roll-text__reel {
+    translate: 0 -1.25em;
+  }
+  [data-tessen-motion='reduced'] .t-roll-text__reel,
+  [data-tessen-motion='off'] .t-roll-text__reel {
+    transition: none;
+    translate: 0 0 !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-roll-text__reel {
+      transition: none;
+      translate: 0 0 !important;
+    }
+  }
+}

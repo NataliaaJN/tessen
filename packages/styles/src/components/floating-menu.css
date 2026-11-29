@@ -1,0 +1,67 @@
+/* FloatingMenu: a button that unfolds into a menu card. Contract: @tessen-ui/core floatingMenuContract. */
+@layer tessen.components {
+  .t-floating-menu {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--tessen-space-2);
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-floating-menu__panel {
+    display: grid;
+    gap: var(--tessen-space-1);
+    min-width: 12rem;
+    margin: 0;
+    padding: var(--tessen-space-2);
+    list-style: none;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    clip-path: inset(100% 35% 0 35% round var(--tessen-radius-lg));
+    visibility: hidden;
+    transition:
+      clip-path var(--tessen-motion-duration-slow) cubic-bezier(0.32, 0.72, 0, 1),
+      visibility var(--tessen-motion-duration-slow);
+  }
+  .t-floating-menu[data-open] .t-floating-menu__panel {
+    clip-path: inset(0 0 0 0 round var(--tessen-radius-lg));
+    visibility: visible;
+  }
+  .t-floating-menu__item {
+    inline-size: 100%;
+    padding: var(--tessen-space-2) var(--tessen-space-3);
+    border: 0;
+    border-radius: var(--tessen-radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    opacity: 0;
+    translate: 0 var(--tessen-motion-distance-sm);
+    transition:
+      opacity var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate),
+      translate var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate);
+  }
+  .t-floating-menu[data-open] .t-floating-menu__item {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(80ms + var(--tessen-motion-stagger-step) * var(--_i));
+  }
+  .t-floating-menu__item:hover {
+    background: var(--tessen-color-surface-sunken);
+  }
+  .t-floating-menu__item:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: -2px;
+  }
+  [data-tessen-motion='reduced'] .t-floating-menu__panel {
+    clip-path: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-floating-menu__panel {
+      clip-path: none;
+    }
+  }
+}

@@ -41,7 +41,12 @@ function vueSpelling(status: string): string {
   title={c.name}
   current={c.slug}
   side
-  crumbs={[{ label: 'Componentes', href: '/components/' }, { label: c.name }]}
+  crumbs={[
+    c.category === 'motion'
+      ? { label: 'Motion', href: '/motion/' }
+      : { label: 'Componentes', href: '/components/' },
+    { label: c.name },
+  ]}
   toc={toc}
 >
   <h1>{c.name}</h1>

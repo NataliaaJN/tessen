@@ -219,6 +219,228 @@ export const editorial: Record<string, Editorial> = {
     instead: [['list', 'los elementos tienen un único atributo.']],
     rules: ['Añade siempre un título (caption). Alinea los números a la derecha.'],
   },
+  reveal: {
+    use: 'Presenta un bloque, o sus hijos en cascada, cuando entra en pantalla.',
+    rules: ['Úsalo en contenido que se ve pocas veces, no en listas de trabajo diario.', 'No anides revelados.'],
+  },
+  'text-reveal': {
+    use: 'Hace llegar un titular palabra a palabra.',
+    instead: [['reveal', 'no es un titular corto.']],
+    rules: ['Una vez por vista y en frases cortas.'],
+  },
+  'count-up': {
+    use: 'Cuenta hasta una cifra para mostrar que ha llegado o que ha cambiado.',
+    rules: ['Indica `locale` si la página se renderiza en servidor.', 'No lo uses en tablas ni en cifras que se comparan.'],
+  },
+  'spotlight-card': {
+    use: 'Destaca una superficie con una luz que sigue al puntero.',
+    instead: [['card', 'hay muchas tarjetas o la pantalla es de trabajo.']],
+    rules: ['El efecto es decorativo: nada puede depender de él.'],
+  },
+  'hold-button': {
+    use: 'Confirma una acción delicada manteniendo pulsado.',
+    instead: [
+      ['alert-dialog', 'hay que explicar las consecuencias antes de confirmar.'],
+      ['button', 'la acción se puede deshacer.'],
+    ],
+    rules: ['Di en la etiqueta que hay que mantener pulsado.'],
+  },
+  "highlight": {
+    use: "Marca unas palabras con un trazo que se dibuja al entrar en pantalla.",
+    rules: ["Una marca por frase: si todo destaca, nada destaca."],
+  },
+  "shimmer-text": {
+    use: "Indica que algo se está preparando con un brillo que recorre el texto.",
+    instead: [["spinner","no hay una frase que mostrar."]],
+    rules: ["Quítalo en cuanto termine la espera."],
+  },
+  "text-swap": {
+    use: "Alterna varias palabras en un mismo hueco de una frase.",
+    rules: ["Tres o cuatro palabras. Se detiene al pasar el cursor y con movimiento reducido."],
+  },
+  "typewriter": {
+    use: "Escribe una frase carácter a carácter.",
+    instead: [["text-reveal","es un titular."]],
+    rules: ["Frases cortas y una sola vez por vista."],
+  },
+  "scramble-text": {
+    use: "Descifra un texto corto hasta su forma final.",
+    rules: ["Solo en etiquetas cortas y en contextos expresivos."],
+  },
+  "marquee": {
+    use: "Recorre en bucle una tira de elementos secundarios, con botón de pausa.",
+    rules: ["No pongas en él nada que haya que leer o pulsar a tiempo."],
+  },
+  "magnetic": {
+    use: "Hace que un control se incline hacia el puntero.",
+    rules: ["Reservado a una llamada a la acción aislada, no a barras de herramientas."],
+  },
+  "compare-slider": {
+    use: "Compara dos estados del mismo objeto moviendo una frontera.",
+    rules: ["Ambos lados deben ocupar el mismo espacio."],
+  },
+  "flip-card": {
+    use: "Muestra dos caras de una misma ficha.",
+    rules: ["La cara trasera complementa: lo imprescindible va delante."],
+  },
+  "veil": {
+    use: "Mantiene un contenido velado hasta que se pide verlo.",
+    rules: ["Es un efecto visual, no protege datos: no lo uses para secretos."],
+  },
+  "glide-nav": {
+    use: "Elige entre pocas vistas con un resaltado que viaja hasta la elegida.",
+    instead: [["tabs","cada opción tiene un panel de contenido propio."]],
+    rules: ["Con teclado el cambio es instantáneo, a propósito."],
+  },
+  "dock": {
+    use: "Agrupa herramientas que crecen bajo el puntero.",
+    rules: ["De tres a siete herramientas, cada una con nombre."],
+  },
+  "card-stack": {
+    use: "Apila avisos en una sola ficha y los despliega cuando se necesitan.",
+    instead: [["list","todos deben leerse siempre."]],
+    rules: ["Pon primero el más reciente."],
+  },
+  "morph-island": {
+    use: "Una píldora que se convierte en panel sin cambiar de sitio.",
+    instead: [["popover","el contenido debe flotar sobre la página."]],
+    rules: ["Contenido breve: es una ampliación, no una pantalla."],
+  },
+  "orbit-menu": {
+    use: "Despliega unas pocas acciones alrededor de un botón.",
+    instead: [["dropdown-menu","hay más de seis acciones o necesitan texto."]],
+    rules: ["Entre tres y seis acciones. Deja espacio libre alrededor."],
+  },
+  "sortable-list": {
+    use: "Reordena elementos arrastrando o con botones; cada uno se desliza a su sitio.",
+    rules: ["Guarda el nuevo orden al recibir `reorder`."],
+  },
+  "status-button": {
+    use: "Un botón que cuenta en qué estado está su acción.",
+    instead: [["button","basta con mostrar `loading`."]],
+    rules: ["Vuelve a `idle` unos segundos después de terminar."],
+  },
+  "tactile-button": {
+    use: "Un botón con relieve que se hunde de verdad al pulsarlo.",
+    instead: [["button","la pantalla es de trabajo y hay muchos botones."]],
+    rules: ["Una sola tecla destacada por vista."],
+  },
+  "odometer": {
+    use: "Hace rodar cada cifra hasta el nuevo número.",
+    instead: [["count-up","prefieres ver el número contar."]],
+    rules: ["Indica `locale` si la página se renderiza en servidor."],
+  },
+  "wavy-text": {
+    use: "Una ola recorre las letras de una frase corta.",
+    rules: ["Solo para frases cortas y momentos informales."],
+  },
+  "loader": {
+    use: "Indica una espera sin duración conocida con puntos, barras o una órbita.",
+    instead: [["progress","conoces el porcentaje."],["skeleton","conoces la forma del contenido."]],
+    rules: ["Dale un nombre que diga qué se espera."],
+  },
+  "border-beam": {
+    use: "Una luz recorre el borde de una superficie para señalarla.",
+    rules: ["Una por pantalla: si hay varias, ninguna destaca."],
+  },
+  "foil": {
+    use: "Una superficie iridiscente que cambia con el puntero.",
+    rules: ["Decorativa: reserva el efecto para piezas especiales."],
+  },
+  "signature": {
+    use: "Un trazo SVG que se dibuja a sí mismo.",
+    rules: ["Usa un solo trazo continuo y descríbelo en `label`."],
+  },
+  "progress-ring": {
+    use: "Muestra un porcentaje como un anillo que se rellena.",
+    instead: [["progress","hay espacio para una barra."]],
+    rules: ["Para una sola cifra destacada."],
+  },
+  "burst": {
+    use: "Lanza unas partículas al pulsar su contenido.",
+    rules: ["Para logros poco frecuentes. Mete dentro un botón."],
+  },
+  "knob": {
+    use: "Ajusta un valor girando un mando que encaja en cada muesca.",
+    instead: [["slider","la precisión importa más que el carácter."]],
+    rules: ["Se arrastra en vertical y se maneja con las flechas."],
+  },
+  "card-fan": {
+    use: "Presenta pocas opciones como una mano de cartas.",
+    instead: [["radio-group","es un formulario."]],
+    rules: ["De tres a cinco cartas."],
+  },
+  "drop-zone": {
+    use: "Un destino para archivos que reacciona cuando algo se acerca.",
+    rules: ["Debe poder usarse también sin arrastrar: al pulsar abre el selector."],
+  },
+  "scroll-fade": {
+    use: "Una zona con desplazamiento cuyos bordes se difuminan mientras quede contenido.",
+    rules: ["Nombra la región con `label`."],
+  },
+  "receipt": {
+    use: "Un resguardo que sale de su ranura para confirmar una operación.",
+    instead: [["alert","basta con un mensaje."]],
+    rules: ["Ábrelo cuando la operación haya terminado."],
+  },
+  "text-repel": {
+    use: "Las letras se apartan del puntero.",
+    rules: ["Solo en titulares decorativos."],
+  },
+  "weight-wave": {
+    use: "El grosor de cada letra sigue al puntero.",
+    rules: ["Necesita una fuente variable para verse suave."],
+  },
+  "roll-text": {
+    use: "Las letras ruedan al pasar por encima de un enlace o botón.",
+    rules: ["Una o dos palabras."],
+  },
+  "pointer-trail": {
+    use: "Deja un rastro de marcas detrás del puntero.",
+    rules: ["Decorativo: en portadas, nunca sobre controles."],
+  },
+  "logo-carousel": {
+    use: "Unas pocas casillas se turnan para mostrar muchos nombres.",
+    instead: [["marquee","prefieres un desplazamiento continuo."]],
+    rules: ["Se detiene al pasar el cursor."],
+  },
+  "preloader": {
+    use: "Un telón que cuenta la carga y se levanta al terminar.",
+    instead: [["loader","no conoces el porcentaje."]],
+    rules: ["Solo si la espera es real; nunca la inventes."],
+  },
+  "flip-grid": {
+    use: "Filtra una cuadrícula y lleva cada pieza a su nuevo sitio.",
+    rules: ["Pocos filtros y piezas pequeñas."],
+  },
+  "floating-menu": {
+    use: "Un botón que se despliega en una ficha de opciones.",
+    instead: [["dropdown-menu","necesitas el patrón de menú completo."]],
+    rules: ["Hasta seis opciones."],
+  },
+  "underlay-nav": {
+    use: "La página se aparta para mostrar la navegación que hay debajo.",
+    instead: [["drawer","el menú debe cubrir la página."]],
+    rules: ["Para la navegación principal de pantallas pequeñas."],
+  },
+  "slideshow": {
+    use: "Pasa fichas de una en una con una cortinilla.",
+    instead: [["tabs","cada ficha tiene un nombre que conviene ver."]],
+    rules: ["No avanza sola: manda la persona."],
+  },
+  "split-reveal": {
+    use: "Una cubierta que se parte en dos para descubrir un contenido.",
+    rules: ["Para una revelación puntual, como un lanzamiento."],
+  },
+  "pixel-reveal": {
+    use: "Descubre un contenido bloque a bloque al entrar en pantalla.",
+    instead: [["reveal","quieres algo discreto."]],
+    rules: ["Una vez por vista."],
+  },
+  "radial-gallery": {
+    use: "Una rueda que lleva la pieza elegida arriba.",
+    rules: ["De cuatro a ocho piezas."],
+  },
   tabs: {
     use: 'Cambia entre vistas pares del mismo contexto.',
     instead: [['accordion', 'puede interesar tener varias secciones abiertas a la vez.']],

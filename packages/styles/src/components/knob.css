@@ -1,0 +1,56 @@
+/* Knob: a rotary control that clicks from notch to notch. Contract: @tessen-ui/core knobContract. Overrides: --t-knob-size. */
+@layer tessen.components {
+  .t-knob {
+    --_size: var(--t-knob-size, 5.5rem);
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 16%, transparent);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 35% 30%,
+      var(--tessen-color-surface-overlay),
+      var(--tessen-color-surface-sunken)
+    );
+    box-shadow: 0 0.35rem 0.9rem color-mix(in srgb, black 35%, transparent);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+    font-variant-numeric: tabular-nums;
+    cursor: ns-resize;
+    touch-action: none;
+    user-select: none;
+  }
+  .t-knob:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 3px;
+  }
+  .t-knob__needle {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* A short, slightly springy turn is the click into the notch. */
+    transition: rotate var(--tessen-motion-duration-normal) cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .t-knob__needle::after {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 0.25rem;
+    height: 1rem;
+    margin-left: -0.125rem;
+    border-radius: 999px;
+    background: var(--tessen-color-focus-ring);
+  }
+  [data-tessen-motion='reduced'] .t-knob__needle,
+  [data-tessen-motion='off'] .t-knob__needle {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-knob__needle {
+      transition: none;
+    }
+  }
+}

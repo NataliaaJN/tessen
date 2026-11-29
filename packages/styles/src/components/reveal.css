@@ -1,0 +1,72 @@
+/* Reveal: content enters once it reaches the viewport. Contract: @tessen-ui/core revealContract. Without `data-state` (server, no script) it is simply visible. Overrides: --t-reveal-duration. */
+@layer tessen.components {
+  .t-reveal {
+    --t-reveal-shift: 0 var(--tessen-motion-distance-md);
+    --t-reveal-from-scale: 1;
+    --t-reveal-from-blur: 0px;
+  }
+  .t-reveal[data-effect='fade'] {
+    --t-reveal-shift: 0 0;
+  }
+  .t-reveal[data-effect='scale'] {
+    --t-reveal-shift: 0 0;
+    --t-reveal-from-scale: 0.95;
+  }
+  .t-reveal[data-effect='blur'] {
+    --t-reveal-from-blur: 6px;
+  }
+
+  .t-reveal:not([data-stagger])[data-state='hidden'],
+  .t-reveal[data-stagger][data-state='hidden'] > * {
+    opacity: 0;
+    translate: var(--t-reveal-shift);
+    scale: var(--t-reveal-from-scale);
+    filter: blur(var(--t-reveal-from-blur));
+  }
+  /* Declared on the shown state only: hiding is instant, entering is a retargetable transition. */
+  .t-reveal:not([data-stagger])[data-state='shown'],
+  .t-reveal[data-stagger][data-state='shown'] > * {
+    transition-property: opacity, translate, scale, filter;
+    transition-duration: var(--t-reveal-duration, var(--tessen-motion-duration-slower));
+    transition-timing-function: var(--tessen-motion-easing-decelerate);
+    transition-delay: calc(var(--tessen-motion-stagger-step) * var(--_step, 0));
+  }
+  /* Gaps shrink down the list, so a long group does not feel slow. */
+  .t-reveal[data-stagger] > :nth-child(2) {
+    --_step: 1.4;
+  }
+  .t-reveal[data-stagger] > :nth-child(3) {
+    --_step: 2.6;
+  }
+  .t-reveal[data-stagger] > :nth-child(4) {
+    --_step: 3.6;
+  }
+  .t-reveal[data-stagger] > :nth-child(5) {
+    --_step: 4.4;
+  }
+  .t-reveal[data-stagger] > :nth-child(6) {
+    --_step: 5.1;
+  }
+  .t-reveal[data-stagger] > :nth-child(7) {
+    --_step: 5.7;
+  }
+  .t-reveal[data-stagger] > :nth-child(n + 8) {
+    --_step: 6.2;
+  }
+
+  /* Reduced motion keeps the fade and drops everything that moves. */
+  [data-tessen-motion='reduced'] .t-reveal[data-state='hidden'],
+  [data-tessen-motion='reduced'] .t-reveal[data-state='hidden'] > * {
+    translate: none;
+    scale: none;
+    filter: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-reveal[data-state='hidden'],
+    :root:not([data-tessen-motion-override]) .t-reveal[data-state='hidden'] > * {
+      translate: none;
+      scale: none;
+      filter: none;
+    }
+  }
+}

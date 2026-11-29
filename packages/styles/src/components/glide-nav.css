@@ -1,0 +1,76 @@
+/* GlideNav: a highlight that travels to the chosen item. Contract: @tessen-ui/core glideNavContract. Overrides: --t-glide-nav-radius. */
+@layer tessen.components {
+  .t-glide-nav {
+    --_radius: var(--t-glide-nav-radius, var(--tessen-radius-lg));
+    position: relative;
+    display: inline-flex;
+    max-inline-size: 100%;
+    padding: 0.25rem;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 10%, transparent);
+    border-radius: var(--_radius);
+    background: var(--tessen-color-surface-sunken);
+    font-family: var(--tessen-font-family-sans);
+  }
+  .t-glide-nav__list,
+  .t-glide-nav__overlay {
+    display: flex;
+    gap: 0.125rem;
+  }
+  .t-glide-nav__item {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.125rem;
+    padding-inline: var(--tessen-space-4);
+    border: 0;
+    border-radius: calc(var(--_radius) - 0.25rem);
+    background: none;
+    color: var(--tessen-color-text-secondary);
+    font: inherit;
+    font-size: var(--tessen-font-size-sm);
+    font-weight: var(--tessen-font-weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .t-glide-nav__item:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: -2px;
+  }
+  /* A highlighted copy of the list, clipped to the active item: label and background move as one. */
+  .t-glide-nav__overlay {
+    position: absolute;
+    inset: 0.25rem;
+    pointer-events: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--tessen-motion-duration-slow) cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .t-glide-nav__overlay > .t-glide-nav__item {
+    background: var(--tessen-color-action-primary-default);
+    color: var(--tessen-color-text-on-action);
+  }
+  /* Without script the pressed item still stands out. */
+  .t-glide-nav:not([data-ready]) .t-glide-nav__item[aria-pressed='true'] {
+    background: var(--tessen-color-surface-overlay);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-glide-nav:not([data-ready]) .t-glide-nav__overlay,
+  .t-glide-nav[data-instant] .t-glide-nav__overlay {
+    transition: none;
+  }
+  [data-tessen-motion='reduced'] .t-glide-nav__overlay {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-glide-nav__overlay {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .t-glide-nav__item[aria-pressed='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+    .t-glide-nav__overlay {
+      display: none;
+    }
+  }
+}

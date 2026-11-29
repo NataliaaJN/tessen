@@ -1,0 +1,65 @@
+/* Receipt: a ticket that comes out of its slot when there is something to confirm. Contract: @tessen-ui/core receiptContract. */
+@layer tessen.components {
+  .t-receipt {
+    inline-size: 100%;
+    max-inline-size: 16rem;
+    font-family: var(--tessen-font-family-mono);
+    font-size: var(--tessen-font-size-sm);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-receipt__slot {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tessen-color-text-primary) 25%, transparent);
+  }
+  /* The paper is clipped by its mouth and slides down out of it, like a printer feeding. */
+  .t-receipt__mouth {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-inline: 0.75rem;
+    transition: grid-template-rows 0.9s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .t-receipt[data-open] .t-receipt__mouth {
+    grid-template-rows: 1fr;
+  }
+  .t-receipt__clip {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .t-receipt__paper {
+    flex: none;
+    padding: var(--tessen-space-4) var(--tessen-space-3) var(--tessen-space-6);
+    background: var(--tessen-color-surface-raised);
+    mask: conic-gradient(from -45deg at bottom, #0000, black 1deg 89deg, #0000 90deg) 50% / 0.75rem
+      100%;
+  }
+  .t-receipt__title {
+    margin: 0 0 var(--tessen-space-3);
+    font-weight: var(--tessen-font-weight-medium);
+    text-align: center;
+  }
+  .t-receipt__lines {
+    display: grid;
+    gap: var(--tessen-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .t-receipt__line {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--tessen-space-3);
+  }
+  [data-tessen-motion='reduced'] .t-receipt__mouth,
+  [data-tessen-motion='off'] .t-receipt__mouth {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-receipt__mouth {
+      transition: none;
+    }
+  }
+}

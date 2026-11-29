@@ -1,0 +1,25 @@
+/* TextRepel and WeightWave: letters that answer the pointer. Contracts: @tessen-ui/core textRepelContract, weightWaveContract. */
+@layer tessen.components {
+  .t-text-repel,
+  .t-weight-wave {
+    position: relative;
+    display: inline-block;
+    padding: var(--tessen-space-3);
+    cursor: default;
+  }
+  .t-text-repel__text,
+  .t-weight-wave__text,
+  .t-roll-text__text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .t-text-repel__letter {
+    display: inline-block;
+    white-space: pre;
+    transition: translate var(--tessen-motion-duration-slow) cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+}

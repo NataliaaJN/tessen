@@ -1,0 +1,50 @@
+/* SpotlightCard: a surface lit from where the pointer is. Contract: @tessen-ui/core spotlightCardContract. Overrides: --t-spotlight-card-color, --t-spotlight-card-size, --t-spotlight-card-radius. */
+@layer tessen.components {
+  .t-spotlight-card {
+    --_size: var(--t-spotlight-card-size, 22rem);
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: var(--tessen-space-6);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 10%, transparent);
+    border-radius: var(--t-spotlight-card-radius, var(--tessen-radius-lg));
+    background: var(--tessen-color-surface-raised);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+  }
+  .t-spotlight-card[data-tilt] {
+    transition: transform var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+  /* Moved with `transform` on itself, so pointer moves do not restyle the children. */
+  .t-spotlight-card__light {
+    position: absolute;
+    z-index: -1;
+    top: calc(var(--_size) / -2);
+    left: calc(var(--_size) / -2);
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      var(
+        --t-spotlight-card-color,
+        color-mix(in srgb, var(--tessen-color-focus-ring) 28%, transparent)
+      ),
+      transparent
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--tessen-motion-duration-slow) var(--tessen-motion-easing-standard);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .t-spotlight-card:hover > .t-spotlight-card__light {
+      opacity: 1;
+    }
+  }
+  @media (forced-colors: active) {
+    .t-spotlight-card__light {
+      display: none;
+    }
+  }
+}

@@ -192,7 +192,8 @@ function renderChild(child: SceneChild, ctx: Ctx, depth: number): string[] {
 
 function collectComponents(node: SceneNode, into: Set<string>): void {
   if (/^[A-Z]/.test(node.c)) into.add(node.c);
-  for (const k of node.k ?? []) if (typeof k !== 'string') collectComponents(k, into);
+  for (const k of [...(node.k ?? []), ...Object.values(node.s ?? {}).flat()])
+    if (typeof k !== 'string') collectComponents(k, into);
 }
 
 /** Every component name (React spelling) used by the scene, sorted. */

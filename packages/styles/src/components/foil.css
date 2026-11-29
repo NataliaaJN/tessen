@@ -1,0 +1,43 @@
+/* Foil: an iridescent surface that shifts with the pointer. Contract: @tessen-ui/core foilContract. Overrides: --t-foil-radius. */
+@layer tessen.components {
+  .t-foil {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: var(--tessen-space-6);
+    border-radius: var(--t-foil-radius, var(--tessen-radius-lg));
+    background: var(--tessen-color-surface-raised);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+  }
+  .t-foil__shine {
+    position: absolute;
+    z-index: -1;
+    inset: -60%;
+    background: repeating-linear-gradient(
+      115deg,
+      hsl(190 90% 60% / 0.35) 0%,
+      hsl(265 90% 70% / 0.3) 8%,
+      hsl(330 90% 70% / 0.3) 16%,
+      hsl(45 95% 65% / 0.3) 24%,
+      hsl(160 80% 55% / 0.3) 32%,
+      hsl(190 90% 60% / 0.35) 40%
+    );
+    opacity: 0.55;
+    pointer-events: none;
+    transition:
+      translate var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate),
+      opacity var(--tessen-motion-duration-slow) var(--tessen-motion-easing-standard);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .t-foil:hover > .t-foil__shine {
+      opacity: 1;
+    }
+  }
+  @media (forced-colors: active) {
+    .t-foil__shine {
+      display: none;
+    }
+  }
+}

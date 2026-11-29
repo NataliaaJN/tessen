@@ -51,6 +51,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   overlays: 'Superposiciones',
   overlay: 'Superposiciones',
   media: 'Medios',
+  motion: 'Movimiento',
   input: 'Entradas',
   inputs: 'Entradas',
   utility: 'Utilidades',

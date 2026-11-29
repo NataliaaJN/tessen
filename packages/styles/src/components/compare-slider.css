@@ -1,0 +1,54 @@
+/* CompareSlider: two states of one object split by a handle. Contract: @tessen-ui/core compareSliderContract. Overrides: --t-compare-slider-radius. */
+@layer tessen.components {
+  .t-compare-slider {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--t-compare-slider-radius, var(--tessen-radius-lg));
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+    user-select: none;
+  }
+  .t-compare-slider__before,
+  .t-compare-slider__after {
+    display: grid;
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+  }
+  .t-compare-slider__divider {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 2px;
+    margin-left: -1px;
+    background: var(--tessen-color-focus-ring);
+    pointer-events: none;
+  }
+  .t-compare-slider__divider::after {
+    content: '‹ ›';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    translate: -50% -50%;
+    background: var(--tessen-color-focus-ring);
+    color: var(--tessen-color-surface-raised);
+    white-space: nowrap;
+  }
+  .t-compare-slider__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .t-compare-slider:has(.t-compare-slider__input:focus-visible) {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+}

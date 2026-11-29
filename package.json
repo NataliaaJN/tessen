@@ -11,6 +11,7 @@
   },
   "scripts": {
     "build": "turbo run build",
+    "dev": "turbo run build --filter=./packages/* && pnpm --filter @tessen-ui/docs run dev",
     "test": "turbo run test",
     "lint": "eslint .",
     "format": "prettier --write .",

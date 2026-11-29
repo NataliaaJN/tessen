@@ -29,6 +29,10 @@
     "./contracts/*": {
       "types": "./dist/js/contracts/*.contract.d.ts",
       "import": "./dist/js/contracts/*.contract.js"
+    },
+    "./motion": {
+      "types": "./dist/js/motion.d.ts",
+      "import": "./dist/js/motion.js"
     }
   },
   "files": [

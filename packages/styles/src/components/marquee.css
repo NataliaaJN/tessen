@@ -1,0 +1,84 @@
+/* Marquee: a continuous strip with a pause control. Contract: @tessen-ui/core marqueeContract. Overrides: --t-marquee-gap. */
+@layer tessen.components {
+  .t-marquee {
+    --_gap: var(--t-marquee-gap, var(--tessen-space-4));
+    display: flex;
+    align-items: center;
+    gap: var(--tessen-space-2);
+    max-inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-marquee__viewport {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+  .t-marquee__track {
+    display: flex;
+    inline-size: max-content;
+    animation: t-marquee var(--_time, 20s) linear infinite;
+  }
+  .t-marquee[data-direction='end'] .t-marquee__track {
+    animation-direction: reverse;
+  }
+  .t-marquee__group {
+    display: flex;
+    align-items: center;
+    gap: var(--_gap);
+    padding-inline-end: var(--_gap);
+  }
+  .t-marquee[data-paused] .t-marquee__track {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .t-marquee__viewport:hover > .t-marquee__track {
+      animation-play-state: paused;
+    }
+  }
+  .t-marquee__toggle {
+    flex: none;
+    padding: var(--tessen-space-1) var(--tessen-space-2);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 18%, transparent);
+    border-radius: var(--tessen-radius-md);
+    background: var(--tessen-color-surface-raised);
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-sm);
+    cursor: pointer;
+  }
+  .t-marquee__toggle:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  @keyframes t-marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-marquee__track,
+  [data-tessen-motion='off'] .t-marquee__track {
+    animation: none;
+  }
+  [data-tessen-motion='reduced'] .t-marquee__viewport,
+  [data-tessen-motion='off'] .t-marquee__viewport {
+    overflow-x: auto;
+  }
+  [data-tessen-motion='reduced'] :is(.t-marquee__toggle, .t-marquee__group + .t-marquee__group),
+  [data-tessen-motion='off'] :is(.t-marquee__toggle, .t-marquee__group + .t-marquee__group) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-marquee__track {
+      animation: none;
+    }
+    :root:not([data-tessen-motion-override]) .t-marquee__viewport {
+      overflow-x: auto;
+    }
+    :root:not([data-tessen-motion-override])
+      :is(.t-marquee__toggle, .t-marquee__group + .t-marquee__group) {
+      display: none;
+    }
+  }
+}

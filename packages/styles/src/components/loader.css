@@ -1,0 +1,83 @@
+/* Loader: three ways of saying "wait". Contract: @tessen-ui/core loaderContract. */
+@layer tessen.components {
+  .t-loader {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-block-size: 2rem;
+    color: var(--tessen-color-action-primary-default);
+  }
+  .t-loader__part {
+    display: block;
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    border-radius: 50%;
+    background: currentColor;
+    animation: t-loader-dot 1s ease-in-out infinite;
+    animation-delay: calc(var(--_i) * 140ms);
+  }
+  .t-loader[data-variant='bars'] .t-loader__part {
+    inline-size: 0.3rem;
+    block-size: 1.5rem;
+    border-radius: 999px;
+    animation-name: t-loader-bar;
+  }
+  .t-loader[data-variant='orbit'] {
+    position: relative;
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+  .t-loader[data-variant='orbit'] .t-loader__part {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    animation: t-loader-orbit 1.2s linear infinite;
+    animation-delay: calc(var(--_i) * -400ms);
+  }
+  @keyframes t-loader-dot {
+    0%,
+    100% {
+      opacity: 0.35;
+      translate: 0 0.15rem;
+    }
+    50% {
+      opacity: 1;
+      translate: 0 -0.25rem;
+    }
+  }
+  @keyframes t-loader-bar {
+    0%,
+    100% {
+      scale: 1 0.4;
+    }
+    50% {
+      scale: 1 1;
+    }
+  }
+  @keyframes t-loader-orbit {
+    from {
+      transform: rotate(0turn) translateY(-0.75rem);
+    }
+    to {
+      transform: rotate(1turn) translateY(-0.75rem);
+    }
+  }
+  /* Waiting still needs to read as waiting: reduced motion keeps a gentle pulse. */
+  [data-tessen-motion='reduced'] .t-loader[data-variant] .t-loader__part {
+    animation-name: t-loader-pulse;
+  }
+  [data-tessen-motion='off'] .t-loader__part {
+    animation: none;
+  }
+  @keyframes t-loader-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-loader[data-variant] .t-loader__part {
+      animation-name: t-loader-pulse;
+    }
+  }
+}

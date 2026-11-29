@@ -1,0 +1,55 @@
+/* SortableList: items that keep their identity as they change place. Contract: @tessen-ui/core sortableListContract. */
+@layer tessen.components {
+  .t-sortable-list {
+    display: grid;
+    gap: var(--tessen-space-2);
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-sortable-list__item {
+    display: flex;
+    align-items: center;
+    gap: var(--tessen-space-2);
+    padding: var(--tessen-space-2) var(--tessen-space-3);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 12%, transparent);
+    border-radius: var(--tessen-radius-md);
+    background: var(--tessen-color-surface-raised);
+    cursor: grab;
+    transition:
+      scale var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate),
+      opacity var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate);
+  }
+  .t-sortable-list__item[data-dragging] {
+    scale: 1.02;
+    opacity: 0.6;
+    cursor: grabbing;
+  }
+  .t-sortable-list__label {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .t-sortable-list__move {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tessen-radius-sm);
+    background: var(--tessen-color-surface-sunken);
+    color: inherit;
+    cursor: pointer;
+  }
+  .t-sortable-list__move:disabled {
+    color: var(--tessen-color-text-disabled);
+    cursor: not-allowed;
+  }
+  .t-sortable-list__move:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,54 @@
+/* SplitReveal: a cover that parts in two to show what is behind. Contract: @tessen-ui/core splitRevealContract. */
+@layer tessen.components {
+  .t-split-reveal {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-split-reveal > * {
+    grid-area: 1 / 1;
+  }
+  .t-split-reveal__content {
+    display: grid;
+    place-content: center;
+    min-block-size: 9rem;
+    padding: var(--tessen-space-4);
+  }
+  .t-split-reveal__half {
+    background: var(--tessen-color-surface-overlay);
+    transition: translate 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+    pointer-events: none;
+  }
+  .t-split-reveal__half[data-half='top'] {
+    clip-path: inset(0 0 50% 0);
+  }
+  .t-split-reveal__half[data-half='bottom'] {
+    clip-path: inset(50% 0 0 0);
+  }
+  .t-split-reveal[data-open] .t-split-reveal__half[data-half='top'] {
+    translate: 0 -50%;
+  }
+  .t-split-reveal[data-open] .t-split-reveal__half[data-half='bottom'] {
+    translate: 0 50%;
+  }
+  .t-split-reveal__toggle {
+    z-index: 1;
+    place-self: center;
+  }
+  .t-split-reveal[data-open] .t-split-reveal__toggle {
+    place-self: end;
+    margin: var(--tessen-space-2);
+  }
+  [data-tessen-motion='reduced'] .t-split-reveal__half,
+  [data-tessen-motion='off'] .t-split-reveal__half {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-split-reveal__half {
+      transition: none;
+    }
+  }
+}

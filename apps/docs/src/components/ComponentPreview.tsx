@@ -92,6 +92,7 @@ import {
   createToaster,
 } from '@tessen-ui/react';
 import type { ReactNode } from 'react';
+import { motionPreviews } from './MotionPreview';
 
 const fruit = [
   { value: 'cereza', label: 'Cereza' },
@@ -104,6 +105,7 @@ const toaster = createToaster();
 const block = (label: string) => <div className="pv-block">{label}</div>;
 
 const previews: Record<string, () => ReactNode> = {
+  ...motionPreviews,
   accordion: () => (
     <Accordion defaultValue={['a']} variant="bordered">
       <AccordionItem value="a">
@@ -422,6 +424,9 @@ const previews: Record<string, () => ReactNode> = {
     </IconButton>
   ),
 };
+
+/** Lets the pages fail the build when a component has no sample. */
+export const previewSlugs = Object.keys(previews);
 
 export default function ComponentPreview({ slug }: { slug: string }) {
   return <>{previews[slug]?.() ?? null}</>;
