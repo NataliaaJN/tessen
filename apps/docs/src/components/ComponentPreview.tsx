@@ -52,6 +52,19 @@ import {
   PopoverTitle,
   PopoverTrigger,
   Progress,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+  DrawerTrigger,
+  Rating,
+  SegmentedControl,
+  SegmentedControlItem,
+  Stepper,
+  Tag,
+  Timeline,
+  TimelineItem,
   Radio,
   RadioGroup,
   Select,
@@ -251,8 +264,57 @@ const previews: Record<string, () => ReactNode> = {
       <option value="fr">Francia</option>
     </NativeSelect>
   ),
+  drawer: () => (
+    <Drawer>
+      <DrawerTrigger>
+        Abrir filtros
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerTitle>Filtros</DrawerTitle>
+        <DrawerDescription>Acota los resultados.</DrawerDescription>
+        <DrawerClose>
+          Cerrar
+        </DrawerClose>
+      </DrawerContent>
+    </Drawer>
+  ),
+  rating: () => (
+    <Stack gap="2" align="center">
+      <span>Puntúa tu pedido</span>
+      <Rating aria-label="Puntúa tu pedido" defaultValue={4} size="lg" />
+    </Stack>
+  ),
+  'segmented-control': () => (
+    <SegmentedControl aria-label="Vista" defaultValue="board">
+      <SegmentedControlItem value="list">Lista</SegmentedControlItem>
+      <SegmentedControlItem value="board">Tablero</SegmentedControlItem>
+    </SegmentedControl>
+  ),
+  stepper: () => (
+    <Stepper
+      aria-label="Alta"
+      current={1}
+      steps={[{ title: 'Cuenta' }, { title: 'Perfil' }, { title: 'Fin' }]}
+    />
+  ),
+  tag: () => (
+    <Stack direction="horizontal" gap="2" wrap>
+      <Tag tone="brand">Diseño</Tag>
+      <Tag tone="success">Activo</Tag>
+      <Tag removable removeLabel="Quitar React">
+        React
+      </Tag>
+    </Stack>
+  ),
+  timeline: () => (
+    <Timeline aria-label="Historial" size="sm">
+      <TimelineItem title="Publicado" time="Hoy" tone="success" />
+      <TimelineItem title="Revisado" time="Ayer" tone="brand" />
+      <TimelineItem title="Abierto" time="Lunes" />
+    </Timeline>
+  ),
   pagination: () => (
-    <Pagination aria-label="Resultados" pageCount={9} defaultPage={4} siblings={0} />
+    <Pagination aria-label="Resultados" pageCount={9} defaultPage={4} siblings={0} size="sm" />
   ),
   popover: () => (
     <Popover>

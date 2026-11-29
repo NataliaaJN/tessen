@@ -89,6 +89,39 @@ export const editorial: Record<string, Editorial> = {
     use: 'Separa grupos de contenido de forma visual y semántica.',
     rules: ['Prefiere primero el espaciado; añade un divisor solo cuando la agrupación no sea clara.'],
   },
+  drawer: {
+    use: 'Abre un panel lateral para una tarea secundaria sin perder de vista la página.',
+    instead: [['dialog', 'la tarea es corta y requiere toda la atención.']],
+    rules: ['Incluye siempre un título y una forma visible de cerrar.', 'En pantallas estrechas, prefiere `side="bottom"`.'],
+  },
+  rating: {
+    use: 'Recoge o muestra una valoración en una escala corta.',
+    instead: [['slider', 'la escala es continua o tiene muchos puntos.']],
+    rules: ['Dale un nombre accesible que diga qué se valora. Usa `readOnly` para promedios enteros.'],
+  },
+  'segmented-control': {
+    use: 'Elige entre dos y cinco opciones cortas que deben verse a la vez.',
+    instead: [
+      ['tabs', 'cada opción muestra un panel de contenido propio.'],
+      ['select', 'hay más de cinco opciones.'],
+    ],
+    rules: ['Etiquetas de una palabra. Siempre debe haber una opción elegida.'],
+  },
+  stepper: {
+    use: 'Indica en qué paso de un proceso ordenado está la persona y cuántos quedan.',
+    instead: [['progress', 'solo importa el porcentaje completado.']],
+    rules: ['Entre tres y seis pasos, con títulos cortos. En móvil usa la orientación vertical.'],
+  },
+  tag: {
+    use: 'Representa un atributo o filtro aplicado que la persona puede quitar.',
+    instead: [['badge', 'solo indica un estado o un recuento.']],
+    rules: ['Di qué se quita en `removeLabel`. No dependas solo del color.'],
+  },
+  timeline: {
+    use: 'Cuenta una secuencia de sucesos en orden, como un historial de actividad.',
+    instead: [['stepper', 'son pasos que la persona todavía tiene que completar.']],
+    rules: ['Mantén un solo orden (normalmente lo más reciente arriba).'],
+  },
   'dropdown-menu': {
     use: 'Ofrece una lista de acciones desde un único disparador.',
     instead: [['select', 'la elección fija un valor en un formulario.']],

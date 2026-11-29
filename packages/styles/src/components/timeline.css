@@ -1,0 +1,93 @@
+/* Timeline: events in order along a line. Contract: @tessen-ui/core timelineContract. Overrides: --t-timeline-marker. */
+@layer tessen.components {
+  .t-timeline {
+    --_marker: var(--t-timeline-marker, 0.75rem);
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+
+    &[data-size='md'] {
+      --_gap: var(--tessen-space-5);
+      font-size: var(--tessen-font-size-md);
+    }
+    &[data-size='sm'] {
+      --_gap: var(--tessen-space-3);
+      font-size: var(--tessen-font-size-sm);
+    }
+  }
+
+  .t-timeline__item {
+    position: relative;
+    display: flex;
+    gap: var(--tessen-space-3);
+    padding-block-end: var(--_gap);
+
+    &:last-child {
+      padding-block-end: 0;
+    }
+    &:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      inset-block: calc(0.375em + var(--_marker)) 0;
+      inset-inline-start: calc(var(--_marker) / 2 - 1px);
+      inline-size: 2px;
+      background: var(--tessen-color-action-neutral-default);
+    }
+
+    &[data-tone='neutral'] {
+      --_tone: var(--tessen-color-text-secondary);
+    }
+    &[data-tone='brand'] {
+      --_tone: var(--tessen-color-action-primary-default);
+    }
+    &[data-tone='success'] {
+      --_tone: var(--tessen-color-feedback-success-solid);
+    }
+    &[data-tone='warning'] {
+      --_tone: var(--tessen-color-feedback-warning-solid);
+    }
+    &[data-tone='danger'] {
+      --_tone: var(--tessen-color-action-danger-default);
+    }
+  }
+
+  .t-timeline__marker {
+    box-sizing: border-box;
+    flex: none;
+    inline-size: var(--_marker);
+    block-size: var(--_marker);
+    margin-block-start: 0.3em;
+    border: 2px solid var(--_tone);
+    border-radius: var(--tessen-radius-full);
+    background: color-mix(in srgb, var(--_tone) 30%, transparent);
+  }
+
+  .t-timeline__content {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .t-timeline__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: var(--tessen-space-3);
+  }
+  .t-timeline__title {
+    font-weight: var(--tessen-font-weight-semibold);
+  }
+  .t-timeline__time {
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-xs);
+  }
+  .t-timeline__body {
+    margin-block-start: var(--tessen-space-1);
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-sm);
+    line-height: var(--tessen-font-line-height-normal);
+  }
+}

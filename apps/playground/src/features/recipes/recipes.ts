@@ -13,6 +13,12 @@ import {
   comboboxContract,
   containerContract,
   dialogContract,
+  drawerContract,
+  ratingContract,
+  segmentedControlContract,
+  stepperContract,
+  tagContract,
+  timelineContract,
   dividerContract,
   dropdownMenuContract,
   emptyStateContract,
@@ -573,7 +579,79 @@ const visuallyHidden = defineRecipe({
     ),
 });
 
+// ── Second batch ────────────────────────────────────────────────────────────
+const tag = defineRecipe({
+  contract: tagContract,
+  controls: [text('text', 'Text', 'Design')],
+  build: (s, root) => h('Tag', root, word(s['text'] ?? '')),
+});
+
+const rating = defineRecipe({
+  contract: ratingContract,
+  controls: [num('start', 'Value', 3, { min: 0, max: 5 })],
+  build: (s, root) =>
+    h('Rating', { 'aria-label': 'Quality', ...root, defaultValue: Number(s['start']) }),
+});
+
+const segmentedControl = defineRecipe({
+  contract: segmentedControlContract,
+  build: (_s, root) =>
+    h(
+      'SegmentedControl',
+      { 'aria-label': 'View', defaultValue: 'list', ...root },
+      h('SegmentedControlItem', { value: 'list' }, 'List'),
+      h('SegmentedControlItem', { value: 'board' }, 'Board'),
+    ),
+});
+
+const stepper = defineRecipe({
+  contract: stepperContract,
+  skip: ['steps', 'current'],
+  controls: [num('active', 'Current', 1, { min: 0, max: 3 })],
+  build: (s, root) =>
+    h('Stepper', {
+      'aria-label': 'Sign up',
+      ...root,
+      current: Number(s['active']),
+      steps: [{ title: 'Account' }, { title: 'Profile' }, { title: 'Review' }],
+    }),
+});
+
+const timeline = defineRecipe({
+  contract: timelineContract,
+  build: (_s, root) =>
+    h(
+      'Timeline',
+      { 'aria-label': 'History', ...root },
+      h('TimelineItem', { title: 'Released', time: 'Today', tone: 'success' }, 'Version 1.2'),
+      h('TimelineItem', { title: 'Opened', time: 'Monday' }),
+    ),
+});
+
+const drawer = defineRecipe({
+  contract: drawerContract,
+  build: (s) =>
+    h(
+      'Drawer',
+      {},
+      h('DrawerTrigger', {}, 'Open'),
+      h(
+        'DrawerContent',
+        { side: word(s['side'] ?? 'end'), size: word(s['size'] ?? 'md') },
+        h('DrawerTitle', {}, 'Filters'),
+        h('DrawerDescription', {}, 'Narrow down the results.'),
+        h('DrawerClose', {}, 'Close'),
+      ),
+    ),
+});
+
 export const recipes: Recipe[] = [
+  tag,
+  rating,
+  segmentedControl,
+  stepper,
+  timeline,
+  drawer,
   button,
   buttonGroup,
   iconButton,

@@ -18,6 +18,8 @@ export const VUE_ALIASES = {
  * listed here that is missing is drift and fails `docs:check`.
  */
 export const KNOWN_EXCEPTIONS = {
+  'Drawer.side': 'lives on DrawerContent (the part that is docked)',
+  'Drawer.size': 'lives on DrawerContent (the part that is sized)',
   'Dialog.size': 'lives on DialogContent (the part that is sized)',
   'AlertDialog.size': 'lives on AlertDialogContent (the part that is sized)',
   'Input.placeholder': 'native attribute, forwarded to the <input> (attribute passthrough)',
