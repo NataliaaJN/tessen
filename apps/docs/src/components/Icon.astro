@@ -1,0 +1,47 @@
+---
+// Iconos del cromo de la documentación: salen del set propio (@tessen-ui/icons).
+import { iconBody } from '../lib/icons';
+
+/** Nombre corto usado en el cromo -> nombre del icono en el set. */
+const names = {
+  home: 'home',
+  grid: 'grid',
+  layers: 'layers',
+  book: 'book',
+  bolt: 'bolt',
+  motion: 'motion',
+  play: 'play',
+  palette: 'palette',
+  sliders: 'sliders',
+  search: 'search',
+  mode: 'mode',
+  menu: 'menu',
+  arrow: 'arrow-up-right',
+  code: 'code',
+  chevron: 'chevron-right',
+  close: 'x',
+  inspect: 'inspect',
+  shapes: 'shapes',
+} as const;
+
+export type IconName = keyof typeof names;
+interface Props {
+  name: IconName;
+  size?: number;
+}
+const { name, size = 18 } = Astro.props;
+---
+
+<svg
+  class="i"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={iconBody(names[name])}
+/>

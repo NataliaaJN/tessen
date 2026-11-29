@@ -1,0 +1,79 @@
+/* FlipGrid: a filtered grid whose pieces travel to their new place. Contract: @tessen-ui/core flipGridContract. */
+@layer tessen.components {
+  .t-flip-grid {
+    display: grid;
+    gap: var(--tessen-space-3);
+    align-content: start;
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-flip-grid__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tessen-space-2);
+  }
+  .t-flip-grid__filter,
+  .t-flip-grid__columns {
+    padding: var(--tessen-space-1) var(--tessen-space-3);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 18%, transparent);
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-sm);
+    cursor: pointer;
+  }
+  .t-flip-grid__filter[aria-pressed='true'],
+  .t-flip-grid__columns[aria-pressed='true'] {
+    border-color: transparent;
+    background: var(--tessen-color-action-primary-default);
+    color: var(--tessen-color-text-on-action);
+  }
+  .t-flip-grid__filter:focus-visible,
+  .t-flip-grid__columns:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  /* Hides the part of the list that has no room yet, instead of overflowing the page. */
+  .t-flip-grid__stage {
+    overflow: clip;
+  }
+  .t-flip-grid__list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+    gap: var(--tessen-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    align-content: start;
+  }
+  .t-flip-grid__list[data-columns] {
+    grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+  }
+  .t-flip-grid__list[data-columns] > .t-flip-grid__item {
+    aspect-ratio: 1;
+    min-height: 0;
+  }
+  .t-flip-grid__item {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--tessen-space-1);
+    min-height: 4.5rem;
+    border-radius: var(--tessen-radius-md);
+    background: var(--tessen-color-surface-raised);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 12%, transparent);
+    font-size: var(--tessen-font-size-sm);
+    transform-origin: 0 0;
+  }
+  /* The hidden copy of a piece on its way out. */
+  .t-flip-grid__list > .t-flip-grid__item[data-leaving] {
+    position: absolute;
+    box-sizing: border-box;
+    min-height: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+}

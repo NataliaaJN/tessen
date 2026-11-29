@@ -1,0 +1,80 @@
+/* PrismViews: several views as the faces of one turning object. Contract: @tessen-ui/core prismViewsContract. Overrides: --t-prism-views-height, --t-prism-views-width. */
+@layer tessen.components {
+  .t-prism-views {
+    --_width: var(--t-prism-views-width, 11rem);
+    --_radius: calc(var(--_width) * var(--_depth));
+    display: grid;
+    justify-items: center;
+    gap: var(--tessen-space-4);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-prism-views__stage {
+    inline-size: var(--_width);
+    block-size: var(--t-prism-views-height, 7.5rem);
+    perspective: 850px;
+  }
+  .t-prism-views__prism {
+    display: grid;
+    block-size: 100%;
+    transform-style: preserve-3d;
+    transform: translateZ(calc(var(--_radius) * -1)) rotateY(var(--_turn));
+    transition: transform 0.9s cubic-bezier(0.2, 0.85, 0.15, 1);
+  }
+  .t-prism-views__face {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: center;
+    box-sizing: border-box;
+    padding: var(--tessen-space-3) var(--tessen-space-4);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    backface-visibility: hidden;
+    transform: rotateY(var(--_angle)) translateZ(var(--_radius));
+  }
+  .t-prism-views__title,
+  .t-prism-views__description {
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-sm);
+  }
+  .t-prism-views__stat {
+    font-size: 2rem;
+    font-weight: var(--tessen-font-weight-medium);
+    line-height: 1.2;
+  }
+  .t-prism-views__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--tessen-space-1);
+  }
+  .t-prism-views__tab {
+    padding: var(--tessen-space-1) var(--tessen-space-3);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-sm);
+    cursor: pointer;
+  }
+  .t-prism-views__tab[aria-pressed='true'] {
+    border-color: color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    background: var(--tessen-color-surface-raised);
+  }
+  .t-prism-views__tab:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  [data-tessen-motion='reduced'] .t-prism-views__prism,
+  [data-tessen-motion='off'] .t-prism-views__prism {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-prism-views__prism {
+      transition: none;
+    }
+  }
+}

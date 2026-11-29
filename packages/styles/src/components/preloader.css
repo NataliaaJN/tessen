@@ -1,0 +1,49 @@
+/* Preloader: a curtain that counts and lifts when the content is ready. Contract: @tessen-ui/core preloaderContract. */
+@layer tessen.components {
+  .t-preloader {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--tessen-radius-lg);
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-preloader__content,
+  .t-preloader__curtain {
+    grid-area: 1 / 1;
+    min-block-size: 9rem;
+  }
+  .t-preloader__curtain {
+    display: grid;
+    place-content: end;
+    justify-items: end;
+    padding: var(--tessen-space-4);
+    background: var(--tessen-color-surface-overlay);
+    font-size: 2.5rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--tessen-font-weight-medium);
+    transition:
+      translate 0.7s cubic-bezier(0.77, 0, 0.175, 1),
+      visibility 0.7s;
+  }
+  .t-preloader__bar {
+    justify-self: stretch;
+    height: 2px;
+    min-width: 12rem;
+    background: var(--tessen-color-action-primary-default);
+    transform-origin: left;
+    transition: scale var(--tessen-motion-duration-normal) linear;
+  }
+  .t-preloader[data-done] .t-preloader__curtain {
+    translate: 0 -101%;
+    visibility: hidden;
+  }
+  [data-tessen-motion='reduced'] .t-preloader__curtain,
+  [data-tessen-motion='off'] .t-preloader__curtain {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-preloader__curtain {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+/* Typewriter: text typed out with a caret. Contract: @tessen-ui/core typewriterContract. */
+@layer tessen.components {
+  .t-typewriter {
+    position: relative;
+    display: inline-grid;
+  }
+  /* The invisible full text reserves the final size, so typing never moves the page. */
+  .t-typewriter__ghost,
+  .t-typewriter__typed {
+    grid-area: 1 / 1;
+  }
+  .t-typewriter__ghost {
+    visibility: hidden;
+  }
+  .t-typewriter__typed::after {
+    content: '';
+    display: inline-block;
+    inline-size: 0.08em;
+    block-size: 1em;
+    margin-inline-start: 0.08em;
+    vertical-align: -0.12em;
+    background: currentColor;
+    animation: t-caret 1s steps(1) infinite;
+  }
+  @keyframes t-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-typewriter__typed::after,
+  [data-tessen-motion='off'] .t-typewriter__typed::after {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-typewriter__typed::after {
+      animation: none;
+    }
+  }
+}

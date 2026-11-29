@@ -1,0 +1,48 @@
+/* LogoCarousel: a few slots that take turns showing many names. Contract: @tessen-ui/core logoCarouselContract. */
+@layer tessen.components {
+  .t-logo-carousel {
+    display: grid;
+    grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+    gap: var(--tessen-space-3);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-logo-carousel__text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .t-logo-carousel__column {
+    display: grid;
+    min-height: 4rem;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 10%, transparent);
+    border-radius: var(--tessen-radius-md);
+  }
+  .t-logo-carousel__item {
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+    padding-inline: var(--tessen-space-2);
+    font-weight: var(--tessen-font-weight-medium);
+    opacity: 0;
+    translate: 0 60%;
+    filter: blur(6px);
+    transition-property: opacity, translate, filter;
+    transition-duration: var(--tessen-motion-duration-slower);
+    transition-timing-function: var(--tessen-motion-easing-decelerate);
+    transition-delay: calc(var(--_column) * 90ms);
+  }
+  .t-logo-carousel__item[data-state='past'] {
+    translate: 0 -60%;
+  }
+  .t-logo-carousel__item[data-state='active'] {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}

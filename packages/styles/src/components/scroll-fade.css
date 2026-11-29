@@ -1,0 +1,28 @@
+/* ScrollFade: a scroll box whose edges fade while there is more to see. Contract: @tessen-ui/core scrollFadeContract. Overrides: --t-scroll-fade-height. */
+@layer tessen.components {
+  .t-scroll-fade {
+    --_top: 0rem;
+    --_bottom: 0rem;
+    box-sizing: border-box;
+    max-block-size: var(--t-scroll-fade-height, 12rem);
+    overflow-y: auto;
+    mask-image: linear-gradient(
+      transparent,
+      black var(--_top),
+      black calc(100% - var(--_bottom)),
+      transparent
+    );
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-scroll-fade[data-fade-start] {
+    --_top: 2.5rem;
+  }
+  .t-scroll-fade[data-fade-end] {
+    --_bottom: 2.5rem;
+  }
+  .t-scroll-fade:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+}

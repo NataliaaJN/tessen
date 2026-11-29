@@ -1,0 +1,25 @@
+/* PointerTrail: marks left behind the pointer. Contract: @tessen-ui/core pointerTrailContract. */
+@layer tessen.components {
+  .t-pointer-trail {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-block-size: 10rem;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 12%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+  }
+  .t-pointer-trail__layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .t-pointer-trail__mark {
+    position: absolute;
+    font-size: 1.75rem;
+    transform: translate(-50%, -50%);
+  }
+}

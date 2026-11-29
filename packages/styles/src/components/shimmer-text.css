@@ -1,0 +1,44 @@
+/* ShimmerText: a light passing over text, for work in progress. Contract: @tessen-ui/core shimmerTextContract. Overrides: --t-shimmer-text-duration. */
+@layer tessen.components {
+  .t-shimmer-text {
+    display: inline-block;
+    background: linear-gradient(
+      100deg,
+      var(--tessen-color-text-secondary) 40%,
+      var(--tessen-color-text-primary) 50%,
+      var(--tessen-color-text-secondary) 60%
+    );
+    background-size: 250% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: t-shimmer var(--t-shimmer-text-duration, 2.2s) linear infinite;
+  }
+  .t-shimmer-text[data-paused] {
+    animation-play-state: paused;
+  }
+  @keyframes t-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-shimmer-text,
+  [data-tessen-motion='off'] .t-shimmer-text {
+    animation: none;
+    color: var(--tessen-color-text-secondary);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-shimmer-text {
+      animation: none;
+      color: var(--tessen-color-text-secondary);
+    }
+  }
+  @media (forced-colors: active) {
+    .t-shimmer-text {
+      background: none;
+      color: CanvasText;
+    }
+  }
+}

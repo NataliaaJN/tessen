@@ -1,0 +1,85 @@
+/* ApprovalStamp: a review closed with a stamp that lands with weight. Contract: @tessen-ui/core approvalStampContract. Overrides: --t-approval-stamp-color. */
+@layer tessen.components {
+  .t-approval-stamp {
+    display: grid;
+    justify-items: center;
+    gap: var(--tessen-space-3);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-approval-stamp__document {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--tessen-space-2);
+    box-sizing: border-box;
+    inline-size: min(100%, 12rem);
+    min-block-size: 8rem;
+    padding: var(--tessen-space-4);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-md);
+    background: var(--tessen-color-surface-raised);
+  }
+  .t-approval-stamp[data-approved] .t-approval-stamp__document {
+    animation: t-approval-stamp-hit 0.35s var(--tessen-motion-easing-decelerate) 0.18s;
+  }
+  /* The paper gives under the blow. */
+  @keyframes t-approval-stamp-hit {
+    35% {
+      scale: 0.97;
+      translate: 0 0.15rem;
+    }
+  }
+  .t-approval-stamp__title {
+    font-size: var(--tessen-font-size-lg);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-approval-stamp__description {
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-sm);
+  }
+  .t-approval-stamp__lines {
+    block-size: 1.6rem;
+    background: repeating-linear-gradient(
+      color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent) 0 2px,
+      transparent 2px 0.6rem
+    );
+    inline-size: 70%;
+  }
+  .t-approval-stamp__seal {
+    position: absolute;
+    inset-block-end: -0.5rem;
+    inset-inline-end: -0.75rem;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    inline-size: 4.25rem;
+    block-size: 4.25rem;
+    border: 3px double var(--t-approval-stamp-color, var(--tessen-color-action-primary-default));
+    border-radius: 50%;
+    color: var(--t-approval-stamp-color, var(--tessen-color-action-primary-default));
+    font-size: 0.65rem;
+    font-weight: var(--tessen-font-weight-medium);
+    text-transform: uppercase;
+    rotate: -14deg;
+    animation: t-approval-stamp-drop 0.55s cubic-bezier(0.3, 1.45, 0.5, 1) backwards;
+  }
+  @keyframes t-approval-stamp-drop {
+    from {
+      opacity: 0;
+      scale: 2.2;
+      rotate: -40deg;
+    }
+  }
+  [data-tessen-motion='reduced'] :is(.t-approval-stamp__seal, .t-approval-stamp__document),
+  [data-tessen-motion='off'] :is(.t-approval-stamp__seal, .t-approval-stamp__document) {
+    animation: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override])
+      :is(.t-approval-stamp__seal, .t-approval-stamp__document) {
+      animation: none !important;
+    }
+  }
+}

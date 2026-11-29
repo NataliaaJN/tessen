@@ -1,0 +1,69 @@
+/* CardFan: a hand of cards that opens and lifts the chosen one. Contract: @tessen-ui/core cardFanContract. */
+@layer tessen.components {
+  .t-card-fan {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-block-size: 10rem;
+    padding: var(--tessen-space-6) var(--tessen-space-4) var(--tessen-space-3);
+    font-family: var(--tessen-font-family-sans);
+  }
+  .t-card-fan__card {
+    --_lift: 0rem;
+    --_spread: 0.55;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--tessen-space-2);
+    inline-size: 5rem;
+    block-size: 7rem;
+    margin-inline: -1.1rem;
+    padding: var(--tessen-space-2);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 16%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    box-shadow: 0 0.25rem 0.75rem color-mix(in srgb, black 30%, transparent);
+    color: var(--tessen-color-text-primary);
+    font: inherit;
+    font-size: var(--tessen-font-size-sm);
+    cursor: pointer;
+    transform-origin: 50% 160%;
+    rotate: calc(var(--_offset) * var(--_spread) * 9deg);
+    translate: 0 var(--_lift);
+    transition:
+      rotate var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate),
+      translate var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate);
+  }
+  .t-card-fan:hover .t-card-fan__card,
+  .t-card-fan:focus-within .t-card-fan__card {
+    --_spread: 1;
+  }
+  .t-card-fan__card[aria-pressed='true'] {
+    --_lift: -1.25rem;
+    border-color: var(--tessen-color-focus-ring);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .t-card-fan__card:hover {
+      --_lift: -0.75rem;
+    }
+    .t-card-fan__card[aria-pressed='true']:hover {
+      --_lift: -1.5rem;
+    }
+  }
+  .t-card-fan__card:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-card-fan__icon {
+    font-size: 1.75rem;
+  }
+  [data-tessen-motion='reduced'] .t-card-fan__card {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-card-fan__card {
+      transition: none;
+    }
+  }
+}

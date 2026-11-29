@@ -1,0 +1,41 @@
+{
+  "name": "@tessen-ui/docs",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Tessen documentation site (Astro). Runs locally only: no hosting, no deploy (ADR 0014).",
+  "type": "module",
+  "scripts": {
+    "generate": "pnpm --filter @tessen-ui/docs-gen run generate",
+    "dev": "pnpm generate && pnpm --filter @tessen-ui/theme-studio --filter @tessen-ui/playground run build && astro dev",
+    "build": "pnpm generate && astro build && node scripts/copy-apps.mjs",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "@astrojs/vue": "7.1.6",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/outfit": "^5.3.0",
+    "@tessen-ui/icons": "workspace:*",
+    "@tessen-ui/react": "workspace:*",
+    "@tessen-ui/styles": "workspace:*",
+    "@tessen-ui/theme": "workspace:*",
+    "@tessen-ui/tokens": "workspace:*",
+    "@tessen-ui/vue": "workspace:*",
+    "astro": "^7.4.13",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tessen-ui/docs-gen": "workspace:*",
+    "@tessen-ui/playground": "workspace:*",
+    "@tessen-ui/theme-studio": "workspace:*",
+    "@tessen-ui/tsconfig": "workspace:*",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:"
+  }
+}

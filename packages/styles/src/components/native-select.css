@@ -1,0 +1,131 @@
+/* NativeSelect: a styled native <select>. Contract: @tessen-ui/core nativeSelectContract. Overrides: --t-native-select-radius. */
+@layer tessen.components {
+  .t-native-select {
+    --_border: var(--tessen-color-input-border);
+
+    position: relative;
+    display: inline-flex;
+    inline-size: 100%;
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+
+    &[data-size='sm'] {
+      --_height: var(--tessen-size-control-sm);
+      --_font-size: var(--tessen-font-size-sm);
+    }
+    &[data-size='md'] {
+      --_height: var(--tessen-size-control-md);
+      --_font-size: var(--tessen-font-size-md);
+    }
+    &[data-size='lg'] {
+      --_height: var(--tessen-size-control-lg);
+      --_font-size: var(--tessen-font-size-lg);
+    }
+    &[data-invalid] {
+      --_border: var(--tessen-color-input-border-invalid);
+    }
+
+    /* The chevron is drawn here so the native arrow can be hidden consistently. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: var(--tessen-space-3);
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid currentColor;
+      border-block-end: 2px solid currentColor;
+      transform: translateY(-70%) rotate(45deg);
+      pointer-events: none;
+    }
+  }
+
+  .t-native-select__control {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: var(--_height);
+    padding-inline: var(--tessen-space-3) var(--tessen-space-8);
+    border: 1px solid var(--_border);
+    border-radius: var(--t-native-select-radius, var(--tessen-radius-md));
+    appearance: none;
+    background: var(--tessen-color-input-background);
+    color: inherit;
+    font: inherit;
+    font-size: var(--_font-size);
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        border-color: var(--tessen-color-input-border-hover);
+      }
+    }
+    &:focus-visible {
+      border-color: var(--tessen-color-border-focus);
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+      outline-offset: calc(var(--tessen-focus-ring-offset) * -1);
+    }
+    &:disabled {
+      background: var(--tessen-color-surface-sunken);
+      color: var(--tessen-color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /*
+   * Progressive enhancement: with a mouse, browsers that support customizable selects draw the
+   * list with Tessen styles. Touch devices and other browsers keep the system picker.
+   */
+  @supports (appearance: base-select) {
+    @media (hover: hover) and (pointer: fine) {
+      .t-native-select__control,
+      .t-native-select__control::picker(select) {
+        appearance: base-select;
+      }
+      .t-native-select__control {
+        display: flex;
+        align-items: center;
+        min-block-size: var(--_height);
+      }
+      /* The wrapper already draws the chevron. */
+      .t-native-select__control::picker-icon {
+        display: none;
+      }
+      .t-native-select__control::picker(select) {
+        box-sizing: border-box;
+        min-inline-size: anchor-size(width);
+        max-block-size: 18rem;
+        margin-block: var(--tessen-space-1);
+        padding: var(--tessen-space-1);
+        border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 12%, transparent);
+        border-radius: var(--tessen-radius-lg);
+        background: var(--tessen-color-surface-overlay);
+        box-shadow: var(--tessen-elevation-overlay);
+      }
+      .t-native-select__control option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--tessen-space-2);
+        min-block-size: 0;
+        padding: var(--tessen-space-2) var(--tessen-space-3);
+        border-radius: var(--tessen-radius-sm);
+        outline: none;
+        background: transparent;
+        color: var(--tessen-color-text-primary);
+        font-size: var(--tessen-font-size-md);
+        cursor: pointer;
+      }
+      .t-native-select__control option:is(:hover, :focus-visible):not(:disabled) {
+        background: var(--tessen-color-action-primary-subtle);
+      }
+      .t-native-select__control option:disabled {
+        color: var(--tessen-color-text-disabled);
+        cursor: not-allowed;
+      }
+      .t-native-select__control option::checkmark {
+        order: 1;
+        color: var(--tessen-color-action-primary-default);
+      }
+    }
+  }
+}

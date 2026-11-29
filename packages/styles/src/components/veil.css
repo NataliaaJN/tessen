@@ -1,0 +1,25 @@
+/* Veil: content kept blurred until asked for. Visual only, not a security measure. Contract: @tessen-ui/core veilContract. */
+@layer tessen.components {
+  .t-veil {
+    display: grid;
+    gap: var(--tessen-space-2);
+    justify-items: start;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-veil__content {
+    justify-self: stretch;
+    filter: blur(9px);
+    opacity: 0.6;
+    user-select: none;
+    transition:
+      filter var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate),
+      opacity var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate);
+  }
+  .t-veil[data-revealed] .t-veil__content {
+    filter: blur(0);
+    opacity: 1;
+    user-select: auto;
+    transition-duration: var(--tessen-motion-duration-slower);
+  }
+}

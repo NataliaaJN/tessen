@@ -1,0 +1,94 @@
+/* Tree. Contract: @tessen-ui/core treeContract. Overrides: --t-tree-indent. */
+@layer tessen.components {
+  .t-tree,
+  .t-tree__group {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .t-tree {
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+
+    &[data-size='sm'] {
+      --_row: 1.75rem;
+      font-size: var(--tessen-font-size-sm);
+    }
+    &[data-size='md'] {
+      --_row: 2.25rem;
+      font-size: var(--tessen-font-size-md);
+    }
+  }
+  .t-tree__item {
+    outline: none;
+  }
+  .t-tree__row {
+    display: flex;
+    align-items: center;
+    gap: var(--tessen-space-2);
+    min-block-size: var(--_row);
+    padding-inline: calc(
+        var(--tessen-space-2) + (var(--_level) - 1) * var(--t-tree-indent, 1.25rem)
+      )
+      var(--tessen-space-2);
+    border-radius: var(--tessen-radius-sm);
+    cursor: pointer;
+    user-select: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--tessen-color-surface-sunken);
+      }
+    }
+  }
+  .t-tree__item:focus-visible > .t-tree__row {
+    outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+    outline-offset: calc(var(--tessen-focus-ring-offset) * -1);
+  }
+  .t-tree__item[aria-selected='true'] > .t-tree__row {
+    background: var(--tessen-color-action-primary-subtle);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-tree__item[aria-disabled='true'] > .t-tree__row {
+    color: var(--tessen-color-text-disabled);
+    cursor: not-allowed;
+  }
+  .t-tree__toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1rem;
+    block-size: 1rem;
+
+    &::before {
+      content: '';
+      inline-size: 0.375rem;
+      block-size: 0.375rem;
+      border-inline-end: 2px solid currentColor;
+      border-block-end: 2px solid currentColor;
+      transform: rotate(-45deg);
+      transition: transform var(--tessen-motion-duration-fast) var(--tessen-motion-easing-standard);
+    }
+    &[data-leaf]::before {
+      content: none;
+    }
+  }
+  .t-tree__item:dir(rtl) > .t-tree__row > .t-tree__toggle::before {
+    transform: rotate(135deg);
+  }
+  .t-tree__item[aria-expanded='true'] > .t-tree__row > .t-tree__toggle::before {
+    transform: rotate(45deg);
+  }
+
+  @media (forced-colors: active) {
+    .t-tree__item[aria-selected='true'] > .t-tree__row {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .t-tree__toggle::before {
+      transition: none;
+    }
+  }
+}

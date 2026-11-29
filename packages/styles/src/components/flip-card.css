@@ -1,0 +1,62 @@
+/* FlipCard: two faces of one card. Contract: @tessen-ui/core flipCardContract. Overrides: --t-flip-card-radius. */
+@layer tessen.components {
+  .t-flip-card {
+    display: grid;
+    gap: var(--tessen-space-2);
+    justify-items: start;
+    perspective: 60rem;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-flip-card__inner {
+    display: grid;
+    justify-self: stretch;
+    transform-style: preserve-3d;
+    transition: rotate var(--tessen-motion-duration-slower) cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .t-flip-card[data-axis='y'][data-flipped] .t-flip-card__inner {
+    rotate: y 180deg;
+  }
+  .t-flip-card[data-axis='x'][data-flipped] .t-flip-card__inner {
+    rotate: x 180deg;
+  }
+  .t-flip-card__face {
+    grid-area: 1 / 1;
+    padding: var(--tessen-space-6);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 12%, transparent);
+    border-radius: var(--t-flip-card-radius, var(--tessen-radius-lg));
+    background: var(--tessen-color-surface-raised);
+    backface-visibility: hidden;
+  }
+  .t-flip-card[data-axis='y'] .t-flip-card__face[data-face='back'] {
+    rotate: y 180deg;
+  }
+  .t-flip-card[data-axis='x'] .t-flip-card__face[data-face='back'] {
+    rotate: x 180deg;
+  }
+  /* Reduced motion: the faces cross-fade where they are. */
+  [data-tessen-motion='reduced'] .t-flip-card :is(.t-flip-card__inner, .t-flip-card__face),
+  [data-tessen-motion='off'] .t-flip-card :is(.t-flip-card__inner, .t-flip-card__face) {
+    rotate: none;
+  }
+  [data-tessen-motion='reduced'] .t-flip-card__face[aria-hidden='true'],
+  [data-tessen-motion='off'] .t-flip-card__face[aria-hidden='true'] {
+    opacity: 0;
+  }
+  [data-tessen-motion='reduced'] .t-flip-card__face {
+    transition: opacity var(--tessen-motion-duration-fast);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override])
+      .t-flip-card
+      :is(.t-flip-card__inner, .t-flip-card__face) {
+      rotate: none;
+    }
+    :root:not([data-tessen-motion-override]) .t-flip-card__face {
+      transition: opacity var(--tessen-motion-duration-fast);
+    }
+    :root:not([data-tessen-motion-override]) .t-flip-card__face[aria-hidden='true'] {
+      opacity: 0;
+    }
+  }
+}

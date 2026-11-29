@@ -1,0 +1,103 @@
+/* TransferBridge: chosen pieces fly from their origin to a destination that counts them. Contract: @tessen-ui/core transferBridgeContract. */
+@layer tessen.components {
+  .t-transfer-bridge {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--tessen-space-3);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-transfer-bridge__scene {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tessen-space-6);
+  }
+  .t-transfer-bridge__origin {
+    display: grid;
+    grid-template-columns: repeat(2, 2.75rem);
+    gap: var(--tessen-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .t-transfer-bridge__origin > li {
+    margin: 0;
+  }
+  .t-transfer-bridge__piece {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-md);
+    background: var(--tessen-color-surface-raised);
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-lg);
+    cursor: pointer;
+    transition: scale var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate);
+  }
+  .t-transfer-bridge__piece[aria-pressed='true'] {
+    border-color: var(--tessen-color-focus-ring);
+    background: color-mix(in srgb, var(--tessen-color-action-primary-default) 24%, transparent);
+    scale: 1.08;
+  }
+  .t-transfer-bridge__piece:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+  .t-transfer-bridge__piece[data-flying] {
+    opacity: 1;
+    z-index: 1;
+  }
+  .t-transfer-bridge__piece:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-transfer-bridge__target {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    inline-size: 6.5rem;
+    block-size: 6.5rem;
+    padding: var(--tessen-space-2);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    font-size: var(--tessen-font-size-sm);
+    text-align: center;
+  }
+  /* Bumps when the pieces land. */
+  .t-transfer-bridge__count {
+    font-size: 1.75rem;
+    font-weight: var(--tessen-font-weight-medium);
+    animation: t-transfer-bridge-bump 0.4s var(--tessen-motion-easing-decelerate) 0.6s;
+  }
+  @keyframes t-transfer-bridge-bump {
+    40% {
+      scale: 1.35;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-transfer-bridge__count,
+  [data-tessen-motion='off'] .t-transfer-bridge__count {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-transfer-bridge__count {
+      animation: none;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-transfer-bridge__piece,
+  [data-tessen-motion='off'] .t-transfer-bridge__piece {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-transfer-bridge__piece {
+      transition: none;
+    }
+  }
+}

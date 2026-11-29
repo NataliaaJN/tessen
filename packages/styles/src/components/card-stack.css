@@ -1,0 +1,68 @@
+/* CardStack: notices piled into one, spread out on demand. Contract: @tessen-ui/core cardStackContract. Overrides: --t-card-stack-item-height. */
+@layer tessen.components {
+  .t-card-stack {
+    --_height: var(--t-card-stack-item-height, 4.5rem);
+    --_peek: 0.625rem;
+    --_gap: var(--tessen-space-2);
+    display: grid;
+    gap: var(--tessen-space-2);
+    justify-items: start;
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-card-stack__list {
+    position: relative;
+    justify-self: stretch;
+    block-size: calc(var(--_height) + 2 * var(--_peek));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transition: block-size var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+  .t-card-stack[data-expanded] .t-card-stack__list {
+    block-size: calc(var(--_count) * (var(--_height) + var(--_gap)) - var(--_gap));
+  }
+  .t-card-stack__item {
+    --_depth: min(var(--_i), 2);
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: calc(var(--_count) - var(--_i));
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
+    block-size: var(--_height);
+    padding-inline: var(--tessen-space-4);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 12%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    translate: 0 calc(var(--_depth) * var(--_peek));
+    scale: calc(1 - var(--_depth) * 0.05);
+    transform-origin: bottom center;
+    transition:
+      translate var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate),
+      scale var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate),
+      opacity var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+  .t-card-stack__item:nth-child(n + 4) {
+    opacity: 0;
+  }
+  .t-card-stack__item[aria-hidden='true'] > * {
+    opacity: 0;
+  }
+  .t-card-stack[data-expanded] .t-card-stack__item {
+    translate: 0 calc(var(--_i) * (var(--_height) + var(--_gap)));
+    scale: 1;
+    opacity: 1;
+  }
+  .t-card-stack__title {
+    font-size: var(--tessen-font-size-sm);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-card-stack__description {
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-sm);
+  }
+}

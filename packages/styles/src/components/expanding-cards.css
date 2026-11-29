@@ -1,0 +1,67 @@
+/* ExpandingCards: cards that grow into their detail. Contract: @tessen-ui/core expandingCardsContract. Overrides: --t-expanding-cards-height. */
+@layer tessen.components {
+  .t-expanding-cards {
+    position: relative;
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-expanding-cards__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    gap: var(--tessen-space-2);
+    min-block-size: var(--t-expanding-cards-height, 11rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .t-expanding-cards__list > li {
+    display: grid;
+    margin: 0;
+  }
+  .t-expanding-cards__card {
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    padding: var(--tessen-space-3);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-sm);
+    font-weight: var(--tessen-font-weight-medium);
+    cursor: pointer;
+  }
+  .t-expanding-cards__card:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-expanding-cards__detail {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--tessen-space-2);
+    padding: var(--tessen-space-4);
+    overflow: auto;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+  }
+  .t-expanding-cards__title {
+    font-size: var(--tessen-font-size-lg);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-expanding-cards__description {
+    margin: 0;
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-sm);
+  }
+  .t-expanding-cards__close {
+    margin-block-start: auto;
+    align-self: flex-end;
+  }
+}

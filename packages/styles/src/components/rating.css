@@ -1,0 +1,87 @@
+/* Rating: native radios drawn as stars. Contract: @tessen-ui/core ratingContract. Overrides: --t-rating-fill, --t-rating-empty. */
+@layer tessen.components {
+  .t-rating {
+    display: inline-flex;
+
+    &[data-size='sm'] {
+      --_star: 1rem;
+    }
+    &[data-size='md'] {
+      --_star: 1.5rem;
+    }
+    &[data-size='lg'] {
+      --_star: 2rem;
+    }
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .t-rating__item {
+    position: relative;
+    display: inline-flex;
+    padding: 0.125rem;
+    border-radius: var(--tessen-radius-sm);
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--tessen-color-focus-ring);
+      outline-offset: 1px;
+    }
+  }
+
+  .t-rating__input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .t-rating__star {
+    inline-size: var(--_star);
+    block-size: var(--_star);
+    fill: transparent;
+    stroke: var(--t-rating-empty, var(--tessen-color-input-border));
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    pointer-events: none;
+    transition:
+      fill var(--tessen-motion-duration-fast) var(--tessen-motion-easing-standard),
+      transform var(--tessen-motion-duration-fast) var(--tessen-motion-easing-emphasized);
+  }
+
+  .t-rating__item[data-filled] .t-rating__star {
+    fill: var(--t-rating-fill, var(--tessen-color-feedback-warning-solid));
+    stroke: var(--t-rating-fill, var(--tessen-color-feedback-warning-solid));
+  }
+
+  /* While pointing, preview the choice: fill up to the hovered star, empty the rest. */
+  @media (hover: hover) {
+    .t-rating:not([data-readonly], [data-disabled]):hover {
+      .t-rating__item .t-rating__star {
+        fill: var(--t-rating-fill, var(--tessen-color-feedback-warning-solid));
+        stroke: var(--t-rating-fill, var(--tessen-color-feedback-warning-solid));
+      }
+      .t-rating__item:hover ~ .t-rating__item .t-rating__star {
+        fill: transparent;
+        stroke: var(--t-rating-empty, var(--tessen-color-input-border));
+      }
+      .t-rating__item:hover .t-rating__star {
+        transform: scale(1.15);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t-rating__star {
+      transition: none;
+    }
+    .t-rating .t-rating__item:hover .t-rating__star {
+      transform: none;
+    }
+  }
+}

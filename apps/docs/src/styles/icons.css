@@ -1,0 +1,229 @@
+/* Icons page: grid of glyphs on the left, the selected one on the right. */
+
+.icons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  align-items: start;
+  gap: 1.5rem;
+}
+.icons .glyph {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icons-ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.icons-ranges label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 14rem;
+  color: var(--x-muted);
+  font-size: 0.8125rem;
+}
+.icons-ranges span {
+  display: inline-flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-width: 6.5rem;
+}
+.icons-ranges output {
+  color: var(--x-ink);
+  font-variant-numeric: tabular-nums;
+}
+.icons-ranges input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--x-accent);
+}
+.doc .icons-main section > h2 {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+.doc .icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.doc .icon-grid li {
+  max-width: none;
+  margin: 0;
+}
+.doc .icon-grid li[hidden] {
+  display: none;
+}
+.icon-grid button {
+  display: grid;
+  grid-template-rows: 3.5rem auto;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.4rem 0.3rem 0.6rem;
+  border: 1px solid var(--x-line);
+  border-radius: 14px;
+  background: var(--x-panel);
+  color: var(--x-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.icon-grid button:hover {
+  border-color: var(--x-line-2);
+  background: var(--x-raised);
+}
+.icon-grid button[aria-pressed='true'] {
+  border-color: var(--x-accent);
+  background: var(--x-accent-soft);
+  color: var(--x-accent-ink);
+}
+.icon-grid button:focus-visible,
+.icon-detail button:focus-visible {
+  outline: 2px solid var(--tessen-color-focus-ring);
+  outline-offset: 2px;
+}
+.icon-grid .glyph {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+.icon-grid span {
+  color: var(--x-faint);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.icon-detail {
+  position: sticky;
+  top: 5rem;
+  max-height: calc(100dvh - 6rem);
+  margin-top: 0.9rem;
+  padding: 1rem;
+  overflow: auto;
+  border: 1px solid var(--x-line);
+  border-radius: 18px;
+  background: var(--x-panel);
+}
+.icon-canvas {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--x-line);
+  border-radius: 13px;
+  background: var(--x-sunken);
+}
+.icon-canvas svg {
+  width: min(100%, 12rem);
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--x-ink);
+}
+.icon-canvas .keyline {
+  fill: none;
+  stroke: color-mix(in srgb, var(--x-accent) 35%, transparent);
+  stroke-width: 0.06;
+}
+.doc .icon-detail h2 {
+  margin: 0.9rem 0 0.5rem;
+  font-family: var(--tessen-font-family-mono);
+  font-size: 0.9375rem;
+}
+.icon-sizes {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+.icon-detail dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+.icon-detail dt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+  color: var(--x-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.icon-detail dt button {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--x-line);
+  border-radius: 7px;
+  background: none;
+  color: var(--x-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.icon-detail dt button:hover {
+  border-color: var(--x-accent);
+  color: var(--x-accent-ink);
+}
+.icon-detail dd {
+  min-width: 0;
+  margin: 0;
+}
+.doc .icon-detail pre {
+  max-height: 7.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+.icon-detail .sr-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* The framework switch of the top bar also applies here. */
+:root[data-fw='vue'] .icon-detail [data-for='react'],
+:root[data-fw='react'] .icon-detail [data-for='vue'] {
+  display: none;
+}
+
+@media (max-width: 70rem) {
+  .icons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The filters scroll away and the selection stays docked at the bottom. */
+  .icons .filters {
+    position: static;
+  }
+  /* Docked bar: the name and one copy button per format, without the code. */
+  .icon-detail {
+    top: auto;
+    bottom: 0.5rem;
+    z-index: 25;
+    padding: 0.75rem;
+    box-shadow: var(--x-shadow);
+  }
+  .icon-detail .icon-canvas,
+  .icon-detail .icon-sizes,
+  .icon-detail dd {
+    display: none;
+  }
+  .doc .icon-detail h2 {
+    margin-top: 0;
+  }
+  .icon-detail dl {
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.5rem 1rem;
+  }
+  .icon-detail dt {
+    margin: 0;
+  }
+}

@@ -1,0 +1,96 @@
+/* SegmentedControl: one choice among few, as joined segments. Contract: @tessen-ui/core segmentedControlContract. Overrides: --t-segmented-radius. */
+@layer tessen.components {
+  .t-segmented {
+    box-sizing: border-box;
+    display: inline-flex;
+    gap: 0.125rem;
+    max-inline-size: 100%;
+    padding: 0.1875rem;
+    border-radius: var(--t-segmented-radius, var(--tessen-radius-lg));
+    background: var(--tessen-color-surface-sunken);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 10%, transparent);
+    font-family: var(--tessen-font-family-sans);
+
+    &[data-size='sm'] {
+      --_height: 1.625rem;
+      --_font: var(--tessen-font-size-sm);
+    }
+    &[data-size='md'] {
+      --_height: 2.125rem;
+      --_font: var(--tessen-font-size-sm);
+    }
+    &[data-size='lg'] {
+      --_height: 2.625rem;
+      --_font: var(--tessen-font-size-md);
+    }
+    &[data-block] {
+      display: flex;
+
+      .t-segmented__item {
+        flex: 1 1 0;
+      }
+    }
+  }
+
+  .t-segmented__item {
+    position: relative;
+    display: inline-flex;
+    min-inline-size: 0;
+    cursor: pointer;
+
+    &:has(:disabled) {
+      cursor: not-allowed;
+    }
+  }
+
+  .t-segmented__input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .t-segmented__label {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tessen-space-2);
+    block-size: var(--_height);
+    padding-inline: var(--tessen-space-4);
+    overflow: hidden;
+    border-radius: calc(var(--t-segmented-radius, var(--tessen-radius-lg)) - 0.1875rem);
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--_font);
+    font-weight: var(--tessen-font-weight-medium);
+    white-space: nowrap;
+    pointer-events: none;
+    transition:
+      background-color var(--tessen-motion-duration-fast) var(--tessen-motion-easing-standard),
+      color var(--tessen-motion-duration-fast) var(--tessen-motion-easing-standard);
+  }
+
+  .t-segmented__item:hover .t-segmented__input:not(:disabled) + .t-segmented__label {
+    color: var(--tessen-color-text-primary);
+  }
+  .t-segmented__input:checked + .t-segmented__label {
+    background: var(--tessen-color-surface-overlay);
+    box-shadow: 0 1px 3px color-mix(in srgb, black 25%, transparent);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-segmented__input:focus-visible + .t-segmented__label {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: -2px;
+  }
+  .t-segmented__input:disabled + .t-segmented__label {
+    color: var(--tessen-color-text-disabled);
+  }
+
+  @media (forced-colors: active) {
+    .t-segmented__input:checked + .t-segmented__label {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

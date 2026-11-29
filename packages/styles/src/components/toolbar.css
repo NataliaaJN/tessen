@@ -1,0 +1,168 @@
+/* Toolbar, Splitter, ScrollTop and ContextMenu trigger. Contracts: @tessen-ui/core toolbarContract, splitterContract, scrollTopContract, contextMenuContract. Overrides: --t-toolbar-radius, --t-splitter-radius, --t-scroll-top-offset. */
+@layer tessen.components {
+  .t-toolbar {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tessen-space-1);
+    padding: var(--tessen-space-1);
+    border: 1px solid var(--tessen-color-border-subtle);
+    border-radius: var(--t-toolbar-radius, var(--tessen-radius-lg));
+    background: var(--tessen-color-surface-overlay);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+
+    &[data-orientation='vertical'] {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+
+      .t-toolbar__separator {
+        inline-size: auto;
+        block-size: 1px;
+        margin: var(--tessen-space-1) 0;
+      }
+    }
+  }
+  .t-toolbar__separator {
+    align-self: stretch;
+    inline-size: 1px;
+    margin-inline: var(--tessen-space-1);
+    background: var(--tessen-color-border-subtle);
+  }
+
+  .t-splitter {
+    box-sizing: border-box;
+    display: flex;
+    min-block-size: 8rem;
+    overflow: hidden;
+    border: 1px solid var(--tessen-color-border-subtle);
+    border-radius: var(--t-splitter-radius, var(--tessen-radius-lg));
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+
+    &[data-orientation='vertical'] {
+      flex-direction: column;
+      block-size: 20rem;
+
+      > .t-splitter__handle {
+        inline-size: auto;
+        block-size: 0.5rem;
+        cursor: row-resize;
+
+        &::after {
+          inline-size: 1.5rem;
+          block-size: 2px;
+        }
+      }
+    }
+  }
+  .t-splitter__pane {
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+
+    &:first-child {
+      flex: none;
+    }
+    &:last-child {
+      flex: 1;
+    }
+  }
+  .t-splitter__handle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 0.5rem;
+    background: var(--tessen-color-surface-sunken);
+    cursor: col-resize;
+    touch-action: none;
+
+    &::after {
+      content: '';
+      inline-size: 2px;
+      block-size: 1.5rem;
+      border-radius: var(--tessen-radius-full);
+      background: var(--tessen-color-text-secondary);
+    }
+    @media (hover: hover) {
+      &:hover {
+        background: var(--tessen-color-action-primary-subtle);
+      }
+    }
+    &:focus-visible {
+      background: var(--tessen-color-action-primary-subtle);
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+      outline-offset: calc(var(--tessen-focus-ring-offset) * -1);
+    }
+  }
+
+  .t-scroll-top {
+    z-index: var(--tessen-layer-popover);
+
+    &[data-placement='fixed'] {
+      position: fixed;
+      inset-block-end: var(--t-scroll-top-offset, var(--tessen-space-6));
+      inset-inline-end: var(--t-scroll-top-offset, var(--tessen-space-6));
+    }
+    /* At the end of a scrolling box: stays in its bottom corner without taking space. */
+    &[data-placement='sticky'] {
+      position: sticky;
+      inset-block-end: var(--tessen-space-3);
+      display: flex;
+      justify-content: flex-end;
+      block-size: 0;
+      align-items: flex-end;
+      padding-inline-end: var(--tessen-space-3);
+    }
+  }
+  .t-scroll-top__button {
+    display: grid;
+    place-items: center;
+    inline-size: var(--tessen-size-control-lg);
+    block-size: var(--tessen-size-control-lg);
+    padding: 0;
+    border: 1px solid var(--tessen-color-border-subtle);
+    border-radius: var(--tessen-radius-full);
+    background: var(--tessen-color-surface-overlay);
+    box-shadow: var(--tessen-elevation-overlay);
+    color: var(--tessen-color-text-primary);
+    cursor: pointer;
+    animation: t-scroll-top-in var(--tessen-motion-duration-fast)
+      var(--tessen-motion-easing-decelerate);
+
+    &:focus-visible {
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+      outline-offset: var(--tessen-focus-ring-offset);
+    }
+
+    svg {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .t-context-menu__trigger:focus-visible {
+    outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+    outline-offset: var(--tessen-focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t-scroll-top__button {
+      animation: none;
+    }
+  }
+
+  @keyframes t-scroll-top-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+}

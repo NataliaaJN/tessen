@@ -1,0 +1,9 @@
+/* ScrambleText: characters that settle into the final text. Contract: @tessen-ui/core scrambleTextContract. */
+@layer tessen.components {
+  .t-scramble-text {
+    position: relative;
+    display: inline-block;
+    font-family: var(--tessen-font-family-mono);
+    white-space: pre-wrap;
+  }
+}

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Guías" current="guidelines">
+  <div class="prose">
+    <h1>Guías</h1>
+    <p class="lead">Cómo está pensado Tessen para usarse. Los componentes aplican la mayor parte; el resto depende de ti.</p>
+
+    <h2 id="principles">Principios</h2>
+    <ul>
+      <li><strong>Un contrato, dos frameworks.</strong> Props, comportamiento y accesibilidad son idénticos en Vue y React. Si difieren, es un error.</li>
+      <li><strong>Tokens, no valores.</strong> Color, espaciado, tipografía y movimiento salen de variables <code>--tessen-*</code>. No los escribas a mano.</li>
+      <li><strong>Accesible por defecto.</strong> El teclado, el foco y el lector de pantalla forman parte del componente y se prueban en ambos frameworks.</li>
+      <li><strong>Componible y sobrio.</strong> Prefiere componer piezas pequeñas antes que añadir props. Usa una sola acción primaria por vista.</li>
+    </ul>
+
+    <h2 id="accessibility">Accesibilidad</h2>
+    <ul>
+      <li>Todo control de formulario necesita una etiqueta visible. Usa <a href="/components/field/">Field</a>; un placeholder no es una etiqueta.</li>
+      <li>Los controles solo con icono necesitan un nombre accesible: <code>label</code> en <a href="/components/icon-button/">IconButton</a> o texto con <a href="/components/visually-hidden/">VisuallyHidden</a>.</li>
+      <li>Nunca transmitas significado solo con color: acompaña los tonos con texto o un icono.</li>
+      <li>El contraste del texto cumple WCAG 2.2 AA con los tokens incluidos. Si sustituyes los colores de marca, vuelve a comprobarlo.</li>
+      <li>El movimiento respeta <code>prefers-reduced-motion</code>. No dependas de la animación para comunicar un estado.</li>
+      <li>Las superposiciones (<a href="/components/dialog/">Dialog</a>, <a href="/components/popover/">Popover</a>, menús) atrapan y devuelven el foco por ti. No muevas el foco manualmente.</li>
+    </ul>
+    <p>
+      Cada página de componente indica su comportamiento de teclado y el patrón WAI-ARIA que sigue. Los comportamientos listados son pruebas que se ejecutan contra ambos frameworks.
+    </p>
+
+    <h2 id="content">Contenido</h2>
+    <ul>
+      <li>Usa mayúscula solo al inicio de la frase. Empieza las etiquetas de botón con un verbo: «Guardar cambios», no «Aceptar».</li>
+      <li>En los errores di qué ocurrió y qué hacer a continuación; no culpes a la persona.</li>
+      <li>Mantén las etiquetas cortas y coherentes: la misma acción se llama igual en todas partes.</li>
+    </ul>
+
+    <h2 id="layout">Layout y responsive</h2>
+    <ul>
+      <li>Usa <a href="/components/stack/">Stack</a> y <a href="/components/grid/">Grid</a> con tokens de espaciado en lugar de márgenes ad hoc.</li>
+      <li>Limita el ancho de lectura con <a href="/components/container/">Container</a>.</li>
+      <li>Diseña para táctil: elige el tamaño <code>lg</code> en los controles que se tocan y deja espacio entre objetivos contiguos.</li>
+    </ul>
+
+    <h2 id="theming">Temas</h2>
+    <ul>
+      <li>Sobrescribe tokens, no el CSS de los componentes. Define variables en un selector de ámbito o usa <code>data-tessen-theme</code>.</li>
+      <li>Los estilos de los componentes viven en la capa <code>tessen.components</code>, así tu CSS gana sin pelear por especificidad.</li>
+      <li>El <a href="/studio/">Theme Studio</a> genera y exporta temas listos para aplicar.</li>
+    </ul>
+  </div>
+</Base>

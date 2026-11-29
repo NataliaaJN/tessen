@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import ComponentPreview, { previewSlugs } from '../../components/ComponentPreview';
+import Icon from '../../components/Icon.astro';
+import { byCategory, categoryLabel } from '../../lib/data';
+import { MOTION, staticComponents as components } from '../../lib/motion';
+import { editorial } from '../../lib/editorial';
+
+// Las piezas de movimiento tienen su propia sección.
+const groups = byCategory().filter(([category]) => category !== MOTION);
+const missing = components.filter((c) => !previewSlugs.includes(c.slug));
+if (missing.length > 0) {
+  throw new Error(`Components without a preview: ${missing.map((c) => c.slug).join(', ')}`);
+}
+---
+
+<Base title="Componentes" current="components" wide>
+  <h1>Biblioteca de componentes</h1>
+  <p class="lead">Cada muestra es el componente real. Tócala, cambia la apariencia y mira cómo responde. Las animaciones y transiciones están en <a href="/motion/">Motion</a>.</p>
+
+  <div data-catalog>
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Categoría">
+        <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+        {
+          groups.map(([category]) => (
+            <button type="button" data-filter={category} aria-pressed="false">
+              {categoryLabel(category)}
+            </button>
+          ))
+        }
+      </div>
+      <label class="filter-search">
+        <Icon name="search" size={16} />
+        <input type="search" placeholder="Filtrar por nombre" aria-label="Filtrar por nombre" data-catalog-search />
+      </label>
+    </div>
+    <p class="catalog-count" data-catalog-count aria-live="polite">{components.length} componentes</p>
+    <ul class="catalog">
+      {
+        components.map((c) => (
+          <li class="piece" data-item data-category={c.category} data-name={c.name.toLowerCase()}>
+            <div class="piece-top">
+              <span>{categoryLabel(c.category)}</span>
+              <a href={`/components/${c.slug}/#uso`} aria-label={`Código de ${c.name}`} title="Ver código">
+                <Icon name="code" size={16} />
+              </a>
+            </div>
+            <div class="piece-stage">
+              <ComponentPreview slug={c.slug} client:visible />
+            </div>
+            <a class="piece-name" href={`/components/${c.slug}/`}>
+              {c.name}
+              <Icon name="arrow" size={15} />
+            </a>
+            <p>{editorial[c.slug]?.use ?? `Componente de ${categoryLabel(c.category).toLowerCase()}.`}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="catalog-empty" data-catalog-empty hidden>
+      Ningún componente coincide. Prueba otro nombre o elige «Todos».
+    </p>
+  </div>
+</Base>

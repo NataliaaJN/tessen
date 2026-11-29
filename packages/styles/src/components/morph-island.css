@@ -1,0 +1,71 @@
+/* MorphIsland: a pill that opens into a panel and keeps its place. Contract: @tessen-ui/core morphIslandContract. */
+@layer tessen.components {
+  .t-morph-island {
+    display: inline-grid;
+    grid-template-rows: auto 0fr;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: 1.5rem;
+    background: var(--tessen-color-surface-raised);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+    transition:
+      grid-template-rows var(--tessen-motion-duration-slow) cubic-bezier(0.32, 0.72, 0, 1),
+      border-radius var(--tessen-motion-duration-slow) cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .t-morph-island[data-open] {
+    grid-template-rows: auto 1fr;
+    border-radius: var(--tessen-radius-lg);
+  }
+  .t-morph-island__trigger {
+    min-block-size: 3rem;
+    padding-inline: var(--tessen-space-5);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--tessen-font-weight-medium);
+    cursor: pointer;
+  }
+  .t-morph-island__trigger:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: -4px;
+    border-radius: inherit;
+  }
+  /* Width and height both grow from nothing, so the pill itself becomes the panel. */
+  .t-morph-island__region {
+    display: grid;
+    grid-template-columns: 0fr;
+    min-block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    filter: blur(4px);
+    transition:
+      grid-template-columns var(--tessen-motion-duration-slow) cubic-bezier(0.32, 0.72, 0, 1),
+      opacity var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate),
+      filter var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate);
+  }
+  .t-morph-island[data-open] .t-morph-island__region {
+    grid-template-columns: 1fr;
+    opacity: 1;
+    filter: blur(0);
+  }
+  .t-morph-island__clip {
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+  .t-morph-island__content {
+    box-sizing: border-box;
+    inline-size: var(--t-morph-island-width, 18rem);
+    max-inline-size: 80vw;
+    padding: 0 var(--tessen-space-5) var(--tessen-space-5);
+  }
+  [data-tessen-motion='reduced'] :is(.t-morph-island, .t-morph-island__region) {
+    transition-property: opacity;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) :is(.t-morph-island, .t-morph-island__region) {
+      transition-property: opacity;
+    }
+  }
+}

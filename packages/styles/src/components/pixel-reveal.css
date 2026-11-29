@@ -1,0 +1,37 @@
+/* PixelReveal: content uncovered block by block. Contract: @tessen-ui/core pixelRevealContract. Without `data-state` it is simply visible. */
+@layer tessen.components {
+  .t-pixel-reveal {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--tessen-radius-lg);
+  }
+  .t-pixel-reveal__cover {
+    position: absolute;
+    inset: 0;
+    display: none;
+    grid-template-columns: repeat(8, 1fr);
+    grid-auto-rows: 1fr;
+    pointer-events: none;
+  }
+  .t-pixel-reveal[data-state] .t-pixel-reveal__cover {
+    display: grid;
+  }
+  .t-pixel-reveal__cell {
+    background: var(--tessen-color-surface-overlay);
+    scale: 1.02;
+  }
+  .t-pixel-reveal[data-state='shown'] .t-pixel-reveal__cell {
+    opacity: 0;
+    transition: opacity var(--tessen-motion-duration-fast) linear;
+    transition-delay: calc(var(--_rank) * 18ms);
+  }
+  [data-tessen-motion='reduced'] .t-pixel-reveal__cell {
+    transition-delay: 0ms !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-pixel-reveal__cell {
+      transition-delay: 0ms !important;
+    }
+  }
+}

@@ -1,0 +1,139 @@
+/* Drawer: dialog docked to an edge. Contract: @tessen-ui/core drawerContract. Overrides: --t-drawer-radius. Parts shared with the dialog keep its classes. */
+@layer tessen.components {
+  .t-drawer {
+    --_radius: var(--t-drawer-radius, var(--tessen-radius-xl));
+
+    position: fixed;
+    inset: 0;
+    z-index: var(--tessen-layer-modal);
+
+    &[data-size='sm'] {
+      --_extent: 20rem;
+    }
+    &[data-size='md'] {
+      --_extent: 26rem;
+    }
+    &[data-size='lg'] {
+      --_extent: 38rem;
+    }
+    /* Where the panel comes from, as a translation. */
+    &[data-side='end'] {
+      --_from: 100% 0;
+    }
+    &[data-side='start'] {
+      --_from: -100% 0;
+    }
+    &[data-side='bottom'] {
+      --_from: 0 100%;
+    }
+    &:dir(rtl)[data-side='end'] {
+      --_from: -100% 0;
+    }
+    &:dir(rtl)[data-side='start'] {
+      --_from: 100% 0;
+    }
+  }
+
+  .t-drawer__backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--tessen-color-overlay-scrim);
+    backdrop-filter: blur(var(--tessen-color-overlay-backdrop-blur, 0));
+    animation: t-drawer-fade-in var(--tessen-motion-duration-normal)
+      var(--tessen-motion-easing-decelerate);
+
+    &[data-state='closed'] {
+      animation: t-drawer-fade-out var(--tessen-motion-duration-normal)
+        var(--tessen-motion-easing-accelerate) forwards;
+    }
+  }
+
+  .t-drawer__positioner {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .t-drawer[data-side='start'] .t-drawer__positioner {
+    justify-content: flex-start;
+  }
+  .t-drawer[data-side='bottom'] .t-drawer__positioner {
+    align-items: flex-end;
+    justify-content: stretch;
+  }
+
+  .t-drawer__content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--tessen-space-3);
+    inline-size: min(calc(100% - 3rem), var(--_extent));
+    block-size: 100%;
+    padding: var(--tessen-space-6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0 solid color-mix(in srgb, var(--tessen-color-text-primary) 12%, transparent);
+    background: var(--tessen-color-surface-overlay);
+    box-shadow: var(--tessen-elevation-modal);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+    animation: t-drawer-in var(--tessen-motion-duration-slow) var(--tessen-motion-easing-emphasized);
+
+    &[data-state='closed'] {
+      animation: t-drawer-out var(--tessen-motion-duration-normal)
+        var(--tessen-motion-easing-accelerate) forwards;
+    }
+    &:focus-visible {
+      outline: none;
+    }
+  }
+  .t-drawer[data-side='end'] .t-drawer__content {
+    border-inline-start-width: 1px;
+    border-start-start-radius: var(--_radius);
+    border-end-start-radius: var(--_radius);
+  }
+  .t-drawer[data-side='start'] .t-drawer__content {
+    border-inline-end-width: 1px;
+    border-start-end-radius: var(--_radius);
+    border-end-end-radius: var(--_radius);
+  }
+  .t-drawer[data-side='bottom'] .t-drawer__content {
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: min(calc(100% - 3rem), var(--_extent));
+    border-block-start-width: 1px;
+    border-start-start-radius: var(--_radius);
+    border-start-end-radius: var(--_radius);
+  }
+
+  /* Reduced motion keeps only the fade (no travel). */
+  @media (prefers-reduced-motion: reduce) {
+    .t-drawer__content {
+      animation-name: t-drawer-fade-in;
+      &[data-state='closed'] {
+        animation-name: t-drawer-fade-out;
+      }
+    }
+  }
+
+  @keyframes t-drawer-in {
+    from {
+      translate: var(--_from);
+    }
+  }
+  @keyframes t-drawer-out {
+    to {
+      translate: var(--_from);
+    }
+  }
+  @keyframes t-drawer-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes t-drawer-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,101 @@
+/* Coverflow: a ring of covers in depth with the chosen one facing you. Contract: @tessen-ui/core coverflowContract. Overrides: --t-coverflow-height, --t-coverflow-width. */
+@layer tessen.components {
+  .t-coverflow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--tessen-space-2);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-coverflow__stage {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: var(--tessen-space-2) 0;
+    overflow: hidden;
+    list-style: none;
+    perspective: 800px;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .t-coverflow__slide {
+    grid-area: 1 / 1;
+    z-index: calc(10 - var(--_depth));
+    margin: 0;
+    transform: translateX(calc(var(--_offset) * 55%)) translateZ(calc(var(--_depth) * -5rem))
+      rotateY(calc(var(--_side) * -38deg));
+    transition:
+      transform 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 0.65s var(--tessen-motion-easing-decelerate);
+    opacity: calc(1 - var(--_depth) * 0.22);
+  }
+  .t-coverflow__slide[data-far] {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .t-coverflow__card {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--tessen-space-2);
+    inline-size: var(--t-coverflow-width, 7rem);
+    block-size: var(--t-coverflow-height, 9rem);
+    padding: var(--tessen-space-2);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: color-mix(
+      in oklab,
+      var(--tessen-color-action-primary-default) calc(8% + var(--_i) * 7%),
+      var(--tessen-color-surface-raised)
+    );
+    box-shadow: 0 0.75rem 1.5rem color-mix(in srgb, black 30%, transparent);
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-sm);
+    cursor: pointer;
+  }
+  .t-coverflow__card:focus-visible,
+  .t-coverflow__arrow:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-coverflow__icon {
+    font-size: 2.25rem;
+  }
+  .t-coverflow__title {
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-coverflow__controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--tessen-space-3);
+  }
+  .t-coverflow__caption {
+    min-inline-size: 8rem;
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-sm);
+    text-align: center;
+  }
+  .t-coverflow__arrow {
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: 50%;
+    background: var(--tessen-color-surface-raised);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  [data-tessen-motion='reduced'] .t-coverflow__slide,
+  [data-tessen-motion='off'] .t-coverflow__slide {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-coverflow__slide {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,73 @@
+/* StatusButton: one button that reports idle, loading, success and error. Contract: @tessen-ui/core statusButtonContract. Overrides: --t-status-button-radius. */
+@layer tessen.components {
+  .t-status-button {
+    --_fill: var(--tessen-color-action-primary-default);
+    --_on-fill: var(--tessen-color-text-on-action);
+    display: inline-grid;
+    place-items: center;
+    min-block-size: 2.5rem;
+    padding-inline: var(--tessen-space-5);
+    border: 0;
+    border-radius: var(--t-status-button-radius, var(--tessen-radius-md));
+    background: var(--_fill);
+    color: var(--_on-fill);
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--tessen-font-size-sm);
+    font-weight: var(--tessen-font-weight-medium);
+    cursor: pointer;
+    transition:
+      background-color var(--tessen-motion-duration-normal) ease,
+      scale var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate);
+  }
+  .t-status-button:active {
+    scale: var(--tessen-motion-scale-press);
+  }
+  .t-status-button:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-status-button[data-status='success'] {
+    --_fill: var(--tessen-color-feedback-success-solid);
+    --_on-fill: var(--tessen-color-text-on-feedback);
+  }
+  .t-status-button[data-status='error'] {
+    --_fill: var(--tessen-color-feedback-danger-solid);
+    --_on-fill: var(--tessen-color-text-on-feedback);
+  }
+  .t-status-button[data-status='loading'] {
+    cursor: progress;
+  }
+  /* A short blur joins the two labels into one change. */
+  .t-status-button__layer {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tessen-space-2);
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(2px);
+    translate: 0 var(--tessen-motion-distance-sm);
+    transition-property: opacity, filter, translate, visibility;
+    transition-duration: var(--tessen-motion-duration-normal);
+    transition-timing-function: var(--tessen-motion-easing-decelerate);
+  }
+  .t-status-button__layer[data-active] {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    translate: 0 0;
+  }
+  .t-status-button__spinner {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: t-status-spin 0.6s linear infinite;
+  }
+  @keyframes t-status-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+}
