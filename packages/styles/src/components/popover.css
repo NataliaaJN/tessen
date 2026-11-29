@@ -1,11 +1,5 @@
 /* Popover and DropdownMenu: floating surfaces anchored to a trigger. Contracts: @tessen-ui/core popoverContract / dropdownMenuContract. Overrides: --t-popover-radius. */
 @layer tessen.components {
-  .t-popover__trigger,
-  .t-menu__trigger {
-    font: inherit;
-    cursor: pointer;
-  }
-
   /* Zag positions this wrapper. Above a modal too (layer.popover): a popover can open inside a Dialog. */
   .t-popover__positioner,
   .t-menu__positioner {
@@ -52,8 +46,6 @@
   }
   .t-popover__close {
     align-self: flex-end;
-    font: inherit;
-    cursor: pointer;
   }
 
   .t-menu {

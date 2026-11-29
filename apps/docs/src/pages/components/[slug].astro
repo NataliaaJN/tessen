@@ -14,6 +14,10 @@ const { c } = Astro.props;
 const examples = examplesFor(c.slug);
 const note = editorial[c.slug];
 const nameOf = (slug: string) => components.find((x) => x.slug === slug)?.name ?? slug;
+/** Splits a note on backticks: odd pieces are code. */
+const marked = (text: string) => text.split('`').map((part, i) => ({ part, code: i % 2 === 1 }));
+/** A runnable example is always correct; the generated snippet is only the fallback. */
+const usage = examples[0] ?? c.example;
 
 const hasGuidance = Boolean(note && (note.instead || note.rules));
 const toc = [
@@ -61,7 +65,8 @@ function vueSpelling(status: string): string {
           <ul>
             {note.instead.map(([slug, why]) => (
               <li>
-                Usa <a href={`/components/${slug}/`}>{nameOf(slug)}</a> cuando: {why}
+                Usa <a href={`/components/${slug}/`}>{nameOf(slug)}</a> cuando:{' '}
+                {marked(why).map((m) => (m.code ? <code>{m.part}</code> : m.part))}
               </li>
             ))}
           </ul>
@@ -71,7 +76,7 @@ function vueSpelling(status: string): string {
             <h3>Recomendaciones</h3>
             <ul>
               {note.rules.map((r) => (
-                <li>{r}</li>
+                <li>{marked(r).map((m) => (m.code ? <code>{m.part}</code> : m.part))}</li>
               ))}
             </ul>
           </>
@@ -125,11 +130,11 @@ function vueSpelling(status: string): string {
   <div class="code-pair">
     <div data-fw="vue">
       <h3>Vue · <code>{c.names.vue}</code></h3>
-      <pre><code>{c.example.vue}</code></pre>
+      <pre><code>{usage.vue}</code></pre>
     </div>
     <div data-fw="react">
       <h3>React · <code>{c.names.react}</code></h3>
-      <pre><code>{c.example.react}</code></pre>
+      <pre><code>{usage.react}</code></pre>
     </div>
   </div>
 

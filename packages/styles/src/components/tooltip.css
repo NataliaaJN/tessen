@@ -1,6 +1,7 @@
 /* Tooltip: complementary text on hover/focus. Contract: @tessen-ui/core tooltipContract. */
 @layer tessen.components {
-  .t-tooltip__trigger {
+  /* Zero specificity: a `t-button` or `t-icon-button` class keeps its own look. */
+  :where(.t-tooltip__trigger) {
     display: inline-flex;
     align-items: center;
     padding: 0;

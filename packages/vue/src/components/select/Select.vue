@@ -45,11 +45,28 @@ const { api, collection } = useSelectRoot({
   onOpenChange: (next) => (open.value = next),
 });
 const resolved = computed(() => selectVariants({ size: props.size }));
+
+let wasOpen = false;
+function rememberOpen() {
+  wasOpen = api.value.open;
+}
+function openFromLabel(event: MouseEvent) {
+  // Without this the click is forwarded to the hidden native <select> and shows its picker.
+  event.preventDefault();
+  if (!props.disabled && !wasOpen) api.value.setOpen(true);
+  wasOpen = false;
+}
 </script>
 
 <template>
   <div :class="resolved.class" v-bind="{ ...api.getRootProps(), ...resolved.attrs }">
-    <label class="t-select__label" v-bind="api.getLabelProps()">{{ label }}</label>
+    <label
+      class="t-select__label"
+      v-bind="api.getLabelProps()"
+      @pointerdown="rememberOpen"
+      @click="openFromLabel"
+      >{{ label }}</label
+    >
     <div class="t-select__control" v-bind="api.getControlProps()">
       <button class="t-select__trigger" v-bind="api.getTriggerProps()">
         <span class="t-select__value" :data-placeholder="api.valueAsString ? undefined : ''">{{

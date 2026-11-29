@@ -1,0 +1,135 @@
+/* Stepper: progress through ordered steps. Contract: @tessen-ui/core stepperContract. Overrides: --t-stepper-marker. */
+@layer tessen.components {
+  .t-stepper {
+    --_marker: var(--t-stepper-marker, 2rem);
+
+    display: flex;
+    gap: var(--tessen-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--tessen-font-size-sm);
+
+    &[data-orientation='vertical'] {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  .t-stepper__step {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-start;
+    gap: var(--tessen-space-2);
+    min-inline-size: 0;
+  }
+
+  .t-stepper__marker {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_marker);
+    block-size: var(--_marker);
+    border: 1px solid var(--tessen-color-input-border);
+    border-radius: var(--tessen-radius-full);
+    font-weight: var(--tessen-font-weight-semibold);
+    color: var(--tessen-color-text-secondary);
+    transition:
+      background-color var(--tessen-motion-duration-normal) var(--tessen-motion-easing-standard),
+      border-color var(--tessen-motion-duration-normal) var(--tessen-motion-easing-standard);
+
+    svg {
+      inline-size: 55%;
+      block-size: 55%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .t-stepper__step[data-state='complete'] .t-stepper__marker {
+    border-color: var(--tessen-color-action-primary-default);
+    background: var(--tessen-color-action-primary-default);
+    color: var(--tessen-color-action-primary-on);
+  }
+  .t-stepper__step[data-state='current'] .t-stepper__marker {
+    border: 2px solid var(--tessen-color-action-primary-default);
+    color: var(--tessen-color-text-primary);
+  }
+
+  .t-stepper__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-inline-size: 0;
+    min-block-size: var(--_marker);
+    overflow-wrap: break-word;
+  }
+  .t-stepper__title {
+    font-weight: var(--tessen-font-weight-semibold);
+  }
+  .t-stepper__step[data-state='upcoming'] .t-stepper__title {
+    color: var(--tessen-color-text-secondary);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-stepper__description {
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-xs);
+  }
+  .t-stepper__status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Connector toward the next step: between markers, or under the marker when vertical. */
+  .t-stepper[data-orientation='horizontal'] .t-stepper__step {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    .t-stepper__text {
+      align-items: center;
+      min-block-size: 0;
+      max-inline-size: 100%;
+    }
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      inset-block-start: calc(var(--_marker) / 2 - 1px);
+      inset-inline-start: calc(50% + var(--_marker) / 2 + 0.375rem);
+      inline-size: calc(100% - var(--_marker) - 0.75rem + var(--tessen-space-3));
+      block-size: 2px;
+      background: var(--tessen-color-action-neutral-default);
+    }
+  }
+  .t-stepper[data-orientation='vertical'] .t-stepper__step {
+    flex: none;
+    padding-block-end: var(--tessen-space-5);
+
+    &:last-child {
+      padding-block-end: 0;
+    }
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      inset-block: calc(var(--_marker) + 0.25rem) 0.25rem;
+      inset-inline-start: calc(var(--_marker) / 2 - 1px);
+      inline-size: 2px;
+      background: var(--tessen-color-action-neutral-default);
+    }
+  }
+  .t-stepper .t-stepper__step[data-state='complete']::after {
+    background: var(--tessen-color-action-primary-default);
+  }
+}

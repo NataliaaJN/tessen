@@ -1,0 +1,53 @@
+/*
+ * Default look of the buttons that open and close overlays. Zero specificity (`:where`), so
+ * `t-button`, `t-icon-button` or any consumer class replaces it.
+ */
+@layer tessen.components {
+  :where(
+    .t-dialog__trigger,
+    .t-dialog__close,
+    .t-popover__trigger,
+    .t-popover__close,
+    .t-menu__trigger
+  ) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tessen-space-2);
+    min-block-size: var(--tessen-size-control-md);
+    padding-inline: var(--tessen-space-4);
+    border: 1px solid var(--tessen-color-border-strong);
+    border-radius: var(--tessen-radius-md);
+    background: var(--tessen-color-action-neutral-default);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--tessen-font-size-md);
+    font-weight: var(--tessen-font-weight-semibold);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    :where(
+      .t-dialog__trigger,
+      .t-dialog__close,
+      .t-popover__trigger,
+      .t-popover__close,
+      .t-menu__trigger
+    ):where(:hover:not(:disabled)) {
+      background: var(--tessen-color-action-neutral-hover);
+    }
+  }
+
+  :where(
+    .t-dialog__trigger,
+    .t-dialog__close,
+    .t-popover__trigger,
+    .t-popover__close,
+    .t-menu__trigger
+  ):where(:focus-visible) {
+    outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+    outline-offset: var(--tessen-focus-ring-offset);
+  }
+}

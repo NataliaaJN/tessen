@@ -5,7 +5,7 @@ import {
   type SelectItem,
   type SelectVariantProps,
 } from '@tessen-ui/core/contracts/select';
-import { forwardRef, type HTMLAttributes } from 'react';
+import { forwardRef, useRef, type HTMLAttributes } from 'react';
 import { cx } from '../../internal/cx.ts';
 import { Portal } from '../../internal/portal.tsx';
 import { useSelectRoot } from './select.zag.ts';
@@ -61,6 +61,8 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     onOpenChange,
   });
   const resolved = selectVariants({ size });
+  const labelProps = api.getLabelProps();
+  const wasOpen = useRef(false);
   return (
     <div
       {...api.getRootProps()}
@@ -69,7 +71,20 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       ref={ref}
       className={cx(resolved.class, className)}
     >
-      <label {...api.getLabelProps()} className="t-select__label">
+      <label
+        {...labelProps}
+        className="t-select__label"
+        onPointerDown={() => {
+          wasOpen.current = api.open;
+        }}
+        onClick={(event) => {
+          labelProps.onClick?.(event);
+          // Without this the click is forwarded to the hidden native <select> and shows its picker.
+          event.preventDefault();
+          if (!disabled && !wasOpen.current) api.setOpen(true);
+          wasOpen.current = false;
+        }}
+      >
         {label}
       </label>
       <div {...api.getControlProps()} className="t-select__control">
