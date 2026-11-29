@@ -88,9 +88,14 @@
 
   .t-icon-button__icon {
     display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
     inline-size: var(--_icon);
     block-size: var(--_icon);
-    > * {
+    font-size: var(--_icon);
+    line-height: 1;
+    > :not(.t-visually-hidden) {
       inline-size: 100%;
       block-size: 100%;
     }

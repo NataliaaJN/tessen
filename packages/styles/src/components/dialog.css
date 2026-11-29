@@ -1,10 +1,5 @@
 /* Dialog: modal surface over a backdrop. Contract: @tessen-ui/core dialogContract. Overrides: --t-dialog-radius. */
 @layer tessen.components {
-  .t-dialog__trigger {
-    font: inherit;
-    cursor: pointer;
-  }
-
   /* The wrapper only stacks backdrop and positioner above the page. */
   .t-dialog {
     position: fixed;
@@ -86,8 +81,6 @@
   }
   .t-dialog__close {
     align-self: flex-end;
-    font: inherit;
-    cursor: pointer;
   }
 
   /* AlertDialog reuses the dialog surface; its two choices sit at the end, safe one first. */

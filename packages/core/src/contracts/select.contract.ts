@@ -57,6 +57,16 @@ const cases: ContractCase[] = [
     },
   },
   {
+    id: 'label-click-opens-the-list',
+    describe: 'clicking the label opens the same list as the trigger',
+    props: {},
+    steps: [
+      { do: 'click', target: '.t-select__label' },
+      { do: 'wait', selector: '[role="listbox"]:not([hidden])' },
+    ],
+    expect: { emitted: [], queries: [{ role: 'combobox', attrs: { 'aria-expanded': 'true' } }] },
+  },
+  {
     id: 'click-selects-reports-and-closes',
     describe: 'choosing an option reports its value, shows its label and closes the list',
     props: {},
