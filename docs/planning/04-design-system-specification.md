@@ -145,8 +145,8 @@ Los valores derivables en runtime (p. ej. radios a partir de un radio base, para
 
 ### 3.8 Iconografía
 
-- Rejilla 24 px (`16/20/24` tamaños soportados), trazo 1.5 px, esquinas redondeadas, `currentColor`.
-- **Fuente de iconos** (decisión D-07): curar un conjunto abierto (candidato: Lucide, licencia ISC **[C]**, el mismo que usa rM **[V]**) y/o iconos propios; `@tessen/icons` los **transforma** (SVGO) en: componentes Vue, componentes React y sprite SVG. No se dibuja un set propio completo en v1.
+- Rejilla 24 px (`16/20/24` tamaños soportados), trazo 1.6 px, esquinas redondeadas, `currentColor`.
+- **Fuente de iconos** (decisión D-07): curar un conjunto abierto (candidato: Lucide, licencia ISC **[C]**, el mismo que usa rM **[V]**) y/o iconos propios; `@tessen/icons` los **transforma** (SVGO) en: componentes Vue, componentes React y sprite SVG. **Actualización 2026-11-29:** D-07 cambia a un set propio original.
 - Accesibilidad: decorativos `aria-hidden="true"`; significativos con `aria-label`/`<title>` obligatorio (el contrato lo exige).
 
 ### 3.9 Motion tokens

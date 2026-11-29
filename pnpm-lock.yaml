@@ -316,6 +316,9 @@ importers:
       '@fontsource-variable/outfit':
         specifier: ^5.3.0
         version: 5.3.0
+      '@tessen-ui/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@tessen-ui/react':
         specifier: workspace:*
         version: link:../../packages/react

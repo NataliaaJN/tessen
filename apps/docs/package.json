@@ -17,6 +17,7 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0",
     "@fontsource-variable/outfit": "^5.3.0",
+    "@tessen-ui/icons": "workspace:*",
     "@tessen-ui/react": "workspace:*",
     "@tessen-ui/styles": "workspace:*",
     "@tessen-ui/theme": "workspace:*",

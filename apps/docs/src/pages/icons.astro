@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { iconGroups, icons } from '../lib/icons';
+import '../styles/icons.css';
+
+const groups = iconGroups();
+const first = icons.find((i) => i.name === 'shapes') ?? icons[0]!;
+---
+
+<Base
+  title="Iconos"
+  current="icons"
+  wide
+  description="Iconos propios de Tessen para Vue, React, SVG y sprite."
+>
+  <h1>Iconos</h1>
+  <p class="lead">
+    {icons.length} iconos dibujados para Tessen: rejilla de 24, trazo de 1,6, puntas redondeadas y el
+    color del texto que los rodea. Elige uno para copiar su código.
+  </p>
+
+  <div class="icons" data-icons style="--icon-size: 24px; --icon-stroke: 1.6">
+    <div class="icons-main">
+      <div class="filters">
+        <label class="filter-search">
+          <Icon name="search" size={16} />
+          <input
+            type="search"
+            placeholder="Buscar: flecha, correo, trash…"
+            aria-label="Buscar iconos"
+            data-icons-search
+          />
+        </label>
+        <div class="chips" role="group" aria-label="Categoría">
+          <button type="button" data-icons-filter="all" aria-pressed="true">Todos</button>
+          {
+            groups.map((g) => (
+              <button type="button" data-icons-filter={g.id} aria-pressed="false">
+                {g.label}
+              </button>
+            ))
+          }
+        </div>
+        <div class="icons-ranges">
+          <label>
+            <span>Tamaño <output data-icons-size-out>24 px</output></span>
+            <input type="range" min="16" max="48" step="4" value="24" data-icons-size />
+          </label>
+          <label>
+            <span>Trazo <output data-icons-stroke-out>1,6</output></span>
+            <input type="range" min="1" max="2.4" step="0.1" value="1.6" data-icons-stroke />
+          </label>
+        </div>
+      </div>
+
+      <p class="catalog-count" data-icons-count aria-live="polite">{icons.length} iconos</p>
+      {
+        groups.map((g) => (
+          <section data-icons-group={g.id} aria-labelledby={`icons-${g.id}`}>
+            <h2 id={`icons-${g.id}`}>{g.label}</h2>
+            <ul class="icon-grid">
+              {g.list.map((i) => (
+                <li data-icon-item data-words={`${i.name} ${i.component} ${i.tags}`}>
+                  <button
+                    type="button"
+                    data-icon={i.name}
+                    data-component={i.component}
+                    data-symbol={i.symbol}
+                    aria-pressed={i.name === first.name ? 'true' : 'false'}
+                  >
+                    <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" set:html={i.body} />
+                    <span>{i.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <p class="catalog-empty" data-icons-empty hidden>
+        Ningún icono coincide. Prueba otra palabra o elige «Todos».
+      </p>
+    </div>
+
+    <aside class="icon-detail" aria-label="Icono seleccionado">
+      <div class="icon-canvas">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            class="keyline"
+            d="M3 0v24M21 0v24M0 3h24M0 21h24M12 0v24M0 12h24"></path>
+          <g class="glyph" data-detail-glyph set:html={first.body}></g>
+        </svg>
+      </div>
+      <h2 data-detail-name>{first.name}</h2>
+      <div class="icon-sizes" aria-hidden="true">
+        {
+          [16, 20, 24, 32].map((size) => (
+            <svg class="glyph" width={size} height={size} viewBox="0 0 24 24" data-detail-sample set:html={first.body} />
+          ))
+        }
+      </div>
+      <dl>
+        {
+          (
+            [
+              ['vue', 'Vue'],
+              ['react', 'React'],
+              ['sprite', 'Sprite'],
+              ['svg', 'SVG'],
+            ] as const
+          ).map(([id, label]) => (
+            <div data-for={id}>
+              <dt>
+                {label}
+                <button type="button" data-detail-copy={id} aria-label={`Copiar código ${label}`}>
+                  Copiar
+                </button>
+              </dt>
+              <dd>
+                <pre><code data-detail-code={id} /></pre>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="sr-status" data-detail-status role="status"></p>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import '../lib/icon-explorer';
+</script>
