@@ -9,6 +9,10 @@ updates:
     groups:
       dev-tooling:
         patterns: ['*']
+    ignore:
+      # TS 7 breaks the Vue build and typescript-eslint; see the note in pnpm-workspace.yaml.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']
   - package-ecosystem: github-actions
     directory: /
     schedule:
