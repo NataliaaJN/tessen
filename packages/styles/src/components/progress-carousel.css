@@ -1,0 +1,132 @@
+/* ProgressCarousel: slides that advance on their own, each tab showing the time left. Contract: @tessen-ui/core progressCarouselContract. Overrides: --t-progress-carousel-duration, --t-progress-carousel-height. */
+@layer tessen.components {
+  .t-progress-carousel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--tessen-space-2);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--tessen-font-size-sm);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-progress-carousel__stage {
+    display: grid;
+    justify-self: stretch;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    list-style: none;
+  }
+  .t-progress-carousel__slide {
+    grid-area: 1 / 1;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--tessen-space-1);
+    min-block-size: var(--t-progress-carousel-height, 7rem);
+    margin: 0;
+    padding: var(--tessen-space-3);
+    background: color-mix(
+      in oklab,
+      var(--tessen-color-action-primary-default) calc(8% + var(--_i) * 7%),
+      var(--tessen-color-surface-raised)
+    );
+    text-align: center;
+    opacity: 0;
+    scale: 1.08;
+    clip-path: inset(0 0 0 100%);
+    transition:
+      clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+      scale 0.9s cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 0.7s step-end;
+  }
+  .t-progress-carousel__slide[data-active] {
+    z-index: 1;
+    opacity: 1;
+    scale: 1;
+    clip-path: inset(0);
+    transition:
+      clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+      scale 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .t-progress-carousel__icon {
+    font-size: 2.25rem;
+  }
+  .t-progress-carousel__tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    justify-self: stretch;
+    gap: var(--tessen-space-2);
+  }
+  .t-progress-carousel__tab {
+    display: grid;
+    gap: var(--tessen-space-1);
+    min-inline-size: 0;
+    padding: var(--tessen-space-1) 0;
+    border: 0;
+    background: none;
+    color: var(--tessen-color-text-secondary);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .t-progress-carousel__tab[aria-current] {
+    color: var(--tessen-color-text-primary);
+  }
+  .t-progress-carousel__tab:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-progress-carousel__track {
+    overflow: hidden;
+    block-size: 0.2rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+  }
+  .t-progress-carousel__bar {
+    display: block;
+    block-size: 100%;
+    background: var(--tessen-color-action-primary-default);
+    transform-origin: left;
+    animation: t-progress-carousel var(--t-progress-carousel-duration, 5s) linear forwards;
+  }
+  .t-progress-carousel[data-paused] .t-progress-carousel__bar {
+    animation-play-state: paused;
+  }
+  @keyframes t-progress-carousel {
+    from {
+      scale: 0 1;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-progress-carousel__slide,
+  [data-tessen-motion='off'] .t-progress-carousel__slide {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-progress-carousel__slide {
+      transition: none;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-progress-carousel__bar,
+  [data-tessen-motion='off'] .t-progress-carousel__bar {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-progress-carousel__bar {
+      animation: none;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-progress-carousel__toggle,
+  [data-tessen-motion='off'] .t-progress-carousel__toggle {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-progress-carousel__toggle {
+      display: none;
+    }
+  }
+}

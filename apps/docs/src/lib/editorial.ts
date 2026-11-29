@@ -365,6 +365,126 @@ export const editorial: Record<string, Editorial> = {
     instead: [["slider","la precisión importa más que el carácter."]],
     rules: ["Se arrastra en vertical y se maneja con las flechas."],
   },
+  "swap-grid": {
+    use: "Reorganiza un panel intercambiando dos piezas, arrastrando o eligiéndolas.",
+    instead: [["sortable-list","el orden es una lista y hay que insertar entre elementos."]],
+    rules: ["Piezas del mismo tamaño y fáciles de reconocer."],
+  },
+  "stacking-cards": {
+    use: "Cuenta pasos en orden mientras las tarjetas se apilan al desplazar.",
+    instead: [["card-deck","se pasa de tarjeta con un gesto, sin desplazamiento."]],
+    rules: ["Pocas tarjetas, cada una con una sola idea."],
+  },
+  "expanding-cards": {
+    use: "Abre el detalle de una tarjeta sin salir del lugar.",
+    instead: [["dialog","la tarea necesita interrumpir toda la página."]],
+    rules: ["El detalle debe caber sin apenas desplazamiento."],
+  },
+  "accordion-gallery": {
+    use: "Muestra pocas opciones visuales y amplía la elegida.",
+    instead: [["tabs","el contenido es largo o textual."]],
+    rules: ["De tres a cinco paneles."],
+  },
+  "split-flap": {
+    use: "Presenta un texto corto que cambia, como un panel de salidas.",
+    instead: [["text-swap","solo hay que sustituir una palabra con discreción."]],
+    rules: ["Textos cortos, sin tildes: letras y números."],
+  },
+  "beam-link": {
+    use: "Ilustra que varias fuentes alimentan un mismo destino.",
+    instead: [["timeline","importa el orden en el tiempo."]],
+    rules: ["Etiquetas de una o dos palabras."],
+  },
+  "layer-reveal": {
+    use: "Explica cómo se relacionan unas piezas separándolas en capas.",
+    instead: [["card-stack","son avisos que hay que leer."]],
+    rules: ["De tres a cuatro capas."],
+  },
+  "prism-views": {
+    use: "Gira entre pocas vistas de un mismo conjunto de datos.",
+    instead: [["tabs","el contenido es largo o textual."]],
+    rules: ["De tres a cuatro vistas, con textos breves."],
+  },
+  "tide-menu": {
+    use: "Cambia de herramienta enseñando junto a ella su contexto.",
+    instead: [["segmented-control","solo hay que elegir una opción."]],
+    rules: ["De tres a cinco herramientas con icono."],
+  },
+  "approval-stamp": {
+    use: "Cierra una revisión con una marca visible.",
+    instead: [["status-button","la acción tarda y hay que mostrar su estado."]],
+    rules: ["Etiqueta de sello de una palabra."],
+  },
+  "depth-trail": {
+    use: "Recorre niveles dejando a la vista de dónde vienes.",
+    instead: [["breadcrumbs","basta con enlaces a los niveles superiores."]],
+    rules: ["Pocos niveles, con un título cada uno."],
+  },
+  "transfer-bridge": {
+    use: "Lleva piezas elegidas a un destino y muestra el recorrido.",
+    instead: [["sortable-list","lo que importa es el orden."]],
+    rules: ["Iconos distinguibles; el nombre se anuncia aparte."],
+  },
+  "process-ring": {
+    use: "Avanza por etapas manteniendo el objetivo en el centro.",
+    instead: [["stepper","cada etapa tiene un formulario o texto largo."]],
+    rules: ["De tres a seis etapas, de una palabra."],
+  },
+  "magnifier": {
+    use: "Amplía un detalle sin cambiar la escala del conjunto.",
+    instead: [["compare-slider","hay que comparar dos estados."]],
+    rules: ["El contenido debe entenderse también sin la lente."],
+  },
+  "gather-select": {
+    use: "Reúne varias piezas y acerca las acciones a la selección.",
+    instead: [["checkbox","la selección forma parte de un formulario."]],
+    rules: ["La acción necesita al menos dos piezas."],
+  },
+  "stage-detail": {
+    use: "Enseña una ficha sin perder de vista las demás.",
+    instead: [["expanding-cards","el detalle debe ocupar todo el espacio."]],
+    rules: ["Tres o cuatro fichas."],
+  },
+  "booking-flow": {
+    use: "Reserva día y hora en una sola superficie.",
+    instead: [["stepper","la reserva pide más datos."]],
+    rules: ["Pocos días y pocas horas visibles."],
+  },
+  "crossing-list": {
+    use: "Pasa tareas entre dos estados sin perder de vista cuál es cuál.",
+    instead: [["checkbox","la tarea no necesita cambiar de sitio."]],
+    rules: ["Nombres de una o dos palabras."],
+  },
+  "quantity-stack": {
+    use: "Elige cuántas unidades se quieren y resume el total.",
+    instead: [["slider","el valor es continuo."]],
+    rules: ["Un solo producto por pieza."],
+  },
+  "carousel": {
+    use: "Recorre fichas deslizando, con flechas o con puntos.",
+    instead: [["grid","hay que verlas todas a la vez."]],
+    rules: ["Lo importante, en la primera ficha."],
+  },
+  "coverflow": {
+    use: "Hojea portadas en profundidad con la elegida de frente.",
+    instead: [["carousel","cada ficha tiene texto que leer."]],
+    rules: ["Cinco portadas o más."],
+  },
+  "progress-carousel": {
+    use: "Presenta destacados que avanzan solos y muestran cuánto queda.",
+    instead: [["carousel","la persona debe marcar el ritmo."]],
+    rules: ["Tres o cuatro destacados con títulos cortos."],
+  },
+  "thumbnail-carousel": {
+    use: "Una galería con miniaturas para saltar a cualquier imagen.",
+    instead: [["carousel","no hace falta saltar entre fichas."]],
+    rules: ["Miniaturas que se distingan entre sí."],
+  },
+  "card-deck": {
+    use: "Recorre un mazo de tarjetas arrastrando la de arriba hasta el fondo.",
+    instead: [["card-stack","hay que ver todos los avisos a la vez."]],
+    rules: ["Una idea por tarjeta, con título corto."],
+  },
   "card-fan": {
     use: "Presenta pocas opciones como una mano de cartas.",
     instead: [["radio-group","es un formulario."]],

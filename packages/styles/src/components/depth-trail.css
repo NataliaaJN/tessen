@@ -1,0 +1,76 @@
+/* DepthTrail: levels that leave a trail behind as you go deeper. Contract: @tessen-ui/core depthTrailContract. */
+@layer tessen.components {
+  .t-depth-trail {
+    display: grid;
+    justify-items: center;
+    gap: var(--tessen-space-3);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-depth-trail__stack {
+    display: grid;
+    margin: 0;
+    padding: 1.75rem 0 0 2rem;
+    list-style: none;
+    perspective: 900px;
+  }
+  .t-depth-trail__level {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: center;
+    gap: var(--tessen-space-1);
+    box-sizing: border-box;
+    inline-size: 10rem;
+    min-block-size: 7rem;
+    margin: 0;
+    padding: var(--tessen-space-4);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    box-shadow: 0 0.5rem 1.25rem color-mix(in srgb, black 25%, transparent);
+    translate: calc(var(--_distance) * -1rem) calc(var(--_distance) * -0.8rem);
+    scale: calc(1 - var(--_distance) * 0.06);
+    transform-origin: top left;
+    transition:
+      translate 0.7s cubic-bezier(0.3, 1.3, 0.5, 1),
+      scale 0.7s cubic-bezier(0.3, 1.3, 0.5, 1),
+      transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1),
+      opacity var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+  .t-depth-trail__level[data-state='past'] {
+    cursor: pointer;
+  }
+  /* Content of the levels behind fades, their outline stays. */
+  .t-depth-trail__level[data-state='past'] > * {
+    opacity: 0.25;
+  }
+  .t-depth-trail__level[data-state='future'] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(5rem) rotateY(-35deg) scale(0.8);
+  }
+  .t-depth-trail__icon {
+    font-size: 1.35rem;
+  }
+  .t-depth-trail__title {
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-depth-trail__description {
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-sm);
+  }
+  .t-depth-trail__controls {
+    display: flex;
+    gap: var(--tessen-space-2);
+  }
+  [data-tessen-motion='reduced'] .t-depth-trail__level,
+  [data-tessen-motion='off'] .t-depth-trail__level {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-depth-trail__level {
+      transition: none;
+    }
+  }
+}

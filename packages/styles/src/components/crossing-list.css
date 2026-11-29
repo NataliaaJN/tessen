@@ -1,0 +1,82 @@
+/* CrossingList: tasks that keep their identity as they cross between two sides. Contract: @tessen-ui/core crossingListContract. */
+@layer tessen.components {
+  .t-crossing-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--tessen-space-2);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--tessen-font-size-sm);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-crossing-list__column {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--tessen-space-2);
+  }
+  .t-crossing-list__heading {
+    display: flex;
+    align-items: center;
+    gap: var(--tessen-space-2);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-crossing-list__count {
+    display: grid;
+    place-items: center;
+    min-inline-size: 1.35rem;
+    block-size: 1.35rem;
+    border-radius: 999px;
+    background: var(--tessen-color-surface-raised);
+    animation: t-crossing-list-count 0.4s var(--tessen-motion-easing-decelerate);
+  }
+  @keyframes t-crossing-list-count {
+    40% {
+      scale: 1.35;
+    }
+  }
+  .t-crossing-list__list {
+    display: grid;
+    align-content: start;
+    gap: var(--tessen-space-1);
+    min-block-size: 8rem;
+    margin: 0;
+    padding: var(--tessen-space-1);
+    border: 1px dashed color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    list-style: none;
+  }
+  .t-crossing-list__list > li {
+    display: grid;
+    margin: 0;
+  }
+  .t-crossing-list__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--tessen-space-2);
+    padding: var(--tessen-space-2);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-md);
+    background: var(--tessen-color-surface-raised);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .t-crossing-list__column[data-done] .t-crossing-list__item {
+    border-color: color-mix(in srgb, var(--tessen-color-action-primary-default) 55%, transparent);
+  }
+  .t-crossing-list__item:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  [data-tessen-motion='reduced'] .t-crossing-list__count,
+  [data-tessen-motion='off'] .t-crossing-list__count {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-crossing-list__count {
+      animation: none;
+    }
+  }
+}

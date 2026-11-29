@@ -7,6 +7,13 @@ import {
   logoCarouselContract,
   preloaderContract,
   flipGridContract,
+  cardDeckContract,
+  beamLinkContract,
+  splitFlapContract,
+  accordionGalleryContract,
+  expandingCardsContract,
+  stackingCardsContract,
+  swapGridContract,
   floatingMenuContract,
   underlayNavContract,
   slideshowContract,
@@ -25,6 +32,13 @@ import {
   TLogoCarousel,
   TPreloader,
   TFlipGrid,
+  TCardDeck,
+  TBeamLink,
+  TSplitFlap,
+  TAccordionGallery,
+  TExpandingCards,
+  TStackingCards,
+  TSwapGrid,
   TFloatingMenu,
   TUnderlayNav,
   TSlideshow,
@@ -77,6 +91,92 @@ const cases: [Parameters<typeof runContract>[0], Component, VueAdapterOptions][]
       props: { progress: 40, label: 'Loading' },
       labelAs: 'none',
       slots: { default: 'Your workspace is ready' },
+    },
+  ],
+  [
+    cardDeckContract,
+    TCardDeck,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', title: 'One' },
+          { value: 'two', title: 'Two' },
+          { value: 'three', title: 'Three' },
+        ],
+      },
+    },
+  ],
+  [
+    swapGridContract,
+    TSwapGrid,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', label: 'One' },
+          { value: 'two', label: 'Two' },
+          { value: 'three', label: 'Three' },
+        ],
+      },
+    },
+  ],
+  [
+    stackingCardsContract,
+    TStackingCards,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', title: 'One' },
+          { value: 'two', title: 'Two' },
+          { value: 'three', title: 'Three' },
+        ],
+      },
+    },
+  ],
+  [
+    expandingCardsContract,
+    TExpandingCards,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', title: 'One' },
+          { value: 'two', title: 'Two' },
+          { value: 'three', title: 'Three' },
+        ],
+      },
+    },
+  ],
+  [
+    accordionGalleryContract,
+    TAccordionGallery,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', title: 'One' },
+          { value: 'two', title: 'Two' },
+          { value: 'three', title: 'Three' },
+        ],
+      },
+    },
+  ],
+  [splitFlapContract, TSplitFlap, { labelAs: 'none', props: { text: 'Gate 12' } }],
+  [
+    beamLinkContract,
+    TBeamLink,
+    {
+      labelAs: 'none',
+      props: {
+        hub: 'Hub',
+        items: [
+          { value: 'one', label: 'One' },
+          { value: 'two', label: 'Two' },
+          { value: 'three', label: 'Three' },
+        ],
+      },
     },
   ],
   [

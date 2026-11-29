@@ -1,0 +1,120 @@
+/* GatherSelect: chosen pieces lift a shared tray with the actions for them. Contract: @tessen-ui/core gatherSelectContract. */
+@layer tessen.components {
+  .t-gather-select {
+    display: grid;
+    justify-items: center;
+    gap: var(--tessen-space-3);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+    perspective: 600px;
+  }
+  .t-gather-select__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--tessen-space-2);
+    margin: 0;
+    padding: 0.5rem 0 0;
+    list-style: none;
+  }
+  .t-gather-select__grid > li {
+    display: grid;
+    margin: 0;
+  }
+  .t-gather-select__piece {
+    position: relative;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--tessen-space-1);
+    inline-size: 4rem;
+    block-size: 5rem;
+    padding: var(--tessen-space-1);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-md);
+    background: var(--tessen-color-surface-raised);
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-sm);
+    cursor: pointer;
+    transition:
+      translate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1),
+      rotate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .t-gather-select__piece[aria-pressed='true'] {
+    border-color: var(--tessen-color-focus-ring);
+    translate: 0 -0.5rem;
+    rotate: -3deg;
+  }
+  .t-gather-select__piece[aria-pressed='true']::after {
+    content: '✓';
+    position: absolute;
+    top: -0.4rem;
+    right: -0.4rem;
+    display: grid;
+    place-items: center;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    border-radius: 50%;
+    background: var(--tessen-color-action-primary-default);
+    color: var(--tessen-color-text-on-action);
+    font-size: 0.7rem;
+  }
+  .t-gather-select__piece:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-gather-select__icon {
+    font-size: 1.5rem;
+  }
+  .t-gather-select__tray {
+    display: flex;
+    align-items: center;
+    gap: var(--tessen-space-2);
+    padding: var(--tessen-space-1) var(--tessen-space-2) var(--tessen-space-1) var(--tessen-space-3);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: 999px;
+    background: var(--tessen-color-surface-raised);
+    box-shadow: 0 0.5rem 1.25rem color-mix(in srgb, black 25%, transparent);
+    font-size: var(--tessen-font-size-sm);
+    opacity: 0;
+    transform: translateY(1rem) scale(0.7) rotateX(-35deg);
+    transition:
+      transform 0.55s cubic-bezier(0.3, 1.45, 0.5, 1),
+      opacity var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+  .t-gather-select__tray[data-open] {
+    opacity: 1;
+    transform: none;
+  }
+  .t-gather-select__count {
+    display: inline-block;
+    font-weight: var(--tessen-font-weight-medium);
+    animation: t-gather-select-count 0.3s var(--tessen-motion-easing-decelerate);
+  }
+  @keyframes t-gather-select-count {
+    from {
+      translate: 0 0.5em;
+      opacity: 0;
+    }
+  }
+  [data-tessen-motion='reduced'] :is(.t-gather-select__piece, .t-gather-select__tray),
+  [data-tessen-motion='off'] :is(.t-gather-select__piece, .t-gather-select__tray) {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) :is(.t-gather-select__piece, .t-gather-select__tray) {
+      transition: none;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-gather-select__count,
+  [data-tessen-motion='off'] .t-gather-select__count {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-gather-select__count {
+      animation: none;
+    }
+  }
+}

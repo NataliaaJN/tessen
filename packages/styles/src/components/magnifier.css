@@ -1,0 +1,64 @@
+/* Magnifier: a lens that enlarges what is under it and leaves the rest as it is. Contract: @tessen-ui/core magnifierContract. Overrides: --t-magnifier-height, --t-magnifier-size. */
+@layer tessen.components {
+  .t-magnifier {
+    --_lens: var(--t-magnifier-size, 6rem);
+    position: relative;
+    overflow: hidden;
+    container-type: size;
+    inline-size: 100%;
+    block-size: var(--t-magnifier-height, 10rem);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .t-magnifier:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-magnifier__base,
+  .t-magnifier__zoom {
+    display: grid;
+    place-content: center;
+    inline-size: 100cqi;
+    block-size: 100cqb;
+  }
+  .t-magnifier__lens {
+    position: absolute;
+    left: calc(var(--_x) * 100cqi - var(--_lens) / 2);
+    top: calc(var(--_y) * 100cqb - var(--_lens) / 2);
+    overflow: hidden;
+    inline-size: var(--_lens);
+    block-size: var(--_lens);
+    border: 2px solid color-mix(in srgb, var(--tessen-color-text-primary) 45%, transparent);
+    border-radius: 50%;
+    background: var(--tessen-color-surface-raised);
+    box-shadow:
+      0 0.5rem 1.25rem color-mix(in srgb, black 35%, transparent),
+      inset 0 0 1rem color-mix(in srgb, black 20%, transparent);
+    pointer-events: none;
+    transition:
+      left var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate),
+      top var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate);
+  }
+  /* The point under the middle of the lens stays there when enlarged. */
+  .t-magnifier__zoom {
+    transform-origin: 0 0;
+    translate: calc(var(--_lens) / 2 - 2px - var(--_x) * 100cqi * var(--_zoom))
+      calc(var(--_lens) / 2 - 2px - var(--_y) * 100cqb * var(--_zoom));
+    scale: var(--_zoom);
+    transition: translate var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate);
+  }
+  [data-tessen-motion='reduced'] :is(.t-magnifier__lens, .t-magnifier__zoom),
+  [data-tessen-motion='off'] :is(.t-magnifier__lens, .t-magnifier__zoom) {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) :is(.t-magnifier__lens, .t-magnifier__zoom) {
+      transition: none;
+    }
+  }
+}

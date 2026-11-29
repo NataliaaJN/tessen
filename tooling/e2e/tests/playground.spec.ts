@@ -66,7 +66,7 @@ test('every component renders in Vue and React without errors', async ({ page })
   const slugs = await page
     .locator('#component option')
     .evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
-  expect(slugs.length).toBe(96);
+  expect(slugs.length).toBe(120);
   for (const slug of slugs) {
     await page.locator('#component').selectOption(slug);
     for (const fw of ['Vue', 'React'] as const) {

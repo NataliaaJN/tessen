@@ -46,6 +46,30 @@ import {
   progressRingContract,
   burstContract,
   knobContract,
+  cardDeckContract,
+  thumbnailCarouselContract,
+  progressCarouselContract,
+  coverflowContract,
+  carouselContract,
+  quantityStackContract,
+  crossingListContract,
+  bookingFlowContract,
+  stageDetailContract,
+  gatherSelectContract,
+  magnifierContract,
+  processRingContract,
+  transferBridgeContract,
+  depthTrailContract,
+  approvalStampContract,
+  tideMenuContract,
+  prismViewsContract,
+  layerRevealContract,
+  beamLinkContract,
+  splitFlapContract,
+  accordionGalleryContract,
+  expandingCardsContract,
+  stackingCardsContract,
+  swapGridContract,
   cardFanContract,
   dropZoneContract,
   scrollFadeContract,
@@ -948,6 +972,337 @@ const knobRecipe = defineRecipe({
   build: (_s, root) => h('Knob', { ...root, label: 'Volume' }),
 });
 
+const swapGridRecipe = defineRecipe({
+  contract: swapGridContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('SwapGrid', {
+      ...root,
+      items: [
+        { value: 'one', label: 'Research' },
+        { value: 'two', label: 'Sketch' },
+        { value: 'three', label: 'Build' },
+      ],
+    }),
+});
+
+const stackingCardsRecipe = defineRecipe({
+  contract: stackingCardsContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('StackingCards', {
+      ...root,
+      items: [
+        { value: 'one', title: 'Research' },
+        { value: 'two', title: 'Sketch' },
+        { value: 'three', title: 'Build' },
+      ],
+    }),
+});
+
+const expandingCardsRecipe = defineRecipe({
+  contract: expandingCardsContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('ExpandingCards', {
+      ...root,
+      items: [
+        { value: 'one', title: 'Research' },
+        { value: 'two', title: 'Sketch' },
+        { value: 'three', title: 'Build' },
+      ],
+    }),
+});
+
+const accordionGalleryRecipe = defineRecipe({
+  contract: accordionGalleryContract,
+  skip: ['items', 'defaultValue'],
+  build: (_s, root) =>
+    h('AccordionGallery', {
+      ...root,
+      items: [
+        { value: 'one', title: 'Research' },
+        { value: 'two', title: 'Sketch' },
+        { value: 'three', title: 'Build' },
+      ],
+    }),
+});
+
+const splitFlapRecipe = defineRecipe({
+  contract: splitFlapContract,
+  skip: ['text'],
+  build: (_s, root) => h('SplitFlap', { ...root, text: 'Gate 12' }),
+});
+
+const beamLinkRecipe = defineRecipe({
+  contract: beamLinkContract,
+  skip: ['items', 'hub'],
+  build: (_s, root) =>
+    h('BeamLink', {
+      ...root,
+      hub: 'Inbox',
+      items: [
+        { value: 'one', label: 'Research' },
+        { value: 'two', label: 'Sketch' },
+        { value: 'three', label: 'Build' },
+      ],
+    }),
+});
+
+const layerRevealRecipe = defineRecipe({
+  contract: layerRevealContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('LayerReveal', {
+      ...root,
+      items: [
+        { value: 'base', title: 'Foundations', description: 'Tokens and type.' },
+        { value: 'material', title: 'Materials', description: 'Surfaces and light.' },
+        { value: 'experience', title: 'Experience', description: 'What people touch.' },
+      ],
+    }),
+});
+
+const prismViewsRecipe = defineRecipe({
+  contract: prismViewsContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('PrismViews', {
+      ...root,
+      items: [
+        { value: 'ideas', title: 'Ideas', stat: '08', description: 'Open possibilities' },
+        { value: 'doing', title: 'Doing', stat: '03', description: 'With full attention' },
+        { value: 'done', title: 'Done', stat: '05', description: 'A little closer' },
+      ],
+    }),
+});
+
+const tideMenuRecipe = defineRecipe({
+  contract: tideMenuContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('TideMenu', {
+      ...root,
+      items: [
+        { value: 'write', title: 'Write', description: 'Give an idea room.', icon: '✏️' },
+        { value: 'color', title: 'Color', description: 'Set the mood.', icon: '🎨' },
+        { value: 'sound', title: 'Sound', description: 'Add a rhythm.', icon: '🎵' },
+      ],
+    }),
+});
+
+const approvalStampRecipe = defineRecipe({
+  contract: approvalStampContract,
+  skip: ['title'],
+  build: (_s, root) => h('ApprovalStamp', { ...root, title: 'Draft' }),
+});
+
+const depthTrailRecipe = defineRecipe({
+  contract: depthTrailContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('DepthTrail', {
+      ...root,
+      items: [
+        {
+          value: 'collection',
+          title: 'Collection',
+          description: 'A level to discover.',
+          icon: '📁',
+        },
+        { value: 'materials', title: 'Materials', description: 'One step deeper.', icon: '🧱' },
+        { value: 'piece', title: 'Porcelain', description: 'You reached the piece.', icon: '🏺' },
+      ],
+    }),
+});
+
+const transferBridgeRecipe = defineRecipe({
+  contract: transferBridgeContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('TransferBridge', {
+      ...root,
+      items: [
+        { value: 'doc', label: 'Document', icon: '📄' },
+        { value: 'image', label: 'Image', icon: '🖼️' },
+        { value: 'layers', label: 'Layers', icon: '🗂️' },
+        { value: 'note', label: 'Note', icon: '📝' },
+      ],
+    }),
+});
+
+const processRingRecipe = defineRecipe({
+  contract: processRingContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('ProcessRing', {
+      ...root,
+      items: [
+        { value: 'plan', label: 'Prepare', icon: '📄' },
+        { value: 'review', label: 'Review', icon: '👀' },
+        { value: 'approve', label: 'Approve', icon: '✅' },
+        { value: 'send', label: 'Send', icon: '📨' },
+      ],
+    }),
+});
+
+const magnifierRecipe = defineRecipe({
+  contract: magnifierContract,
+  skip: [],
+  build: (_s, root) => h('Magnifier', { ...root }, 'Look closer'),
+});
+
+const gatherSelectRecipe = defineRecipe({
+  contract: gatherSelectContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('GatherSelect', {
+      ...root,
+      items: [
+        { value: 'one', label: 'Study 1', icon: '🔶' },
+        { value: 'two', label: 'Study 2', icon: '🔷' },
+        { value: 'three', label: 'Study 3', icon: '🟢' },
+        { value: 'four', label: 'Study 4', icon: '🟣' },
+      ],
+    }),
+});
+
+const stageDetailRecipe = defineRecipe({
+  contract: stageDetailContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('StageDetail', {
+      ...root,
+      items: [
+        {
+          value: 'shape',
+          title: 'Form',
+          description: 'A surface, an intention and room to explore.',
+          icon: '🔶',
+        },
+        {
+          value: 'matter',
+          title: 'Matter',
+          description: 'What it is made of changes how it feels.',
+          icon: '🟩',
+        },
+        {
+          value: 'rhythm',
+          title: 'Rhythm',
+          description: 'Repetition and pause give it a pulse.',
+          icon: '🟡',
+        },
+      ],
+    }),
+});
+
+const bookingFlowRecipe = defineRecipe({
+  contract: bookingFlowContract,
+  skip: ['days'],
+  build: (_s, root) =>
+    h('BookingFlow', {
+      ...root,
+      days: [
+        { value: 'mon', weekday: 'Mon', label: '16', times: ['09:00', '11:30', '16:00'] },
+        { value: 'tue', weekday: 'Tue', label: '17', times: ['10:00', '12:30'] },
+        { value: 'wed', weekday: 'Wed', label: '18', times: ['09:30', '15:00', '17:30'] },
+      ],
+    }),
+});
+
+const crossingListRecipe = defineRecipe({
+  contract: crossingListContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('CrossingList', {
+      ...root,
+      items: [
+        { value: 'research', label: 'Research' },
+        { value: 'prototype', label: 'Prototype' },
+        { value: 'polish', label: 'Polish' },
+      ],
+    }),
+});
+
+const quantityStackRecipe = defineRecipe({
+  contract: quantityStackContract,
+  skip: ['label'],
+  build: (_s, root) => h('QuantityStack', { ...root, label: 'Notebook', price: 12 }),
+});
+
+const carouselRecipe = defineRecipe({
+  contract: carouselContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('Carousel', {
+      ...root,
+      items: [
+        { value: 'studio', title: 'Studio', description: 'Where ideas take shape.', icon: '🎨' },
+        { value: 'library', title: 'Library', description: 'References within reach.', icon: '📚' },
+        { value: 'garden', title: 'Garden', description: 'A pause to think.', icon: '🌿' },
+      ],
+    }),
+});
+
+const coverflowRecipe = defineRecipe({
+  contract: coverflowContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('Coverflow', {
+      ...root,
+      items: [
+        { value: 'studio', title: 'Studio', description: 'Where ideas take shape.', icon: '🎨' },
+        { value: 'library', title: 'Library', description: 'References within reach.', icon: '📚' },
+        { value: 'garden', title: 'Garden', description: 'A pause to think.', icon: '🌿' },
+        { value: 'workshop', title: 'Workshop', description: 'Tools and materials.', icon: '🛠️' },
+        { value: 'terrace', title: 'Terrace', description: 'Fresh air for a break.', icon: '🌅' },
+      ],
+    }),
+});
+
+const progressCarouselRecipe = defineRecipe({
+  contract: progressCarouselContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('ProgressCarousel', {
+      ...root,
+      items: [
+        { value: 'studio', title: 'Studio', description: 'Where ideas take shape.', icon: '🎨' },
+        { value: 'library', title: 'Library', description: 'References within reach.', icon: '📚' },
+        { value: 'garden', title: 'Garden', description: 'A pause to think.', icon: '🌿' },
+      ],
+    }),
+});
+
+const thumbnailCarouselRecipe = defineRecipe({
+  contract: thumbnailCarouselContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('ThumbnailCarousel', {
+      ...root,
+      items: [
+        { value: 'studio', title: 'Studio', description: 'Where ideas take shape.', icon: '🎨' },
+        { value: 'library', title: 'Library', description: 'References within reach.', icon: '📚' },
+        { value: 'garden', title: 'Garden', description: 'A pause to think.', icon: '🌿' },
+        { value: 'workshop', title: 'Workshop', description: 'Tools and materials.', icon: '🛠️' },
+      ],
+    }),
+});
+
+const cardDeckRecipe = defineRecipe({
+  contract: cardDeckContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('CardDeck', {
+      ...root,
+      items: [
+        { value: 'idea', title: 'Idea', description: 'Drag me away' },
+        { value: 'form', title: 'Form' },
+        { value: 'detail', title: 'Detail' },
+      ],
+    }),
+});
+
 const cardFanRecipe = defineRecipe({
   contract: cardFanContract,
   skip: ['items', 'value', 'defaultValue'],
@@ -1052,9 +1407,10 @@ const preloaderRecipe = defineRecipe({
 
 const flipGridRecipe = defineRecipe({
   contract: flipGridContract,
-  skip: ['items', 'allLabel'],
+  skip: ['items', 'allLabel', 'columnOptions', 'columnsLabel'],
   build: (_s, root) =>
     h('FlipGrid', {
+      columnOptions: [4, 2],
       ...root,
       items: [
         { value: 'paper', label: 'Paper', group: 'Matter' },
@@ -1168,6 +1524,30 @@ export const recipes: Recipe[] = [
   progressRingRecipe,
   burstRecipe,
   knobRecipe,
+  cardDeckRecipe,
+  thumbnailCarouselRecipe,
+  progressCarouselRecipe,
+  coverflowRecipe,
+  carouselRecipe,
+  quantityStackRecipe,
+  crossingListRecipe,
+  bookingFlowRecipe,
+  stageDetailRecipe,
+  gatherSelectRecipe,
+  magnifierRecipe,
+  processRingRecipe,
+  transferBridgeRecipe,
+  depthTrailRecipe,
+  approvalStampRecipe,
+  tideMenuRecipe,
+  prismViewsRecipe,
+  layerRevealRecipe,
+  beamLinkRecipe,
+  splitFlapRecipe,
+  accordionGalleryRecipe,
+  expandingCardsRecipe,
+  stackingCardsRecipe,
+  swapGridRecipe,
   cardFanRecipe,
   dropZoneRecipe,
   scrollFadeRecipe,

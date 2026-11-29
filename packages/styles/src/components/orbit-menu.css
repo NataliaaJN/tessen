@@ -1,13 +1,36 @@
-/* OrbitMenu: actions that fan out around one button. Contract: @tessen-ui/core orbitMenuContract. Overrides: --t-orbit-menu-radius. */
+/* OrbitMenu: actions that spiral out around one button. Contract: @tessen-ui/core orbitMenuContract. Overrides: --t-orbit-menu-radius. */
 @layer tessen.components {
   .t-orbit-menu {
-    --_radius: var(--t-orbit-menu-radius, 4.5rem);
+    --_radius: var(--t-orbit-menu-radius, 5.25rem);
     --_size: 2.75rem;
+    --_spring: cubic-bezier(0.3, 1.45, 0.5, 1);
     display: grid;
     place-items: center;
-    inline-size: calc(2 * var(--_radius) + var(--_size));
-    block-size: calc(2 * var(--_radius) + var(--_size));
+    inline-size: calc(2 * var(--_radius) + var(--_size) + 2.5rem);
+    block-size: calc(2 * var(--_radius) + var(--_size) + 2.5rem);
     font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  /* The orbit the actions travel to. */
+  .t-orbit-menu::before {
+    content: '';
+    grid-area: 1 / 1;
+    inline-size: calc(2 * var(--_radius));
+    block-size: calc(2 * var(--_radius));
+    border: 1px dashed color-mix(in srgb, var(--tessen-color-text-primary) 18%, transparent);
+    border-radius: 50%;
+    opacity: 0;
+    scale: 0.45;
+    rotate: -60deg;
+    transition:
+      scale 0.55s cubic-bezier(0.23, 1, 0.32, 1),
+      rotate 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+      opacity var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+  .t-orbit-menu[data-open]::before {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
   }
   .t-orbit-menu__trigger,
   .t-orbit-menu__item {
@@ -18,60 +41,112 @@
     block-size: var(--_size);
     padding: 0;
     border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 16%, transparent);
-    border-radius: 50%;
+    border-radius: var(--tessen-radius-lg);
     background: var(--tessen-color-surface-raised);
-    color: var(--tessen-color-text-primary);
+    color: inherit;
     font: inherit;
     font-size: var(--tessen-font-size-lg);
     cursor: pointer;
   }
   .t-orbit-menu__trigger {
     z-index: 1;
+    inline-size: calc(var(--_size) * 1.2);
+    block-size: calc(var(--_size) * 1.2);
     background: var(--tessen-color-action-primary-default);
     color: var(--tessen-color-text-on-action);
-    transition: rotate var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+    font-size: 1.5rem;
+    box-shadow: 0 0.5rem 1.25rem color-mix(in srgb, black 30%, transparent);
+    transition:
+      rotate 0.5s var(--_spring),
+      scale 0.5s var(--_spring),
+      border-radius 0.4s var(--tessen-motion-easing-decelerate);
   }
   .t-orbit-menu[data-open] .t-orbit-menu__trigger {
-    rotate: 45deg;
+    border-radius: 50%;
+    rotate: 135deg;
+    scale: 0.9;
   }
+  /* Closed, each action waits at the centre, a third of a turn behind: opening draws a spiral. */
   .t-orbit-menu__item {
     visibility: hidden;
     opacity: 0;
-    scale: 0.8;
-    transition-property: translate, scale, opacity, visibility;
-    transition-duration: var(--tessen-motion-duration-normal);
-    transition-timing-function: var(--tessen-motion-easing-decelerate);
+    scale: 0.35;
+    transform: rotate(calc(var(--_angle) - 120deg)) translate(0rem)
+      rotate(calc(120deg - var(--_angle)));
+    transition:
+      transform 0.45s var(--_spring),
+      scale 0.45s var(--_spring),
+      opacity 0.25s var(--tessen-motion-easing-decelerate),
+      visibility 0.45s;
   }
   .t-orbit-menu[data-open] .t-orbit-menu__item {
     visibility: visible;
     opacity: 1;
     scale: 1;
-    translate: calc(var(--_x) * var(--_radius)) calc(var(--_y) * var(--_radius));
-    transition-duration: var(--tessen-motion-duration-slow);
-    transition-delay: calc(var(--tessen-motion-stagger-step) * var(--_i) * 0.7);
+    transform: rotate(var(--_angle)) translate(var(--_radius)) rotate(calc(0deg - var(--_angle)));
+    transition-delay: calc(var(--_i) * 45ms);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .t-orbit-menu[data-open] .t-orbit-menu__item:hover {
+      scale: 1.14;
+      transition-delay: 0s;
+    }
   }
   .t-orbit-menu__trigger:focus-visible,
   .t-orbit-menu__item:focus-visible {
     outline: 2px solid var(--tessen-color-focus-ring);
     outline-offset: 2px;
   }
+  /* A square box for the icon, so its line height cannot push it off centre. */
+  .t-orbit-menu__item > span:first-child {
+    display: grid;
+    place-items: center;
+    inline-size: 1.5em;
+    block-size: 1.5em;
+    line-height: 1;
+  }
+  /* The cross is drawn, not typed: a "+" glyph does not sit in the middle of its box. */
+  .t-orbit-menu__trigger > span {
+    display: grid;
+    place-items: center;
+    font-size: 0;
+  }
+  .t-orbit-menu__trigger > span::before,
+  .t-orbit-menu__trigger > span::after {
+    content: '';
+    grid-area: 1 / 1;
+    inline-size: 1.15rem;
+    block-size: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .t-orbit-menu__trigger > span::after {
+    rotate: 90deg;
+  }
   .t-orbit-menu__label {
     position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    top: calc(100% + 0.15rem);
+    font-size: 0.7rem;
+    line-height: 1.2;
     white-space: nowrap;
   }
+  /* Upper actions are named above, so no name falls between them and the centre. */
+  .t-orbit-menu__item[data-side='above'] > .t-orbit-menu__label {
+    top: auto;
+    bottom: calc(100% + 0.15rem);
+  }
   /* Reduced motion: the actions fade in already in place. */
-  [data-tessen-motion='reduced'] .t-orbit-menu__item {
-    translate: calc(var(--_x) * var(--_radius)) calc(var(--_y) * var(--_radius));
+  [data-tessen-motion='reduced'] .t-orbit-menu__item,
+  [data-tessen-motion='off'] .t-orbit-menu__item {
     scale: 1;
+    transform: rotate(var(--_angle)) translate(var(--_radius)) rotate(calc(0deg - var(--_angle)));
+    transition-property: opacity, visibility;
   }
   @media (prefers-reduced-motion: reduce) {
     :root:not([data-tessen-motion-override]) .t-orbit-menu__item {
-      translate: calc(var(--_x) * var(--_radius)) calc(var(--_y) * var(--_radius));
       scale: 1;
+      transform: rotate(var(--_angle)) translate(var(--_radius)) rotate(calc(0deg - var(--_angle)));
+      transition-property: opacity, visibility;
     }
   }
 }

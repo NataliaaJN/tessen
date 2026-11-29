@@ -14,13 +14,18 @@ const ON_MOUNT = new Set([
   'progress-ring',
   'reveal',
   'scramble-text',
+  'booking-flow',
+  'process-ring',
+  'quantity-stack',
   'signature',
+  'tide-menu',
+  'split-flap',
   'text-reveal',
   'text-swap',
   'typewriter',
 ]);
 /** Se mueven en bucle con CSS: basta con pausarlas en reposo (lo hace la hoja de estilos). */
-const LOOPS = new Set(['border-beam', 'loader', 'marquee', 'shimmer-text', 'wavy-text']);
+const LOOPS = new Set(['beam-link', 'border-beam', 'loader', 'marquee', 'progress-carousel', 'shimmer-text', 'wavy-text']);
 
 export default function MotionStage({ slug }: { slug: string }) {
   const root = useRef<HTMLDivElement>(null);

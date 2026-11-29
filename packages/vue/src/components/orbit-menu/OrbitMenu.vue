@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { orbitMenuVariants } from '@tessen-ui/core/contracts/orbit-menu';
-import { orbitPoint, type MotionItem } from '@tessen-ui/core/motion';
+import { orbitSide, type MotionItem } from '@tessen-ui/core/motion';
 import { computed, ref, useTemplateRef } from 'vue';
 
 defineOptions({ name: 'TOrbitMenu' });
@@ -52,13 +52,10 @@ function choose(value: string) {
       :key="item.value"
       type="button"
       class="t-orbit-menu__item"
+      :data-side="orbitSide(index, items.length)"
       :title="item.label"
       :inert="!open"
-      :style="{
-        '--_i': index,
-        '--_x': orbitPoint(index, items.length).x,
-        '--_y': orbitPoint(index, items.length).y,
-      }"
+      :style="{ '--_i': index, '--_angle': `${(index * 360) / items.length - 90}deg` }"
       @click="choose(item.value)"
     >
       <span aria-hidden="true">{{ item.icon ?? item.label.charAt(0) }}</span>

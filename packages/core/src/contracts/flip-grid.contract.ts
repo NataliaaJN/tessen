@@ -42,6 +42,8 @@ export const flipGridContract = defineContract({
   props: [
     { name: 'items', type: 'string', required: true },
     { name: 'allLabel', type: 'string' },
+    { name: 'columnOptions', type: 'string' },
+    { name: 'columnsLabel', type: 'string' },
   ],
   cases,
 });

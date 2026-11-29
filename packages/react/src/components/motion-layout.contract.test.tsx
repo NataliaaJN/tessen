@@ -7,6 +7,13 @@ import {
   logoCarouselContract,
   preloaderContract,
   flipGridContract,
+  cardDeckContract,
+  beamLinkContract,
+  splitFlapContract,
+  accordionGalleryContract,
+  expandingCardsContract,
+  stackingCardsContract,
+  swapGridContract,
   floatingMenuContract,
   underlayNavContract,
   slideshowContract,
@@ -25,6 +32,13 @@ import {
   LogoCarousel,
   Preloader,
   FlipGrid,
+  CardDeck,
+  BeamLink,
+  SplitFlap,
+  AccordionGallery,
+  ExpandingCards,
+  StackingCards,
+  SwapGrid,
   FloatingMenu,
   UnderlayNav,
   Slideshow,
@@ -76,6 +90,92 @@ const cases: [Parameters<typeof runContract>[0], unknown, ReactAdapterOptions][]
     {
       labelAs: 'none',
       props: { progress: 40, label: 'Loading', children: 'Your workspace is ready' },
+    },
+  ],
+  [
+    cardDeckContract,
+    CardDeck,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', title: 'One' },
+          { value: 'two', title: 'Two' },
+          { value: 'three', title: 'Three' },
+        ],
+      },
+    },
+  ],
+  [
+    swapGridContract,
+    SwapGrid,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', label: 'One' },
+          { value: 'two', label: 'Two' },
+          { value: 'three', label: 'Three' },
+        ],
+      },
+    },
+  ],
+  [
+    stackingCardsContract,
+    StackingCards,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', title: 'One' },
+          { value: 'two', title: 'Two' },
+          { value: 'three', title: 'Three' },
+        ],
+      },
+    },
+  ],
+  [
+    expandingCardsContract,
+    ExpandingCards,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', title: 'One' },
+          { value: 'two', title: 'Two' },
+          { value: 'three', title: 'Three' },
+        ],
+      },
+    },
+  ],
+  [
+    accordionGalleryContract,
+    AccordionGallery,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', title: 'One' },
+          { value: 'two', title: 'Two' },
+          { value: 'three', title: 'Three' },
+        ],
+      },
+    },
+  ],
+  [splitFlapContract, SplitFlap, { labelAs: 'none', props: { text: 'Gate 12' } }],
+  [
+    beamLinkContract,
+    BeamLink,
+    {
+      labelAs: 'none',
+      props: {
+        hub: 'Hub',
+        items: [
+          { value: 'one', label: 'One' },
+          { value: 'two', label: 'Two' },
+          { value: 'three', label: 'Three' },
+        ],
+      },
     },
   ],
   [

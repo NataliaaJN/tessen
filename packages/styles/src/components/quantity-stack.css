@@ -1,0 +1,137 @@
+/* QuantityStack: the quantity builds a small pile and the summary unfolds from it. Contract: @tessen-ui/core quantityStackContract. */
+@layer tessen.components {
+  .t-quantity-stack {
+    display: grid;
+    box-sizing: border-box;
+    inline-size: min(100%, 15rem);
+    margin-inline: auto;
+    padding: var(--tessen-space-3);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--tessen-font-size-sm);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-quantity-stack__product {
+    display: flex;
+    align-items: center;
+    gap: var(--tessen-space-4);
+  }
+  .t-quantity-stack__pile {
+    display: grid;
+    inline-size: 4rem;
+    block-size: 5rem;
+    padding: 1rem 0 0 1rem;
+    perspective: 600px;
+  }
+  .t-quantity-stack__unit {
+    grid-area: 1 / 1;
+    inline-size: 2.5rem;
+    block-size: 3.5rem;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 35%, transparent);
+    border-radius: var(--tessen-radius-sm);
+    background: color-mix(
+      in oklab,
+      var(--tessen-color-action-primary-default) 45%,
+      var(--tessen-color-surface-raised)
+    );
+    translate: calc(var(--_i) * -0.2rem) calc(var(--_i) * -0.2rem);
+    transform: rotateY(-20deg) rotate(-8deg);
+    animation: t-quantity-stack-drop 0.45s cubic-bezier(0.3, 1.45, 0.5, 1) backwards;
+  }
+  @keyframes t-quantity-stack-drop {
+    from {
+      opacity: 0;
+      translate: 0 -2rem;
+    }
+  }
+  .t-quantity-stack__about {
+    display: grid;
+    gap: var(--tessen-space-1);
+  }
+  .t-quantity-stack__name {
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-quantity-stack__counter {
+    display: flex;
+    align-items: center;
+    gap: var(--tessen-space-3);
+  }
+  .t-quantity-stack__step {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-md);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .t-quantity-stack__step:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .t-quantity-stack__step:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-quantity-stack__fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transform: perspective(500px) rotateX(-45deg);
+    transform-origin: top;
+    transition:
+      grid-template-rows 0.55s cubic-bezier(0.3, 1.2, 0.5, 1),
+      transform 0.55s cubic-bezier(0.3, 1.2, 0.5, 1),
+      opacity var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate),
+      visibility var(--tessen-motion-duration-slow);
+  }
+  .t-quantity-stack[data-open] .t-quantity-stack__fold {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .t-quantity-stack__summary {
+    display: grid;
+    align-content: start;
+    gap: var(--tessen-space-2);
+    min-block-size: 0;
+    overflow: hidden;
+  }
+  .t-quantity-stack__total {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--tessen-space-2);
+    margin-block-start: var(--tessen-space-2);
+    padding-block-start: var(--tessen-space-2);
+    border-block-start: 1px solid
+      color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+  }
+  .t-quantity-stack__toggle {
+    justify-self: center;
+    margin-block-start: var(--tessen-space-2);
+  }
+  [data-tessen-motion='reduced'] .t-quantity-stack__fold,
+  [data-tessen-motion='off'] .t-quantity-stack__fold {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-quantity-stack__fold {
+      transition: none;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-quantity-stack__unit,
+  [data-tessen-motion='off'] .t-quantity-stack__unit {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-quantity-stack__unit {
+      animation: none;
+    }
+  }
+}

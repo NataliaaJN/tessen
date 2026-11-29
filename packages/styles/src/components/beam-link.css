@@ -1,0 +1,71 @@
+/* BeamLink: sources wired to a hub, with light travelling along. Contract: @tessen-ui/core beamLinkContract. Overrides: --t-beam-link-color. */
+@layer tessen.components {
+  .t-beam-link {
+    --_row: 3rem;
+    display: grid;
+    grid-template-columns: auto minmax(3rem, 1fr) auto;
+    align-items: center;
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--tessen-font-size-sm);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-beam-link__list {
+    display: grid;
+    grid-auto-rows: var(--_row);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .t-beam-link__item,
+  .t-beam-link__hub {
+    display: flex;
+    align-items: center;
+    gap: var(--tessen-space-2);
+    margin: 0;
+    padding: var(--tessen-space-1) var(--tessen-space-3);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: 999px;
+    background: var(--tessen-color-surface-raised);
+  }
+  .t-beam-link__hub {
+    padding-block: var(--tessen-space-3);
+    border-color: var(--tessen-color-action-primary-default);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-beam-link__wires {
+    inline-size: 100%;
+    block-size: calc(var(--_rows) * var(--_row));
+    fill: none;
+  }
+  .t-beam-link__wire,
+  .t-beam-link__beam {
+    stroke-width: 1.5;
+  }
+  .t-beam-link__wire {
+    stroke: color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+  }
+  .t-beam-link__beam {
+    stroke: var(--t-beam-link-color, var(--tessen-color-action-primary-default));
+    stroke-linecap: round;
+    stroke-dasharray: 18 100;
+    stroke-dashoffset: 18;
+    animation: t-beam-link 2.4s linear infinite;
+    animation-delay: calc(var(--_i) * -0.55s);
+  }
+  @keyframes t-beam-link {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-beam-link__beam,
+  [data-tessen-motion='off'] .t-beam-link__beam {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-beam-link__beam {
+      display: none;
+    }
+  }
+}
