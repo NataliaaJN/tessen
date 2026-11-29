@@ -2,7 +2,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildAll } from './lib/icons.ts';
+import { buildAll, type Category } from './lib/icons.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const svgDir = `${root}src/svg`;
@@ -13,7 +13,9 @@ const sources = Object.fromEntries(
     .map((file) => [file.slice(0, -4), readFileSync(`${svgDir}/${file}`, 'utf8')]),
 );
 
-const outputs = buildAll(sources);
+const catalog = JSON.parse(readFileSync(`${root}src/catalog.json`, 'utf8')) as Category[];
+
+const outputs = buildAll(sources, catalog);
 rmSync(`${root}dist`, { recursive: true, force: true });
 for (const [file, content] of Object.entries(outputs)) {
   mkdirSync(dirname(`${root}dist/${file}`), { recursive: true });

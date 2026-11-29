@@ -9,6 +9,7 @@ import '../styles/docs.css';
 import Icon from '../components/Icon.astro';
 import type { IconName } from '../components/Icon.astro';
 import { byCategory, categoryLabel } from '../lib/data';
+import { icons } from '../lib/icons';
 import { MOTION, motionComponents, staticComponents } from '../lib/motion';
 
 interface Props {
@@ -49,6 +50,7 @@ const sections: { id: string; label: string; href: string; icon: IconName; count
     count: staticComponents.length,
   },
   { id: 'motion', label: 'Motion', href: '/motion/', icon: 'motion', count: motionComponents.length },
+  { id: 'icons', label: 'Iconos', href: '/icons/', icon: 'shapes', count: icons.length },
   { id: 'get-started', label: 'Empezar', href: '/get-started/', icon: 'bolt' },
   { id: 'tokens', label: 'Tokens', href: '/tokens/', icon: 'layers' },
   { id: 'guidelines', label: 'Guías', href: '/guidelines/', icon: 'book' },

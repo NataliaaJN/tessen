@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { buildAll, componentName, parseIcon } from '../scripts/lib/icons.ts';
+import { buildAll, componentName, parseIcon, type Category } from '../scripts/lib/icons.ts';
 
 interface ReactIconProps {
   title?: string;
@@ -24,6 +24,7 @@ const sources = Object.fromEntries(
     .map((file) => [file.slice(0, -4), readFileSync(`${svgDir}/${file}`, 'utf8')]),
 );
 const names = Object.keys(sources);
+const catalog = JSON.parse(readFileSync(`${root}src/catalog.json`, 'utf8')) as Category[];
 
 let outputs: Record<string, string>;
 // Generated into node_modules/.cache so `vue` and `react` resolve from this package.
@@ -31,7 +32,7 @@ let vue: Record<string, unknown>;
 let react: Record<string, FunctionComponent<ReactIconProps>>;
 
 beforeAll(async () => {
-  outputs = buildAll(sources);
+  outputs = buildAll(sources, catalog);
   const dir = `${root}node_modules/.cache/icons-test`;
   for (const target of ['vue', 'react']) {
     mkdirSync(`${dir}/${target}`, { recursive: true });
@@ -51,9 +52,16 @@ const renderVue = (component: unknown, props: Record<string, unknown> = {}) =>
   renderToString(createSSRApp({ render: () => h(component as never, props) }));
 
 describe('source set', () => {
-  it('has a curated, non-empty set with attribution', () => {
-    expect(names.length).toBeGreaterThanOrEqual(30);
-    expect(readFileSync(`${root}LICENSE-lucide.txt`, 'utf8')).toContain('ISC License');
+  it('keeps a complete set where every icon has a category and search words', () => {
+    expect(names.length).toBeGreaterThanOrEqual(150);
+    const listed = catalog.flatMap((category) => Object.entries(category.icons));
+    expect(listed.map(([name]) => name).sort()).toEqual([...names].sort());
+    expect(listed.filter(([, tags]) => !tags.trim())).toEqual([]);
+  });
+
+  it('has no two icons with the same drawing', () => {
+    const drawings = names.map((name) => JSON.stringify(parseIcon(name, sources[name]!).nodes));
+    expect(new Set(drawings).size).toBe(names.length);
   });
 
   it.each(names)('%s parses into shapes only', (name) => {
@@ -79,7 +87,7 @@ describe('plain outputs', () => {
     for (const name of names) {
       const svg = outputs[`svg/${name}.svg`]!;
       expect(svg).toContain('stroke="currentColor"');
-      expect(svg).toContain('stroke-width="1.5"');
+      expect(svg).toContain('stroke-width="1.6"');
       expect(svg).toContain('width="24"');
       expect(svg).not.toContain('class=');
     }
@@ -94,7 +102,7 @@ describe('plain outputs', () => {
 
   it('lists every icon in the manifest', () => {
     const manifest = JSON.parse(outputs['manifest.json']!) as { name: string; component: string }[];
-    expect(manifest.map((m) => m.name)).toEqual([...names].sort());
+    expect(manifest.map((m) => m.name).sort()).toEqual([...names].sort());
     expect(manifest.find((m) => m.name === 'chevron-down')?.component).toBe('ChevronDownIcon');
   });
 
@@ -113,7 +121,7 @@ describe('Vue components', () => {
   it('are decorative by default', async () => {
     const html = await renderVue(vue.CheckIcon);
     expect(html).toContain('aria-hidden="true"');
-    expect(html).toContain('stroke-width="1.5"');
+    expect(html).toContain('stroke-width="1.6"');
     expect(html).toContain('viewBox="0 0 24 24"');
     expect(html).not.toContain('role=');
   });
@@ -144,7 +152,7 @@ describe('React components', () => {
   it('are decorative by default', () => {
     const html = renderToStaticMarkup(createElement(reactIcon('CheckIcon')));
     expect(html).toContain('aria-hidden="true"');
-    expect(html).toContain('stroke-width="1.5"');
+    expect(html).toContain('stroke-width="1.6"');
     expect(html).toContain('viewBox="0 0 24 24"');
     expect(html).not.toContain('role=');
   });

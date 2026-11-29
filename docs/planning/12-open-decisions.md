@@ -10,7 +10,7 @@
 | D-04 | ✅ Resuelta (Studio) | Framework del *shell*: **Vue 3 + Vite** para Theme Studio ([ADR 0017](13-architecture-decisions/0017-theme-engine-and-studio.md)); el Playground (F6) lo usa también ([ADR 0018](13-architecture-decisions/0018-playground-scenes-and-codegen.md)) | — |
 | D-05 | ✅ Resuelta con condiciones | Motor de comportamiento: **Zag.js** (spike S1 5/6 y validación [S2](S2-zag-validation.md) *APPROVE WITH CONDITIONS*; ADR 0004 `Accepted` con condiciones C1–C10) | — |
 | D-06 | ✅ Resuelta | Inter (interfaz), JetBrains Mono (código), Outfit (marca/titulares), con pila del sistema de respaldo | — |
-| D-07 | ✅ Resuelta (provisional) | Lucide (ISC) como set abierto, 35 iconos iniciales en `@tessen-ui/icons`; revisable cambiando `src/svg` | — |
+| D-07 | ✅ Resuelta (provisional) | Set propio original en `@tessen-ui/icons` (decisión del propietario, 2026-11-29); sustituye a los 35 iconos iniciales de Lucide | — |
 | D-08 | 🔴 | Licencia de Tessen | Primera publicación |
 | D-09 | 🟢 | Librería base de gráficos | F7 |
 | D-10 | 🟢 | Polimorfismo (`as`/`asChild`) | F3 |

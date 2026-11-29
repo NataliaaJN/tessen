@@ -2,7 +2,7 @@
   "name": "@tessen-ui/icons",
   "private": true,
   "version": "0.0.0",
-  "description": "TESSEN icons: curated SVG source turned into Vue components, React components, plain SVG and a sprite.",
+  "description": "TESSEN icons: original SVG set turned into Vue components, React components, plain SVG and a sprite.",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -19,8 +19,7 @@
     "./manifest.json": "./dist/manifest.json"
   },
   "files": [
-    "dist",
-    "LICENSE-lucide.txt"
+    "dist"
   ],
   "peerDependencies": {
     "react": "^19.0.0",

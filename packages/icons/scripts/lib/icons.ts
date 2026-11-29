@@ -15,9 +15,9 @@ export interface Icon {
   nodes: IconNode[];
 }
 
-/** Grid and stroke shared by every icon (spec 04 §3.8: 24 px grid, 1.5 px stroke, round, currentColor). */
+/** Grid and stroke shared by every icon (spec 04 §3.8: 24 px grid, round, currentColor; 1.6 px stroke). */
 export const GRID = 24;
-export const STROKE_WIDTH = 1.5;
+export const STROKE_WIDTH = 1.6;
 export const ROOT_ATTRS = {
   viewBox: `0 0 ${GRID} ${GRID}`,
   fill: 'none',
@@ -79,7 +79,7 @@ const attributeText = (attrs: Record<string, string | number>) =>
 const shapes = (icon: Icon) =>
   icon.nodes.map(({ tag, attrs }) => `<${tag}${attributeText(attrs)}/>`).join('');
 
-/** Standalone `<svg>` file (24 px, currentColor, 1.5 stroke). */
+/** Standalone `<svg>` file (24 px, currentColor, 1.6 stroke). */
 export function renderSvg(icon: Icon): string {
   const root = attributeText({
     xmlns: 'http://www.w3.org/2000/svg',
@@ -105,7 +105,7 @@ const literal = (value: unknown) => JSON.stringify(value);
 
 const BANNER = `/*
  * @tessen-ui/icons - generated file, do not edit.
- * Source: packages/icons/src/svg (Lucide, ISC; see LICENSE-lucide.txt). Regenerate with \`pnpm build\`.
+ * Source: packages/icons/src/svg (original Tessen drawings). Regenerate with \`pnpm build\`.
  */
 `;
 
@@ -117,7 +117,7 @@ const nodesLiteral = (icon: Icon, convertKey: (key: string) => string) =>
     ]),
   );
 
-const PROPS_DOC = `/** \`size\` defaults to 24, \`strokeWidth\` to 1.5. With \`title\` (or aria-label) the icon is announced, otherwise it is hidden from assistive technology. */`;
+const PROPS_DOC = `/** \`size\` defaults to 24, \`strokeWidth\` to 1.6. With \`title\` (or aria-label) the icon is announced, otherwise it is hidden from assistive technology. */`;
 
 export function renderVue(icons: Icon[]): { js: string; dts: string } {
   const js = `${BANNER}import { h } from 'vue';
@@ -216,17 +216,40 @@ ${icons.map((icon) => `export declare const ${icon.component}: Icon;`).join('\n'
   return { js, dts };
 }
 
-export function renderManifest(icons: Icon[]): string {
-  return (
-    JSON.stringify(
-      icons.map(({ name, component, symbol }) => ({ name, component, symbol })),
-      null,
-      2,
-    ) + '\n'
-  );
+export interface Category {
+  id: string;
+  label: string;
+  /** Icon name -> search words. */
+  icons: Record<string, string>;
 }
 
-export function buildAll(sources: Record<string, string>): Record<string, string> {
+/** One entry per icon, in catalog order. Fails unless catalog and sources match one to one. */
+export function renderManifest(icons: Icon[], catalog: Category[]): string {
+  const pending = new Map(icons.map((icon) => [icon.name, icon]));
+  const entries = catalog.flatMap((category) =>
+    Object.entries(category.icons).map(([name, tags]) => {
+      const icon = pending.get(name);
+      if (!icon) throw new Error(`catalog: "${name}" has no source SVG or is listed twice`);
+      pending.delete(name);
+      return {
+        name,
+        component: icon.component,
+        symbol: icon.symbol,
+        category: category.id,
+        categoryLabel: category.label,
+        tags,
+        body: shapes(icon),
+      };
+    }),
+  );
+  if (pending.size > 0) throw new Error(`catalog: missing ${[...pending.keys()].join(', ')}`);
+  return JSON.stringify(entries, null, 2) + '\n';
+}
+
+export function buildAll(
+  sources: Record<string, string>,
+  catalog: Category[],
+): Record<string, string> {
   const icons = Object.entries(sources)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([name, source]) => parseIcon(name, source));
@@ -234,7 +257,7 @@ export function buildAll(sources: Record<string, string>): Record<string, string
   const react = renderReact(icons);
   const outputs: Record<string, string> = {
     'sprite.svg': renderSprite(icons),
-    'manifest.json': renderManifest(icons),
+    'manifest.json': renderManifest(icons, catalog),
     'vue/index.js': vue.js,
     'vue/index.d.ts': vue.dts,
     'react/index.js': react.js,
