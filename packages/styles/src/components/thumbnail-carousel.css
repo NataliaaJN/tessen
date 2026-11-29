@@ -1,0 +1,106 @@
+/* ThumbnailCarousel: a sliding stage with thumbnails and a marker that follows. Contract: @tessen-ui/core thumbnailCarouselContract. Overrides: --t-thumbnail-carousel-height. */
+@layer tessen.components {
+  .t-thumbnail-carousel {
+    --_thumb: 2.75rem;
+    --_gap: var(--tessen-space-2);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--tessen-space-2);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--tessen-font-size-sm);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-thumbnail-carousel__stage {
+    justify-self: stretch;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+  }
+  .t-thumbnail-carousel__track {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    translate: calc(var(--_active) * -100%) 0;
+    transition: translate 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .t-thumbnail-carousel__slide {
+    display: grid;
+    flex: 0 0 100%;
+    place-content: center;
+    justify-items: center;
+    gap: var(--tessen-space-1);
+    box-sizing: border-box;
+    min-block-size: var(--t-thumbnail-carousel-height, 7rem);
+    margin: 0;
+    padding: var(--tessen-space-3);
+    background: color-mix(
+      in oklab,
+      var(--tessen-color-action-primary-default) calc(8% + var(--_i) * 7%),
+      var(--tessen-color-surface-raised)
+    );
+    text-align: center;
+  }
+  .t-thumbnail-carousel__icon {
+    font-size: 2.25rem;
+  }
+  .t-thumbnail-carousel__title {
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-thumbnail-carousel__thumbs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--_count), var(--_thumb));
+    gap: var(--_gap);
+    max-inline-size: 100%;
+    padding: 0.25rem;
+    overflow-x: auto;
+  }
+  .t-thumbnail-carousel__marker {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    box-sizing: border-box;
+    border: 2px solid var(--tessen-color-action-primary-default);
+    border-radius: var(--tessen-radius-md);
+    pointer-events: none;
+    translate: calc(var(--_active) * (var(--_thumb) + var(--_gap))) 0;
+    transition: translate 0.5s cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+  .t-thumbnail-carousel__thumb {
+    block-size: var(--_thumb);
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-md);
+    background: var(--tessen-color-surface-raised);
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-lg);
+    opacity: 0.6;
+    cursor: pointer;
+  }
+  .t-thumbnail-carousel__thumb[aria-pressed='true'] {
+    opacity: 1;
+  }
+  .t-thumbnail-carousel__thumb:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  [data-tessen-motion='reduced'] :is(.t-thumbnail-carousel__track, .t-thumbnail-carousel__marker),
+  [data-tessen-motion='off'] :is(.t-thumbnail-carousel__track, .t-thumbnail-carousel__marker) {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override])
+      :is(.t-thumbnail-carousel__track, .t-thumbnail-carousel__marker) {
+      transition: none;
+    }
+  }
+}

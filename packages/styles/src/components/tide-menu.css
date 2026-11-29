@@ -1,0 +1,125 @@
+/* TideMenu: a toolbar whose surface flows to the chosen tool and its context. Contract: @tessen-ui/core tideMenuContract. */
+@layer tessen.components {
+  .t-tide-menu {
+    --_tool: 3rem;
+    display: grid;
+    justify-items: center;
+    gap: var(--tessen-space-2);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-tide-menu__tools {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--_count), var(--_tool));
+    padding: var(--tessen-space-1);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+  }
+  .t-tide-menu__tide {
+    position: absolute;
+    inset-block: var(--tessen-space-1);
+    inset-inline-start: var(--tessen-space-1);
+    inline-size: var(--_tool);
+    translate: calc(var(--_active) * 100%) 0;
+    transition: translate 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .t-tide-menu__swell {
+    display: block;
+    block-size: 100%;
+    border-radius: var(--tessen-radius-md);
+    background: color-mix(in srgb, var(--tessen-color-action-primary-default) 24%, transparent);
+    animation: t-tide-menu-swell 0.6s var(--tessen-motion-easing-decelerate);
+  }
+  @keyframes t-tide-menu-swell {
+    40% {
+      scale: 1.45 0.82;
+    }
+  }
+  .t-tide-menu__tool {
+    position: relative;
+    block-size: var(--_tool);
+    padding: 0;
+    border: 0;
+    border-radius: var(--tessen-radius-md);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-lg);
+    cursor: pointer;
+  }
+  .t-tide-menu__tool:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-tide-menu__context {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: min(100%, 14rem);
+    padding: var(--tessen-space-3);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    font-size: var(--tessen-font-size-sm);
+  }
+  /* The notch that ties the context to its tool. */
+  .t-tide-menu__context::before {
+    content: '';
+    position: absolute;
+    top: -0.35rem;
+    left: calc(50% + (var(--_active) - (var(--_count) - 1) / 2) * var(--_tool) - 0.35rem);
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    border-block-start: 1px solid
+      color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-inline-start: 1px solid
+      color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    background: var(--tessen-color-surface-raised);
+    rotate: 45deg;
+    transition: left 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .t-tide-menu__text {
+    display: grid;
+    gap: var(--tessen-space-1);
+    animation: t-tide-menu-in var(--tessen-motion-duration-slow)
+      var(--tessen-motion-easing-decelerate);
+  }
+  @keyframes t-tide-menu-in {
+    from {
+      opacity: 0;
+      translate: 0 0.4rem;
+    }
+  }
+  .t-tide-menu__title {
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  [data-tessen-motion='reduced'] .t-tide-menu__tide,
+  [data-tessen-motion='off'] .t-tide-menu__tide {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-tide-menu__tide {
+      transition: none;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-tide-menu__context::before,
+  [data-tessen-motion='off'] .t-tide-menu__context::before {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-tide-menu__context::before {
+      transition: none;
+    }
+  }
+  [data-tessen-motion='reduced'] :is(.t-tide-menu__swell, .t-tide-menu__text),
+  [data-tessen-motion='off'] :is(.t-tide-menu__swell, .t-tide-menu__text) {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) :is(.t-tide-menu__swell, .t-tide-menu__text) {
+      animation: none;
+    }
+  }
+}

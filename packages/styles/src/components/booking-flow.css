@@ -1,0 +1,120 @@
+/* BookingFlow: day, hour and confirmation on one surface that ends as a receipt. Contract: @tessen-ui/core bookingFlowContract. */
+@layer tessen.components {
+  .t-booking-flow {
+    display: grid;
+    align-content: center;
+    gap: var(--tessen-space-2);
+    box-sizing: border-box;
+    inline-size: min(100%, 16rem);
+    min-block-size: 11.5rem;
+    margin-inline: auto;
+    padding: var(--tessen-space-3);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-booking-flow__days,
+  .t-booking-flow__times {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--tessen-space-1);
+  }
+  .t-booking-flow__times {
+    perspective: 500px;
+  }
+  .t-booking-flow__day,
+  .t-booking-flow__time {
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-md);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-sm);
+    cursor: pointer;
+  }
+  .t-booking-flow__day {
+    display: grid;
+    justify-items: center;
+    padding-block: var(--tessen-space-1);
+    transition: translate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .t-booking-flow__number {
+    font-size: var(--tessen-font-size-lg);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-booking-flow__day[aria-pressed='true'] {
+    border-color: var(--tessen-color-focus-ring);
+    translate: 0 -0.25rem;
+  }
+  .t-booking-flow__time {
+    padding-block: var(--tessen-space-1);
+    transform-origin: top;
+    animation: t-booking-flow-unfold 0.45s cubic-bezier(0.3, 1.35, 0.5, 1) backwards;
+    animation-delay: calc(var(--_i) * 60ms);
+  }
+  .t-booking-flow__time[aria-pressed='true'] {
+    border-color: transparent;
+    background: var(--tessen-color-action-primary-default);
+    color: var(--tessen-color-text-on-action);
+  }
+  @keyframes t-booking-flow-unfold {
+    from {
+      opacity: 0;
+      transform: rotateX(-80deg);
+    }
+  }
+  .t-booking-flow__day:focus-visible,
+  .t-booking-flow__time:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-booking-flow__receipt {
+    display: grid;
+    justify-items: center;
+    gap: var(--tessen-space-2);
+    font-size: var(--tessen-font-size-sm);
+    text-align: center;
+    animation: t-booking-flow-receipt 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .t-booking-flow__check {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 50%;
+    background: var(--tessen-color-action-primary-default);
+    color: var(--tessen-color-text-on-action);
+    font-size: var(--tessen-font-size-lg);
+  }
+  @keyframes t-booking-flow-receipt {
+    from {
+      opacity: 0;
+      scale: 0.85;
+      clip-path: inset(0 0 60% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  [data-tessen-motion='reduced'] .t-booking-flow__day,
+  [data-tessen-motion='off'] .t-booking-flow__day {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-booking-flow__day {
+      transition: none;
+    }
+  }
+  [data-tessen-motion='reduced'] :is(.t-booking-flow__time, .t-booking-flow__receipt),
+  [data-tessen-motion='off'] :is(.t-booking-flow__time, .t-booking-flow__receipt) {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) :is(.t-booking-flow__time, .t-booking-flow__receipt) {
+      animation: none;
+    }
+  }
+}

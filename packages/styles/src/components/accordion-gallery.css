@@ -1,0 +1,89 @@
+/* AccordionGallery: panels side by side; the chosen one takes the room. Contract: @tessen-ui/core accordionGalleryContract. Overrides: --t-accordion-gallery-height. */
+@layer tessen.components {
+  .t-accordion-gallery {
+    container-type: inline-size;
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-accordion-gallery__list {
+    display: flex;
+    gap: var(--tessen-space-2);
+    block-size: var(--t-accordion-gallery-height, 11rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .t-accordion-gallery__item {
+    display: grid;
+    flex: 1 1 0;
+    min-inline-size: 2.75rem;
+    margin: 0;
+    transition: flex-grow var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+  .t-accordion-gallery__item[data-open] {
+    flex-grow: 4;
+  }
+  .t-accordion-gallery__panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-inline-size: 0;
+    padding: var(--tessen-space-3);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-sm);
+    text-align: start;
+    cursor: pointer;
+  }
+  .t-accordion-gallery__panel[aria-pressed='true'] {
+    border-color: var(--tessen-color-focus-ring);
+  }
+  .t-accordion-gallery__panel:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-accordion-gallery__icon {
+    font-size: 1.25rem;
+  }
+  .t-accordion-gallery__text {
+    display: grid;
+    gap: var(--tessen-space-1);
+    /* The width of the open panel, so the text does not rewrap while it grows. */
+    --_others: calc(var(--_count) - 1);
+    --_room: calc(100cqi - var(--_others) * var(--tessen-space-2));
+    inline-size: calc(
+      min(var(--_room) * 4 / (var(--_count) + 3), var(--_room) - var(--_others) * 2.75rem) - 2 *
+        var(--tessen-space-3) - 2px
+    );
+    margin-block-start: auto;
+    opacity: 0;
+    translate: 0 0.5rem;
+    transition:
+      opacity var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate),
+      translate var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate);
+  }
+  .t-accordion-gallery__item[data-open] .t-accordion-gallery__text {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: var(--tessen-motion-duration-fast);
+  }
+  .t-accordion-gallery__title {
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  [data-tessen-motion='reduced'] :is(.t-accordion-gallery__item, .t-accordion-gallery__text),
+  [data-tessen-motion='off'] :is(.t-accordion-gallery__item, .t-accordion-gallery__text) {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override])
+      :is(.t-accordion-gallery__item, .t-accordion-gallery__text) {
+      transition: none;
+    }
+  }
+}

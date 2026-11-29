@@ -1,0 +1,65 @@
+/* StackingCards: cards that pile up while their area scrolls. Contract: @tessen-ui/core stackingCardsContract. Overrides: --t-stacking-cards-height, --t-stacking-cards-card-height. */
+@layer tessen.components {
+  .t-stacking-cards {
+    --_height: var(--t-stacking-cards-card-height, 8rem);
+    --_view: var(--t-stacking-cards-height, 14rem);
+    --_peek: 0.75rem;
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-stacking-cards__scroll {
+    block-size: var(--_view);
+    overflow-y: auto;
+    border-radius: var(--tessen-radius-lg);
+  }
+  .t-stacking-cards__scroll:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-stacking-cards__list {
+    display: grid;
+    gap: var(--tessen-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Room to scroll the last card up to the pile. */
+  .t-stacking-cards__list::after {
+    content: '';
+    block-size: calc(var(--_view) - var(--_height));
+  }
+  .t-stacking-cards__card {
+    position: sticky;
+    top: calc(var(--_i) * var(--_peek));
+    box-sizing: border-box;
+    display: grid;
+    align-content: start;
+    gap: var(--tessen-space-1);
+    block-size: var(--_height);
+    margin: 0;
+    padding: var(--tessen-space-4);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    box-shadow: 0 -0.25rem 0.75rem color-mix(in srgb, black 20%, transparent);
+    scale: calc(1 - var(--_covered, 0) * 0.05);
+    transform-origin: top center;
+  }
+  .t-stacking-cards__title {
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-stacking-cards__description {
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-sm);
+  }
+  [data-tessen-motion='reduced'] .t-stacking-cards__card,
+  [data-tessen-motion='off'] .t-stacking-cards__card {
+    scale: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-stacking-cards__card {
+      scale: 1;
+    }
+  }
+}

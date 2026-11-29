@@ -1,0 +1,50 @@
+/* SplitFlap: a departure board whose characters flip into place. Contract: @tessen-ui/core splitFlapContract. */
+@layer tessen.components {
+  .t-split-flap {
+    display: inline-block;
+    font-family: var(--tessen-font-family-mono);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-split-flap__board {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.12em;
+    perspective: 20em;
+  }
+  .t-split-flap__cell {
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    inline-size: 1.1em;
+    block-size: 1.5em;
+    border-radius: 0.15em;
+    background: var(--tessen-color-surface-raised);
+    box-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    white-space: pre;
+    animation: t-split-flap var(--tessen-motion-duration-fast)
+      var(--tessen-motion-easing-decelerate);
+  }
+  /* The hinge across the middle. */
+  .t-split-flap__cell::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    border-block-start: 1px solid color-mix(in srgb, black 45%, transparent);
+  }
+  @keyframes t-split-flap {
+    from {
+      transform: rotateX(-80deg);
+    }
+  }
+  [data-tessen-motion='reduced'] .t-split-flap__cell,
+  [data-tessen-motion='off'] .t-split-flap__cell {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-split-flap__cell {
+      animation: none;
+    }
+  }
+}

@@ -1,7 +1,7 @@
 'use client';
 
 import { orbitMenuVariants } from '@tessen-ui/core/contracts/orbit-menu';
-import { orbitPoint, type MotionItem } from '@tessen-ui/core/motion';
+import { orbitSide, type MotionItem } from '@tessen-ui/core/motion';
 import { forwardRef, useRef, useState, type CSSProperties, type HTMLAttributes } from 'react';
 import { cx } from '../../internal/cx.ts';
 import { inertWhen } from '../../internal/inert.ts';
@@ -52,15 +52,20 @@ export const OrbitMenu = forwardRef<HTMLDivElement, OrbitMenuProps>(function Orb
         <span aria-hidden="true">+</span>
       </button>
       {items.map((item, index) => {
-        const point = orbitPoint(index, items.length);
         return (
           <button
             key={item.value}
             type="button"
             className="t-orbit-menu__item"
+            data-side={orbitSide(index, items.length)}
             title={item.label}
             {...closed}
-            style={{ '--_i': index, '--_x': point.x, '--_y': point.y } as CSSProperties}
+            style={
+              {
+                '--_i': index,
+                '--_angle': `${(index * 360) / items.length - 90}deg`,
+              } as CSSProperties
+            }
             onClick={() => {
               onSelect?.(item.value);
               close();

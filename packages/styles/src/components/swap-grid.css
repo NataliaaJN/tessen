@@ -1,0 +1,69 @@
+/* SwapGrid: a grid whose pieces are dragged onto each other to swap. Contract: @tessen-ui/core swapGridContract. Overrides: --t-swap-grid-min. */
+@layer tessen.components {
+  .t-swap-grid {
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-swap-grid__list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--t-swap-grid-min, 5rem), 1fr));
+    gap: var(--tessen-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .t-swap-grid__item {
+    display: grid;
+    margin: 0;
+    touch-action: none;
+    user-select: none;
+  }
+  .t-swap-grid__item[data-dragging] {
+    z-index: 1;
+    cursor: grabbing;
+  }
+  .t-swap-grid__piece {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--tessen-space-1);
+    min-block-size: 4.5rem;
+    padding: var(--tessen-space-2);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    color: inherit;
+    font: inherit;
+    font-size: var(--tessen-font-size-sm);
+    cursor: grab;
+    transition:
+      scale var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate),
+      box-shadow var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate);
+  }
+  .t-swap-grid__item[data-dragging] > .t-swap-grid__piece {
+    scale: 1.05;
+    box-shadow: 0 0.75rem 1.5rem color-mix(in srgb, black 35%, transparent);
+    cursor: grabbing;
+  }
+  .t-swap-grid__piece[aria-pressed='true'] {
+    border-color: var(--tessen-color-focus-ring);
+  }
+  .t-swap-grid__piece:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-swap-grid__icon {
+    font-size: 1.5rem;
+  }
+  [data-tessen-motion='reduced'] .t-swap-grid__piece,
+  [data-tessen-motion='off'] .t-swap-grid__piece {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-swap-grid__piece {
+      transition: none;
+    }
+  }
+}

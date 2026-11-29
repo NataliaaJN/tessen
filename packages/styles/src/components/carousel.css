@@ -1,0 +1,114 @@
+/* Carousel: slides that snap into the middle, with arrows and dots. Contract: @tessen-ui/core carouselContract. Overrides: --t-carousel-height, --t-carousel-slide. */
+@layer tessen.components {
+  .t-carousel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--tessen-space-2);
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-carousel__list {
+    position: relative;
+    display: flex;
+    gap: var(--tessen-space-3);
+    margin: 0;
+    padding: var(--tessen-space-1) 0;
+    overflow-x: auto;
+    border-radius: var(--tessen-radius-lg);
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .t-carousel__list:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-carousel__slide {
+    display: grid;
+    flex: 0 0 var(--t-carousel-slide, 75%);
+    place-content: center;
+    justify-items: center;
+    gap: var(--tessen-space-1);
+    box-sizing: border-box;
+    min-block-size: var(--t-carousel-height, 8rem);
+    margin: 0;
+    padding: var(--tessen-space-3);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: color-mix(
+      in oklab,
+      var(--tessen-color-action-primary-default) calc(8% + var(--_i) * 7%),
+      var(--tessen-color-surface-raised)
+    );
+    font-size: var(--tessen-font-size-sm);
+    text-align: center;
+    scroll-snap-align: center;
+    scale: 0.92;
+    opacity: 0.6;
+    transition:
+      scale var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate),
+      opacity var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+  .t-carousel__slide[data-active] {
+    scale: 1;
+    opacity: 1;
+  }
+  .t-carousel__icon {
+    font-size: 2rem;
+  }
+  .t-carousel__title {
+    font-size: var(--tessen-font-size-lg);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-carousel__controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--tessen-space-2);
+  }
+  .t-carousel__arrow {
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 14%, transparent);
+    border-radius: 50%;
+    background: var(--tessen-color-surface-raised);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .t-carousel__arrow:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .t-carousel__dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tessen-color-text-primary) 30%, transparent);
+    cursor: pointer;
+    transition: inline-size 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .t-carousel__dot[aria-current] {
+    inline-size: 1.5rem;
+    background: var(--tessen-color-action-primary-default);
+  }
+  .t-carousel__arrow:focus-visible,
+  .t-carousel__dot:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  [data-tessen-motion='reduced'] :is(.t-carousel__slide, .t-carousel__dot),
+  [data-tessen-motion='off'] :is(.t-carousel__slide, .t-carousel__dot) {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) :is(.t-carousel__slide, .t-carousel__dot) {
+      transition: none;
+    }
+  }
+}
