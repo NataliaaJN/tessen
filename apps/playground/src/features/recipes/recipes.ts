@@ -19,7 +19,56 @@ import {
   stepperContract,
   tagContract,
   timelineContract,
+  highlightContract,
+  shimmerTextContract,
+  textSwapContract,
+  typewriterContract,
+  scrambleTextContract,
+  marqueeContract,
+  magneticContract,
+  compareSliderContract,
+  flipCardContract,
+  veilContract,
+  glideNavContract,
+  dockContract,
+  cardStackContract,
+  morphIslandContract,
+  orbitMenuContract,
+  sortableListContract,
+  statusButtonContract,
+  tactileButtonContract,
+  odometerContract,
+  wavyTextContract,
+  loaderContract,
+  borderBeamContract,
+  foilContract,
+  signatureContract,
+  progressRingContract,
+  burstContract,
+  knobContract,
+  cardFanContract,
+  dropZoneContract,
+  scrollFadeContract,
+  receiptContract,
+  textRepelContract,
+  weightWaveContract,
+  rollTextContract,
+  pointerTrailContract,
+  logoCarouselContract,
+  preloaderContract,
+  flipGridContract,
+  floatingMenuContract,
+  underlayNavContract,
+  slideshowContract,
+  splitRevealContract,
+  pixelRevealContract,
+  radialGalleryContract,
   dividerContract,
+  countUpContract,
+  holdButtonContract,
+  revealContract,
+  spotlightCardContract,
+  textRevealContract,
   dropdownMenuContract,
   emptyStateContract,
   fieldContract,
@@ -645,7 +694,506 @@ const drawer = defineRecipe({
     ),
 });
 
+const reveal = defineRecipe({
+  contract: revealContract,
+  build: (_s, root) =>
+    h('Reveal', root, h('Card', {}, 'Observe'), h('Card', {}, 'Organise'), h('Card', {}, 'Review')),
+});
+
+const textReveal = defineRecipe({
+  contract: textRevealContract,
+  controls: [text('text', 'Text', 'Movement with something to say')],
+  build: (_s, root) => h('TextReveal', root),
+});
+
+const countUp = defineRecipe({
+  contract: countUpContract,
+  skip: ['from', 'duration', 'decimals', 'locale'],
+  controls: [num('amount', 'Value', 12480, { min: 0, max: 100000 })],
+  build: (s, root) => h('CountUp', { ...root, value: Number(s['amount']), locale: 'en-US' }),
+});
+
+const spotlightCard = defineRecipe({
+  contract: spotlightCardContract,
+  controls: [text('content', 'Text', 'Move the pointer over this surface.')],
+  build: (s, root) => h('SpotlightCard', root, word(s['content'] ?? '')),
+});
+
+const holdButton = defineRecipe({
+  contract: holdButtonContract,
+  skip: ['duration'],
+  controls: [text('content', 'Text', 'Hold to delete')],
+  build: (s, root) => h('HoldButton', root, word(s['content'] ?? '')),
+});
+
+const highlightRecipe = defineRecipe({
+  contract: highlightContract,
+  skip: [],
+  build: (_s, root) => h('Highlight', { ...root }, 'less but better'),
+});
+
+const shimmerTextRecipe = defineRecipe({
+  contract: shimmerTextContract,
+  skip: [],
+  build: (_s, root) => h('ShimmerText', { ...root }, 'Preparing your workspace'),
+});
+
+const textSwapRecipe = defineRecipe({
+  contract: textSwapContract,
+  skip: ['words', 'interval'],
+  build: (_s, root) => h('TextSwap', { ...root, words: ['faster', 'calmer', 'clearer'] }),
+});
+
+const typewriterRecipe = defineRecipe({
+  contract: typewriterContract,
+  skip: ['text', 'speed'],
+  build: (_s, root) => h('Typewriter', { ...root, text: 'Give an idea some room.' }),
+});
+
+const scrambleTextRecipe = defineRecipe({
+  contract: scrambleTextContract,
+  skip: ['text', 'duration'],
+  build: (_s, root) => h('ScrambleText', { ...root, text: 'ACCESS GRANTED' }),
+});
+
+const marqueeRecipe = defineRecipe({
+  contract: marqueeContract,
+  skip: ['duration', 'pauseLabel', 'playLabel'],
+  build: (_s, root) => h('Marquee', { ...root }, 'Vue · React · Tokens · Themes · Motion'),
+});
+
+const magneticRecipe = defineRecipe({
+  contract: magneticContract,
+  skip: [],
+  build: (_s, root) => h('Magnetic', { ...root }, 'Come closer'),
+});
+
+const compareSliderRecipe = defineRecipe({
+  contract: compareSliderContract,
+  skip: ['defaultValue', 'label'],
+  build: (_s, root) =>
+    withSlots(h('CompareSlider', { ...root }), {
+      before: [h('Card', {}, 'Sketch')],
+      after: [h('Card', {}, 'Final')],
+    }),
+});
+
+const flipCardRecipe = defineRecipe({
+  contract: flipCardContract,
+  skip: ['flipLabel'],
+  build: (_s, root) =>
+    withSlots(h('FlipCard', { ...root }), {
+      front: [h('Card', {}, 'Front')],
+      back: [h('Card', {}, 'Back')],
+    }),
+});
+
+const veilRecipe = defineRecipe({
+  contract: veilContract,
+  skip: ['revealLabel', 'hideLabel'],
+  build: (_s, root) => h('Veil', { ...root }, 'A draft that is not ready yet.'),
+});
+
+const glideNavRecipe = defineRecipe({
+  contract: glideNavContract,
+  skip: ['items', 'value', 'defaultValue'],
+  build: (_s, root) =>
+    h('GlideNav', {
+      'aria-label': 'Board',
+      ...root,
+      items: [
+        { value: 'ideas', label: 'Ideas' },
+        { value: 'doing', label: 'In progress' },
+        { value: 'done', label: 'Done' },
+      ],
+    }),
+});
+
+const dockRecipe = defineRecipe({
+  contract: dockContract,
+  skip: ['items', 'value', 'defaultValue'],
+  build: (_s, root) =>
+    h('Dock', {
+      'aria-label': 'Tools',
+      ...root,
+      items: [
+        { value: 'draw', label: 'Draw', icon: '✏️' },
+        { value: 'save', label: 'Save', icon: '💾' },
+        { value: 'color', label: 'Color', icon: '🎨' },
+      ],
+    }),
+});
+
+const cardStackRecipe = defineRecipe({
+  contract: cardStackContract,
+  skip: ['items', 'expandLabel', 'collapseLabel'],
+  build: (_s, root) =>
+    h('CardStack', {
+      ...root,
+      items: [
+        { value: 'cover', title: 'New cover proposal', description: '1 min ago' },
+        { value: 'type', title: 'Comments on the type', description: '2 min ago' },
+        { value: 'ready', title: 'The review is ready', description: '3 min ago' },
+      ],
+    }),
+});
+
+const morphIslandRecipe = defineRecipe({
+  contract: morphIslandContract,
+  skip: ['label'],
+  build: (_s, root) =>
+    h(
+      'MorphIsland',
+      { ...root, label: 'Everything starts here' },
+      'Pick a tool without losing your place.',
+    ),
+});
+
+const orbitMenuRecipe = defineRecipe({
+  contract: orbitMenuContract,
+  skip: ['items', 'label'],
+  build: (_s, root) =>
+    h('OrbitMenu', {
+      ...root,
+      items: [
+        { value: 'draw', label: 'Draw', icon: '✏️' },
+        { value: 'save', label: 'Save', icon: '💾' },
+        { value: 'color', label: 'Color', icon: '🎨' },
+      ],
+    }),
+});
+
+const sortableListRecipe = defineRecipe({
+  contract: sortableListContract,
+  skip: ['items', 'moveUpLabel', 'moveDownLabel'],
+  build: (_s, root) =>
+    h('SortableList', {
+      ...root,
+      items: [
+        { value: 'design', label: 'Design' },
+        { value: 'build', label: 'Build' },
+        { value: 'review', label: 'Review' },
+      ],
+    }),
+});
+
+const statusButtonRecipe = defineRecipe({
+  contract: statusButtonContract,
+  skip: ['loadingLabel', 'successLabel', 'errorLabel'],
+  build: (_s, root) => h('StatusButton', { ...root }, 'Publish'),
+});
+
+const tactileButtonRecipe = defineRecipe({
+  contract: tactileButtonContract,
+  skip: [],
+  build: (_s, root) => h('TactileButton', { ...root }, 'Continue'),
+});
+
+const odometerRecipe = defineRecipe({
+  contract: odometerContract,
+  skip: ['value', 'decimals', 'locale'],
+  build: (_s, root) => h('Odometer', { ...root, value: 12480 }),
+});
+
+const wavyTextRecipe = defineRecipe({
+  contract: wavyTextContract,
+  skip: ['text'],
+  build: (_s, root) => h('WavyText', { ...root, text: 'Loading ideas' }),
+});
+
+const loaderRecipe = defineRecipe({
+  contract: loaderContract,
+  skip: ['label'],
+  build: (_s, root) => h('Loader', { ...root, label: 'Preparing' }),
+});
+
+const borderBeamRecipe = defineRecipe({
+  contract: borderBeamContract,
+  skip: [],
+  build: (_s, root) => h('BorderBeam', { ...root }, 'Something is happening here.'),
+});
+
+const foilRecipe = defineRecipe({
+  contract: foilContract,
+  skip: [],
+  build: (_s, root) => h('Foil', { ...root }, 'Collector edition'),
+});
+
+const signatureRecipe = defineRecipe({
+  contract: signatureContract,
+  skip: ['path', 'label', 'viewBox'],
+  build: (_s, root) =>
+    h('Signature', {
+      ...root,
+      path: 'M8 40 C 30 5, 45 5, 40 35 S 60 55, 75 28 S 100 20, 105 38 S 135 45, 150 22 S 175 30, 192 18',
+      label: 'Signature',
+    }),
+});
+
+const progressRingRecipe = defineRecipe({
+  contract: progressRingContract,
+  skip: ['value', 'label'],
+  build: (_s, root) => h('ProgressRing', { ...root, value: 68, label: 'Upload' }),
+});
+
+const burstRecipe = defineRecipe({
+  contract: burstContract,
+  skip: [],
+  build: (_s, root) => h('Burst', { ...root }, 'Celebrate'),
+});
+
+const knobRecipe = defineRecipe({
+  contract: knobContract,
+  skip: ['label', 'value', 'defaultValue', 'min', 'max', 'step'],
+  build: (_s, root) => h('Knob', { ...root, label: 'Volume' }),
+});
+
+const cardFanRecipe = defineRecipe({
+  contract: cardFanContract,
+  skip: ['items', 'value', 'defaultValue'],
+  build: (_s, root) =>
+    h('CardFan', {
+      'aria-label': 'Hand',
+      ...root,
+      items: [
+        { value: 'idea', label: 'Idea', icon: '💡' },
+        { value: 'form', label: 'Form', icon: '📐' },
+        { value: 'detail', label: 'Detail', icon: '🔍' },
+      ],
+    }),
+});
+
+const dropZoneRecipe = defineRecipe({
+  contract: dropZoneContract,
+  skip: ['accept'],
+  build: (_s, root) => h('DropZone', { ...root }, 'Drop a file or choose one'),
+});
+
+const scrollFadeRecipe = defineRecipe({
+  contract: scrollFadeContract,
+  skip: ['label'],
+  build: (_s, root) => h('ScrollFade', { ...root }, 'A list long enough to scroll.'),
+});
+
+const receiptRecipe = defineRecipe({
+  contract: receiptContract,
+  skip: ['title', 'items'],
+  build: (_s, root) =>
+    h('Receipt', {
+      ...root,
+      title: 'Receipt',
+      items: [
+        { value: 'plan', title: 'Pro plan', description: '192.00' },
+        { value: 'total', title: 'Total paid', description: '230.40' },
+      ],
+    }),
+});
+
+const textRepelRecipe = defineRecipe({
+  contract: textRepelContract,
+  skip: ['text', 'strength'],
+  build: (_s, root) => h('TextRepel', { ...root, text: 'Keep your distance' }),
+});
+
+const weightWaveRecipe = defineRecipe({
+  contract: weightWaveContract,
+  skip: ['text'],
+  build: (_s, root) => h('WeightWave', { ...root, text: 'Feel the weight' }),
+});
+
+const rollTextRecipe = defineRecipe({
+  contract: rollTextContract,
+  skip: ['text'],
+  build: (_s, root) => h('RollText', { ...root, text: 'Explore' }),
+});
+
+const pointerTrailRecipe = defineRecipe({
+  contract: pointerTrailContract,
+  skip: ['items', 'spacing'],
+  build: (_s, root) =>
+    h(
+      'PointerTrail',
+      {
+        ...root,
+        items: [
+          { value: 'idea', label: 'Idea', icon: '💡' },
+          { value: 'form', label: 'Form', icon: '📐' },
+          { value: 'detail', label: 'Detail', icon: '🔍' },
+          { value: 'ship', label: 'Ship', icon: '📦' },
+        ],
+      },
+      'Move across this area',
+    ),
+});
+
+const logoCarouselRecipe = defineRecipe({
+  contract: logoCarouselContract,
+  skip: ['items', 'columns', 'interval'],
+  build: (_s, root) =>
+    h('LogoCarousel', {
+      ...root,
+      items: [
+        { value: 'vue', label: 'Vue' },
+        { value: 'react', label: 'React' },
+        { value: 'tokens', label: 'Tokens' },
+        { value: 'themes', label: 'Themes' },
+        { value: 'motion', label: 'Motion' },
+        { value: 'access', label: 'Access' },
+      ],
+    }),
+});
+
+const preloaderRecipe = defineRecipe({
+  contract: preloaderContract,
+  skip: ['progress', 'label'],
+  build: (_s, root) =>
+    h('Preloader', { ...root, progress: 40, label: 'Loading' }, 'Your workspace is ready'),
+});
+
+const flipGridRecipe = defineRecipe({
+  contract: flipGridContract,
+  skip: ['items', 'allLabel'],
+  build: (_s, root) =>
+    h('FlipGrid', {
+      ...root,
+      items: [
+        { value: 'paper', label: 'Paper', group: 'Matter' },
+        { value: 'glass', label: 'Glass', group: 'Matter' },
+        { value: 'grid', label: 'Grid', group: 'Form' },
+        { value: 'type', label: 'Type', group: 'Form' },
+      ],
+    }),
+});
+
+const floatingMenuRecipe = defineRecipe({
+  contract: floatingMenuContract,
+  skip: ['label', 'items'],
+  build: (_s, root) =>
+    h('FloatingMenu', {
+      ...root,
+      label: 'Menu',
+      items: [
+        { value: 'idea', label: 'Idea', icon: '💡' },
+        { value: 'form', label: 'Form', icon: '📐' },
+        { value: 'detail', label: 'Detail', icon: '🔍' },
+        { value: 'ship', label: 'Ship', icon: '📦' },
+      ],
+    }),
+});
+
+const underlayNavRecipe = defineRecipe({
+  contract: underlayNavContract,
+  skip: ['label', 'items'],
+  build: (_s, root) =>
+    h(
+      'UnderlayNav',
+      {
+        ...root,
+        label: 'Menu',
+        items: [
+          { value: 'idea', label: 'Idea', icon: '💡' },
+          { value: 'form', label: 'Form', icon: '📐' },
+          { value: 'detail', label: 'Detail', icon: '🔍' },
+          { value: 'ship', label: 'Ship', icon: '📦' },
+        ],
+      },
+      'Page content',
+    ),
+});
+
+const slideshowRecipe = defineRecipe({
+  contract: slideshowContract,
+  skip: ['items', 'previousLabel', 'nextLabel'],
+  build: (_s, root) =>
+    h('Slideshow', {
+      'aria-label': 'Steps',
+      ...root,
+      items: [
+        { value: 'one', title: 'Observe', description: 'Look a little slower.' },
+        { value: 'two', title: 'Organise', description: 'Everything finds its place.' },
+        { value: 'three', title: 'Review', description: 'One last look.' },
+      ],
+    }),
+});
+
+const splitRevealRecipe = defineRecipe({
+  contract: splitRevealContract,
+  skip: ['openLabel', 'closeLabel'],
+  build: (_s, root) => h('SplitReveal', { ...root }, 'The new collection'),
+});
+
+const pixelRevealRecipe = defineRecipe({
+  contract: pixelRevealContract,
+  skip: [],
+  build: (_s, root) => h('PixelReveal', { ...root }, 'Pixel by pixel'),
+});
+
+const radialGalleryRecipe = defineRecipe({
+  contract: radialGalleryContract,
+  skip: ['items', 'value', 'defaultValue'],
+  build: (_s, root) =>
+    h('RadialGallery', {
+      'aria-label': 'Gallery',
+      ...root,
+      items: [
+        { value: 'idea', label: 'Idea', icon: '💡' },
+        { value: 'form', label: 'Form', icon: '📐' },
+        { value: 'detail', label: 'Detail', icon: '🔍' },
+        { value: 'ship', label: 'Ship', icon: '📦' },
+      ],
+    }),
+});
+
 export const recipes: Recipe[] = [
+  textRepelRecipe,
+  weightWaveRecipe,
+  rollTextRecipe,
+  pointerTrailRecipe,
+  logoCarouselRecipe,
+  preloaderRecipe,
+  flipGridRecipe,
+  floatingMenuRecipe,
+  underlayNavRecipe,
+  slideshowRecipe,
+  splitRevealRecipe,
+  pixelRevealRecipe,
+  radialGalleryRecipe,
+  tactileButtonRecipe,
+  odometerRecipe,
+  wavyTextRecipe,
+  loaderRecipe,
+  borderBeamRecipe,
+  foilRecipe,
+  signatureRecipe,
+  progressRingRecipe,
+  burstRecipe,
+  knobRecipe,
+  cardFanRecipe,
+  dropZoneRecipe,
+  scrollFadeRecipe,
+  receiptRecipe,
+  highlightRecipe,
+  shimmerTextRecipe,
+  textSwapRecipe,
+  typewriterRecipe,
+  scrambleTextRecipe,
+  marqueeRecipe,
+  magneticRecipe,
+  compareSliderRecipe,
+  flipCardRecipe,
+  veilRecipe,
+  glideNavRecipe,
+  dockRecipe,
+  cardStackRecipe,
+  morphIslandRecipe,
+  orbitMenuRecipe,
+  sortableListRecipe,
+  statusButtonRecipe,
+  reveal,
+  textReveal,
+  countUp,
+  spotlightCard,
+  holdButton,
   tag,
   rating,
   segmentedControl,

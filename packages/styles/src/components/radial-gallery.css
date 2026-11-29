@@ -1,0 +1,72 @@
+/* RadialGallery: a wheel that brings the chosen piece to the top. Contract: @tessen-ui/core radialGalleryContract. Overrides: --t-radial-gallery-radius. */
+@layer tessen.components {
+  .t-radial-gallery {
+    --_radius: var(--t-radial-gallery-radius, 4.5rem);
+    display: grid;
+    justify-items: center;
+    gap: var(--tessen-space-2);
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-radial-gallery__wheel {
+    display: grid;
+    place-items: center;
+    inline-size: calc(2 * var(--_radius) + 3.25rem);
+    block-size: calc(2 * var(--_radius) + 3.25rem);
+    rotate: var(--_turn);
+    transition: rotate 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .t-radial-gallery__item {
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 16%, transparent);
+    border-radius: 50%;
+    background: var(--tessen-color-surface-raised);
+    color: inherit;
+    font: inherit;
+    font-size: 1.35rem;
+    cursor: pointer;
+    translate: calc(var(--_x) * var(--_radius)) calc(var(--_y) * var(--_radius));
+    /* Counter-turns so every piece stays upright. */
+    rotate: calc(-1 * var(--_turn));
+    transition:
+      rotate 0.7s cubic-bezier(0.77, 0, 0.175, 1),
+      scale var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate);
+  }
+  .t-radial-gallery__item[aria-pressed='true'] {
+    scale: 1.2;
+    border-color: var(--tessen-color-focus-ring);
+  }
+  .t-radial-gallery__item:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-radial-gallery__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .t-radial-gallery__caption {
+    font-size: var(--tessen-font-size-sm);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  [data-tessen-motion='reduced']
+    .t-radial-gallery
+    :is(.t-radial-gallery__wheel, .t-radial-gallery__item) {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override])
+      .t-radial-gallery
+      :is(.t-radial-gallery__wheel, .t-radial-gallery__item) {
+      transition: none;
+    }
+  }
+}

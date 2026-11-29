@@ -1048,3 +1048,84 @@ table.api tbody tr:hover {
     padding: 1.1rem;
   }
 }
+
+/* ---------- Motion ---------- */
+.catalog .motion-stage {
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 18rem;
+}
+.motion-demo {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  flex: 1;
+  place-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+}
+.motion-demo > * {
+  max-width: 100%;
+}
+.motion-stage > astro-island {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+}
+.pv-pill {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--x-line);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pv-compare {
+  display: grid;
+  place-items: center;
+  height: 9rem;
+  font-weight: 600;
+}
+.pv-compare[data-side='before'] {
+  place-items: end start;
+  padding: 0.6rem;
+  border: 1px dashed var(--x-accent);
+  background: var(--x-sunken);
+}
+.pv-compare[data-side='after'] {
+  place-items: end;
+  padding: 0.6rem;
+  background: linear-gradient(135deg, var(--x-accent), var(--x-panel));
+}
+.motion-take {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.motion-take > * {
+  max-width: 100%;
+}
+/* En reposo nada se mueve: los bucles quedan en pausa hasta pasar por la tarjeta. */
+.piece:not([data-playing]) .motion-demo *,
+.piece:not([data-playing]) .motion-demo *::before,
+.piece:not([data-playing]) .motion-demo *::after {
+  animation-play-state: paused !important;
+}
+.motion-demo[data-live]::after {
+  content: 'Pasa por encima para reproducir';
+  justify-self: center;
+  color: var(--x-faint);
+  font-size: 0.72rem;
+  transition: opacity 160ms ease;
+}
+.piece[data-playing] .motion-demo[data-live]::after {
+  opacity: 0;
+}
+.pv-row {
+  margin: 0;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid var(--x-line);
+}

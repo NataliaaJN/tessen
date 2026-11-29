@@ -1,0 +1,56 @@
+/* DropZone: a file target that leans in when something approaches. Contract: @tessen-ui/core dropZoneContract. */
+@layer tessen.components {
+  .t-drop-zone {
+    display: grid;
+    place-items: center;
+    gap: var(--tessen-space-2);
+    box-sizing: border-box;
+    min-block-size: 8rem;
+    padding: var(--tessen-space-6);
+    border: 2px dashed color-mix(in srgb, var(--tessen-color-text-primary) 22%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-sunken);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--tessen-font-size-sm);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      scale var(--tessen-motion-duration-normal) cubic-bezier(0.3, 1.4, 0.5, 1),
+      border-color var(--tessen-motion-duration-normal) ease,
+      background-color var(--tessen-motion-duration-normal) ease;
+  }
+  .t-drop-zone[data-over] {
+    border-color: var(--tessen-color-focus-ring);
+    border-style: solid;
+    background: color-mix(
+      in srgb,
+      var(--tessen-color-focus-ring) 12%,
+      var(--tessen-color-surface-sunken)
+    );
+    scale: 1.04;
+  }
+  .t-drop-zone:focus-within {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-drop-zone__input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .t-drop-zone__files {
+    color: var(--tessen-color-text-secondary);
+  }
+  [data-tessen-motion='reduced'] .t-drop-zone {
+    scale: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-drop-zone {
+      scale: 1;
+    }
+  }
+}

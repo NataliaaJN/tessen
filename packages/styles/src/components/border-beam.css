@@ -1,0 +1,53 @@
+/* BorderBeam: a light that travels around an edge. Contract: @tessen-ui/core borderBeamContract. Overrides: --t-border-beam-color, --t-border-beam-duration, --t-border-beam-radius. */
+@layer tessen.components {
+  @property --t-beam-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 40deg;
+  }
+
+  .t-border-beam {
+    position: relative;
+    box-sizing: border-box;
+    padding: var(--tessen-space-6);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 10%, transparent);
+    border-radius: var(--t-border-beam-radius, var(--tessen-radius-lg));
+    background: var(--tessen-color-surface-raised);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+  }
+  /* A conic gradient masked down to the border ring. */
+  .t-border-beam::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--t-beam-angle),
+      transparent 0 72%,
+      var(--t-border-beam-color, var(--tessen-color-focus-ring)) 90%,
+      transparent 100%
+    );
+    mask:
+      linear-gradient(black 0 0) content-box,
+      linear-gradient(black 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: t-beam var(--t-border-beam-duration, 3.2s) linear infinite;
+  }
+  @keyframes t-beam {
+    to {
+      --t-beam-angle: 400deg;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-border-beam::after,
+  [data-tessen-motion='off'] .t-border-beam::after {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-border-beam::after {
+      animation: none;
+    }
+  }
+}

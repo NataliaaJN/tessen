@@ -1,0 +1,61 @@
+/* TactileButton: a key with real depth that sinks when pressed. Contract: @tessen-ui/core tactileButtonContract. Overrides: --t-tactile-button-radius. */
+@layer tessen.components {
+  .t-tactile-button {
+    --_face: var(--tessen-color-action-primary-default);
+    --_on: var(--tessen-color-text-on-action);
+    --_edge: color-mix(in srgb, var(--_face) 55%, black);
+    --_depth: 0.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tessen-space-2);
+    min-block-size: 2.75rem;
+    margin-block-end: var(--_depth);
+    padding-inline: var(--tessen-space-6);
+    border: 0;
+    border-radius: var(--t-tactile-button-radius, var(--tessen-radius-lg));
+    background: var(--_face);
+    box-shadow:
+      0 var(--_depth) 0 var(--_edge),
+      0 calc(var(--_depth) + 0.35rem) 0.75rem color-mix(in srgb, black 35%, transparent);
+    color: var(--_on);
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--tessen-font-size-sm);
+    font-weight: var(--tessen-font-weight-medium);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      translate var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate),
+      box-shadow var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate);
+  }
+  .t-tactile-button[data-tone='neutral'] {
+    --_face: var(--tessen-color-surface-raised);
+    --_on: var(--tessen-color-text-primary);
+    --_edge: color-mix(in srgb, var(--tessen-color-text-primary) 22%, var(--_face));
+  }
+  .t-tactile-button[data-tone='danger'] {
+    --_face: var(--tessen-color-action-danger-default);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .t-tactile-button:hover:not(:disabled) {
+      translate: 0 -1px;
+      box-shadow:
+        0 calc(var(--_depth) + 1px) 0 var(--_edge),
+        0 calc(var(--_depth) + 0.5rem) 1rem color-mix(in srgb, black 35%, transparent);
+    }
+  }
+  .t-tactile-button:active:not(:disabled) {
+    translate: 0 var(--_depth);
+    box-shadow:
+      0 0 0 var(--_edge),
+      0 0.1rem 0.25rem color-mix(in srgb, black 35%, transparent);
+  }
+  .t-tactile-button:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 3px;
+  }
+  .t-tactile-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}

@@ -1,0 +1,290 @@
+/**
+ * Framework-free behaviour shared by the motion components of Vue and React. Browser APIs are
+ * reached through `globalThis`, so importing this on a server is safe.
+ */
+
+interface ElementLike {
+  closest(selector: string): {
+    getAttribute(name: string): string | null;
+    hasAttribute(name: string): boolean;
+  } | null;
+}
+type MediaGlobal = { matchMedia?: (query: string) => { matches: boolean } };
+type TimerGlobal = {
+  setTimeout(run: () => void, ms?: number): unknown;
+  clearTimeout(handle: unknown): void;
+};
+const timers = globalThis as unknown as TimerGlobal;
+
+const matches = (query: string): boolean =>
+  (globalThis as MediaGlobal).matchMedia?.(query).matches ?? false;
+
+/**
+ * Whether movement may be driven from JavaScript on `element`. Mirrors `resolveMotionMode` of
+ * `@tessen-ui/motion` (an optional peer): true only when the resolved mode is `full`.
+ */
+export function motionAllowed(element: ElementLike): boolean {
+  const holder = element.closest('[data-tessen-motion]');
+  const mode = holder?.getAttribute('data-tessen-motion');
+  if (mode === 'off' || mode === 'reduced') return false;
+  if (mode === 'full' && holder?.hasAttribute('data-tessen-motion-override')) return true;
+  return !matches('(prefers-reduced-motion: reduce)');
+}
+
+/** Pointer effects only make sense with a hovering, precise pointer. */
+export const hasFinePointer = (): boolean => matches('(hover: hover) and (pointer: fine)');
+
+/** Value of a count at `progress` (0..1), with a strong ease-out so it lands softly. */
+export function countUpValue(from: number, to: number, progress: number): number {
+  const t = Math.min(Math.max(progress, 0), 1);
+  return t === 1 ? to : from + (to - from) * (1 - (1 - t) ** 4);
+}
+
+export function formatCount(value: number, locale: string | undefined, decimals: number): string {
+  return new Intl.NumberFormat(locale, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(value);
+}
+
+export const splitWords = (text: string): string[] => text.split(/\s+/).filter(Boolean);
+
+/** Pointer position inside a box (px) and its distance from the centre, from -1 to 1. */
+export function pointerOffset(
+  rect: { left: number; top: number; width: number; height: number },
+  clientX: number,
+  clientY: number,
+): { x: number; y: number; dx: number; dy: number } {
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  const ratio = (value: number, size: number) =>
+    size ? Math.min(Math.max((value / size) * 2 - 1, -1), 1) : 0;
+  return { x, y, dx: ratio(x, rect.width), dy: ratio(y, rect.height) };
+}
+
+/** Degrees a tilting surface turns at its edges. Small on purpose: depth, not spectacle. */
+export const TILT_DEGREES = 4;
+
+export type HoldState = 'idle' | 'holding' | 'armed' | 'done';
+
+export interface HoldOptions {
+  /** Milliseconds the press must last. Read on every press. */
+  duration(): number;
+  onState(state: HoldState): void;
+  onConfirm(): void;
+}
+
+/** How long the confirmed state stays before returning to idle. */
+export const HOLD_DONE_MS = 1200;
+/** How long an assistive-technology activation waits for its second activation. */
+export const HOLD_ARMED_MS = 4000;
+
+/**
+ * Press-and-hold confirmation. `press`/`release` come from pointer and keyboard; `activate` is a
+ * click without either (screen readers, voice control), which cannot hold, so it confirms on the
+ * second activation instead.
+ */
+export function createHold(options: HoldOptions) {
+  let state: HoldState = 'idle';
+  let timer: unknown;
+
+  const set = (next: HoldState, after?: () => void, ms?: number) => {
+    timers.clearTimeout(timer);
+    if (after) timer = timers.setTimeout(after, ms);
+    if (state === next) return;
+    state = next;
+    options.onState(next);
+  };
+  const confirm = () => {
+    set('done', () => set('idle'), HOLD_DONE_MS);
+    options.onConfirm();
+  };
+
+  return {
+    press() {
+      if (state === 'holding' || state === 'done') return;
+      set('holding', confirm, options.duration());
+    },
+    release() {
+      if (state === 'holding') set('idle');
+    },
+    activate() {
+      if (state === 'armed') confirm();
+      else if (state === 'idle') set('armed', () => set('idle'), HOLD_ARMED_MS);
+    },
+    destroy() {
+      timers.clearTimeout(timer);
+    },
+  };
+}
+
+type FrameGlobal = {
+  requestAnimationFrame(run: (now: number) => void): number;
+  cancelAnimationFrame(handle: number): void;
+};
+const frames = globalThis as unknown as FrameGlobal;
+
+/** Calls `frame` with a progress from 0 to 1 over `duration` ms. Returns a cancel function. */
+export function tween(duration: number, frame: (progress: number) => void): () => void {
+  let startedAt: number | undefined;
+  let handle = frames.requestAnimationFrame(function tick(now) {
+    startedAt ??= now;
+    const progress = duration > 0 ? Math.min((now - startedAt) / duration, 1) : 1;
+    frame(progress);
+    if (progress < 1) handle = frames.requestAnimationFrame(tick);
+  });
+  return () => frames.cancelAnimationFrame(handle);
+}
+
+/** Calls `step` every `ms` until the returned function runs. */
+export function every(ms: number, step: () => void): () => void {
+  let handle: unknown;
+  const next = () => {
+    handle = timers.setTimeout(() => {
+      step();
+      next();
+    }, ms);
+  };
+  next();
+  return () => timers.clearTimeout(handle);
+}
+
+const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789#%&';
+
+/** `text` partly decoded: the first `progress` share of characters is final, the rest is noise. */
+export function scrambleFrame(text: string, progress: number, random = Math.random): string {
+  const settled = Math.floor(text.length * Math.min(Math.max(progress, 0), 1));
+  return [...text]
+    .map((char, index) =>
+      index < settled || char === ' ' ? char : GLYPHS[Math.floor(random() * GLYPHS.length)],
+    )
+    .join('');
+}
+
+/** A copy of `list` with the item at `from` moved to `to`. Out of range moves change nothing. */
+export function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
+  const next = [...list];
+  if (from === to || from < 0 || to < 0 || from >= next.length || to >= next.length) return next;
+  const [item] = next.splice(from, 1);
+  next.splice(to, 0, item as T);
+  return next;
+}
+
+/** Position of an item of a radial menu, as multipliers of the radius. Starts at the top. */
+export function orbitPoint(index: number, count: number): { x: number; y: number } {
+  const angle = (index / Math.max(count, 1)) * Math.PI * 2 - Math.PI / 2;
+  const round = (value: number) => Math.round(value * 1000) / 1000;
+  return { x: round(Math.cos(angle)), y: round(Math.sin(angle)) };
+}
+
+export interface MotionItem {
+  value: string;
+  label: string;
+  /** Short text or emoji shown as the item's picture. Decorative. */
+  icon?: string;
+}
+
+export interface StackItem {
+  value: string;
+  title: string;
+  description?: string;
+}
+
+/** `value` kept inside the range and snapped to the nearest step. */
+export function snap(value: number, min: number, max: number, step: number): number {
+  const stepped = min + Math.round((value - min) / (step || 1)) * (step || 1);
+  return Math.min(Math.max(Number(stepped.toFixed(6)), min), max);
+}
+
+/** Sweep of a rotary control in degrees, centred on twelve o'clock. */
+export const KNOB_SWEEP = 270;
+
+export function knobAngle(value: number, min: number, max: number): number {
+  const share = max > min ? (snap(value, min, max, (max - min) / 1000) - min) / (max - min) : 0;
+  return share * KNOB_SWEEP - KNOB_SWEEP / 2;
+}
+
+/** The value a key press asks for, or `undefined` for keys a slider ignores. */
+export function sliderKey(
+  key: string,
+  value: number,
+  min: number,
+  max: number,
+  step: number,
+): number | undefined {
+  const moves: Record<string, number> = {
+    ArrowUp: value + step,
+    ArrowRight: value + step,
+    ArrowDown: value - step,
+    ArrowLeft: value - step,
+    PageUp: value + step * 10,
+    PageDown: value - step * 10,
+    Home: min,
+    End: max,
+  };
+  const next = moves[key];
+  return next === undefined ? undefined : snap(next, min, max, step);
+}
+
+/** Where each particle of a burst flies to, in px, spread evenly around the origin. */
+export function burstParticles(count: number, radius = 56): { x: number; y: number }[] {
+  return Array.from({ length: count }, (_, index) => {
+    const point = orbitPoint(index, count);
+    const reach = radius * (index % 2 === 0 ? 1 : 0.65);
+    return { x: Math.round(point.x * reach), y: Math.round(point.y * reach) };
+  });
+}
+
+/** Which edges of a scrolling box still hide content. */
+export function scrollEdges(box: {
+  scrollTop: number;
+  scrollHeight: number;
+  clientHeight: number;
+}): { start: boolean; end: boolean } {
+  return {
+    start: box.scrollTop > 1,
+    end: box.scrollTop + box.clientHeight < box.scrollHeight - 1,
+  };
+}
+
+export interface GridItem extends MotionItem {
+  /** Name of the filter the item belongs to. */
+  group: string;
+}
+
+/** 1 at the pointer, falling smoothly to 0 at `radius` px. */
+export function proximity(distance: number, radius: number): number {
+  const share = Math.max(0, 1 - distance / (radius || 1));
+  return share * share;
+}
+
+/** How far a point is pushed away from the pointer: `(dx, dy)` goes from pointer to point. */
+export function repel(
+  dx: number,
+  dy: number,
+  radius: number,
+  strength: number,
+): { x: number; y: number } {
+  const distance = Math.hypot(dx, dy);
+  const push = proximity(distance, radius) * strength;
+  if (!distance || !push) return { x: 0, y: 0 };
+  return { x: (dx / distance) * push, y: (dy / distance) * push };
+}
+
+/** The index `step` places away, wrapping around a list of `count`. */
+export const wrapIndex = (index: number, step: number, count: number): number =>
+  count > 0 ? (((index + step) % count) + count) % count : 0;
+
+/** `from` turned by the shortest way to a heading equal to `to` (degrees). */
+export function shortestTurn(from: number, to: number): number {
+  const delta = ((((to - from) % 360) + 540) % 360) - 180;
+  return from + delta;
+}
+
+/** A fixed, scattered order for the cells of a dissolve: each rank 0..count-1 appears once. */
+export function scatter(count: number): number[] {
+  const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+  let step = Math.max(1, Math.floor(count * 0.618));
+  while (gcd(step, count) !== 1) step++;
+  return Array.from({ length: count }, (_, index) => (index * step) % count);
+}

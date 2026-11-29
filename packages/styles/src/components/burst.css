@@ -1,0 +1,23 @@
+/* Burst: a few particles that celebrate a click. Contract: @tessen-ui/core burstContract. Overrides: --t-burst-color. */
+@layer tessen.components {
+  .t-burst {
+    position: relative;
+    display: inline-block;
+  }
+  .t-burst__particle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin: -0.225rem 0 0 -0.225rem;
+    border-radius: 50%;
+    background: var(--t-burst-color, var(--tessen-color-focus-ring));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .t-burst__particle:nth-child(3n) {
+    border-radius: 0.1rem;
+    background: var(--tessen-color-action-primary-default);
+  }
+}

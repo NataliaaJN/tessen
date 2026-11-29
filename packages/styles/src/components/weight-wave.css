@@ -1,0 +1,12 @@
+/* WeightWave: stroke weight follows the pointer (needs a variable font to be smooth). Contract: @tessen-ui/core weightWaveContract. */
+@layer tessen.components {
+  .t-weight-wave {
+    font-weight: 300;
+  }
+  .t-weight-wave__letter {
+    display: inline-block;
+    white-space: pre;
+    transition: font-weight var(--tessen-motion-duration-normal)
+      var(--tessen-motion-easing-decelerate);
+  }
+}

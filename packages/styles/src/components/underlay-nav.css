@@ -1,0 +1,73 @@
+/* UnderlayNav: the page steps aside to show the navigation underneath. Contract: @tessen-ui/core underlayNavContract. */
+@layer tessen.components {
+  .t-underlay-nav {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-sunken);
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-underlay-nav__menu,
+  .t-underlay-nav__page {
+    grid-area: 1 / 1;
+  }
+  .t-underlay-nav__menu {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--tessen-space-1);
+    padding: var(--tessen-space-4);
+  }
+  .t-underlay-nav__item {
+    padding: var(--tessen-space-1) var(--tessen-space-2);
+    border: 0;
+    border-radius: var(--tessen-radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--tessen-font-weight-medium);
+    cursor: pointer;
+    opacity: 0;
+    translate: calc(-1 * var(--tessen-motion-distance-md)) 0;
+    transition:
+      opacity var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate),
+      translate var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+  .t-underlay-nav[data-open] .t-underlay-nav__item {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(100ms + var(--tessen-motion-stagger-step) * var(--_i));
+  }
+  .t-underlay-nav__page {
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--tessen-space-3);
+    min-block-size: 11rem;
+    padding: var(--tessen-space-4);
+    background: var(--tessen-color-surface-raised);
+    border-radius: var(--tessen-radius-lg);
+    transform-origin: left center;
+    transition:
+      translate var(--tessen-motion-duration-slower) cubic-bezier(0.32, 0.72, 0, 1),
+      scale var(--tessen-motion-duration-slower) cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .t-underlay-nav[data-open] .t-underlay-nav__page {
+    translate: 55% 0;
+    scale: 0.9;
+  }
+  .t-underlay-nav__item:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  [data-tessen-motion='reduced'] .t-underlay-nav__page {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-underlay-nav__page {
+      transition: none;
+    }
+  }
+}

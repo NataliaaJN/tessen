@@ -1,0 +1,74 @@
+/* Dock: tools that grow under the pointer while neighbours make room. Contract: @tessen-ui/core dockContract. */
+@layer tessen.components {
+  .t-dock {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: var(--tessen-space-2);
+    padding: var(--tessen-space-2);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 12%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    font-family: var(--tessen-font-family-sans);
+  }
+  .t-dock__item {
+    --_grow: 0rem;
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: calc(2.75rem + var(--_grow));
+    block-size: calc(2.75rem + var(--_grow));
+    padding: 0;
+    border: 0;
+    border-radius: var(--tessen-radius-md);
+    background: var(--tessen-color-surface-sunken);
+    color: var(--tessen-color-text-primary);
+    font: inherit;
+    font-size: var(--tessen-font-size-lg);
+    cursor: pointer;
+    transition:
+      inline-size var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate),
+      block-size var(--tessen-motion-duration-normal) var(--tessen-motion-easing-decelerate),
+      scale var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate);
+  }
+  .t-dock__item:active {
+    scale: var(--tessen-motion-scale-press);
+  }
+  .t-dock__item:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-dock__item[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 0.2rem;
+    inline-size: 0.3rem;
+    block-size: 0.3rem;
+    border-radius: 50%;
+    background: var(--tessen-color-focus-ring);
+  }
+  .t-dock__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .t-dock__item:hover {
+      --_grow: 1rem;
+    }
+    .t-dock__item:hover + .t-dock__item,
+    .t-dock__item:has(+ .t-dock__item:hover) {
+      --_grow: 0.5rem;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-dock__item {
+    --_grow: 0rem !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-dock__item {
+      --_grow: 0rem !important;
+    }
+  }
+}

@@ -1,0 +1,91 @@
+/* HoldButton: confirm by pressing and holding. Contract: @tessen-ui/core holdButtonContract. Overrides: --t-hold-button-radius. The fill is progress, so it stays under reduced motion. */
+@layer tessen.components {
+  .t-hold-button {
+    --_fill: var(--tessen-color-action-primary-default);
+    --_on-fill: var(--tessen-color-action-primary-on);
+    position: relative;
+    display: inline-grid;
+    box-sizing: border-box;
+    min-block-size: var(--_height);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 18%, transparent);
+    border-radius: var(--t-hold-button-radius, var(--tessen-radius-md));
+    background: var(--tessen-color-surface-raised);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--_font);
+    font-weight: var(--tessen-font-weight-medium);
+    cursor: pointer;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+    transition: scale var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate);
+
+    &[data-size='sm'] {
+      --_height: 2rem;
+      --_font: var(--tessen-font-size-sm);
+    }
+    &[data-size='md'] {
+      --_height: 2.5rem;
+      --_font: var(--tessen-font-size-sm);
+    }
+    &[data-size='lg'] {
+      --_height: 3rem;
+      --_font: var(--tessen-font-size-md);
+    }
+    &[data-tone='danger'] {
+      --_fill: var(--tessen-color-action-danger-default);
+      --_on-fill: var(--tessen-color-text-on-action);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--tessen-color-focus-ring);
+      outline-offset: 2px;
+    }
+    &[data-state='holding'] {
+      scale: var(--tessen-motion-scale-press);
+    }
+    &:disabled {
+      cursor: not-allowed;
+      color: var(--tessen-color-text-disabled);
+    }
+  }
+  .t-hold-button__label,
+  .t-hold-button__fill {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tessen-space-2);
+    padding-inline: var(--tessen-space-5);
+  }
+  /* A filled copy of the label, uncovered left to right: text and background change together. */
+  .t-hold-button__fill {
+    background: var(--_fill);
+    color: var(--_on-fill);
+    clip-path: inset(0 100% 0 0);
+    pointer-events: none;
+    /* Release: fast. */
+    transition: clip-path var(--tessen-motion-duration-normal)
+      var(--tessen-motion-easing-decelerate);
+  }
+  .t-hold-button[data-state='holding'] > .t-hold-button__fill {
+    clip-path: inset(0 0 0 0);
+    /* Press: as long as the hold itself, and linear so it reads as progress. */
+    transition: clip-path var(--_hold) linear;
+  }
+  .t-hold-button[data-state='done'] > .t-hold-button__fill {
+    clip-path: inset(0 0 0 0);
+  }
+  .t-hold-button[data-state='armed'] {
+    border-color: var(--_fill);
+    box-shadow: 0 0 0 1px var(--_fill);
+  }
+  @media (forced-colors: active) {
+    .t-hold-button__fill {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}

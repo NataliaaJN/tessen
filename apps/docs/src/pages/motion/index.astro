@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import MotionStage from '../../components/MotionStage';
+import Icon from '../../components/Icon.astro';
+import { previewSlugs } from '../../components/ComponentPreview';
+import { editorial } from '../../lib/editorial';
+import { motionComponents, motionGroups } from '../../lib/motion';
+
+const groups = motionGroups();
+const missing = motionComponents.filter((c) => !previewSlugs.includes(c.slug));
+if (missing.length > 0) {
+  throw new Error(`Components without a preview: ${missing.map((c) => c.slug).join(', ')}`);
+}
+---
+
+<Base title="Motion" current="motion" wide>
+  <h1>Que el movimiento tenga algo que decir</h1>
+  <p class="lead">
+    {motionComponents.length} piezas para tocar. Pasa por una tarjeta para verla en movimiento. Todas respetan «reducir movimiento» del sistema.
+  </p>
+
+  <nav class="badges" aria-label="Grupos">
+    {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+  </nav>
+
+  {
+    groups.map((g) => (
+      <section aria-labelledby={g.id}>
+        <h2 id={g.id}>{g.title}</h2>
+        <p>{g.lead}</p>
+        <ul class="catalog">
+          {g.list.map((c) => (
+            <li class="piece">
+              <div class="piece-top">
+                <span>{g.title}</span>
+                <a
+                  href={`/components/${c.slug}/#uso`}
+                  aria-label={`Código de ${c.name}`}
+                  title="Ver código"
+                >
+                  <Icon name="code" size={16} />
+                </a>
+              </div>
+              <div class="piece-stage motion-stage">
+                <MotionStage slug={c.slug} client:visible />
+              </div>
+              <a class="piece-name" href={`/components/${c.slug}/`}>
+                {c.name}
+                <Icon name="arrow" size={15} />
+              </a>
+              <p>{editorial[c.slug]?.use}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>

@@ -1,0 +1,40 @@
+/* WavyText: letters that ride a wave. Contract: @tessen-ui/core wavyTextContract. */
+@layer tessen.components {
+  .t-wavy-text {
+    position: relative;
+    display: inline-block;
+  }
+  .t-wavy-text__text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .t-wavy-text__letter {
+    display: inline-block;
+    white-space: pre;
+    animation: t-wave 1.6s ease-in-out infinite;
+    animation-delay: calc(var(--_i) * 60ms);
+  }
+  @keyframes t-wave {
+    0%,
+    40%,
+    100% {
+      translate: 0 0;
+    }
+    20% {
+      translate: 0 -0.3em;
+    }
+  }
+  [data-tessen-motion='reduced'] .t-wavy-text__letter,
+  [data-tessen-motion='off'] .t-wavy-text__letter {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-wavy-text__letter {
+      animation: none;
+    }
+  }
+}

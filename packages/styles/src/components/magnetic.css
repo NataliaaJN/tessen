@@ -1,0 +1,11 @@
+/* Magnetic: content that leans toward the pointer. Contract: @tessen-ui/core magneticContract. */
+@layer tessen.components {
+  .t-magnetic {
+    display: inline-block;
+    padding: var(--tessen-space-3);
+  }
+  .t-magnetic__content {
+    display: inline-block;
+    transition: translate var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+}

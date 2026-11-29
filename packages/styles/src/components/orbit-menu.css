@@ -1,0 +1,77 @@
+/* OrbitMenu: actions that fan out around one button. Contract: @tessen-ui/core orbitMenuContract. Overrides: --t-orbit-menu-radius. */
+@layer tessen.components {
+  .t-orbit-menu {
+    --_radius: var(--t-orbit-menu-radius, 4.5rem);
+    --_size: 2.75rem;
+    display: grid;
+    place-items: center;
+    inline-size: calc(2 * var(--_radius) + var(--_size));
+    block-size: calc(2 * var(--_radius) + var(--_size));
+    font-family: var(--tessen-font-family-sans);
+  }
+  .t-orbit-menu__trigger,
+  .t-orbit-menu__item {
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 16%, transparent);
+    border-radius: 50%;
+    background: var(--tessen-color-surface-raised);
+    color: var(--tessen-color-text-primary);
+    font: inherit;
+    font-size: var(--tessen-font-size-lg);
+    cursor: pointer;
+  }
+  .t-orbit-menu__trigger {
+    z-index: 1;
+    background: var(--tessen-color-action-primary-default);
+    color: var(--tessen-color-text-on-action);
+    transition: rotate var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+  .t-orbit-menu[data-open] .t-orbit-menu__trigger {
+    rotate: 45deg;
+  }
+  .t-orbit-menu__item {
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.8;
+    transition-property: translate, scale, opacity, visibility;
+    transition-duration: var(--tessen-motion-duration-normal);
+    transition-timing-function: var(--tessen-motion-easing-decelerate);
+  }
+  .t-orbit-menu[data-open] .t-orbit-menu__item {
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
+    translate: calc(var(--_x) * var(--_radius)) calc(var(--_y) * var(--_radius));
+    transition-duration: var(--tessen-motion-duration-slow);
+    transition-delay: calc(var(--tessen-motion-stagger-step) * var(--_i) * 0.7);
+  }
+  .t-orbit-menu__trigger:focus-visible,
+  .t-orbit-menu__item:focus-visible {
+    outline: 2px solid var(--tessen-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .t-orbit-menu__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* Reduced motion: the actions fade in already in place. */
+  [data-tessen-motion='reduced'] .t-orbit-menu__item {
+    translate: calc(var(--_x) * var(--_radius)) calc(var(--_y) * var(--_radius));
+    scale: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-orbit-menu__item {
+      translate: calc(var(--_x) * var(--_radius)) calc(var(--_y) * var(--_radius));
+      scale: 1;
+    }
+  }
+}

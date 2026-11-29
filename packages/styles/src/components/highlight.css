@@ -1,0 +1,58 @@
+/* Highlight: a mark drawn over words. Contract: @tessen-ui/core highlightContract. Overrides: --t-highlight-color. */
+@layer tessen.components {
+  .t-highlight {
+    --_ink: var(
+      --t-highlight-color,
+      color-mix(in srgb, var(--tessen-color-focus-ring) 40%, transparent)
+    );
+    position: relative;
+    background-repeat: no-repeat;
+    background-image: linear-gradient(var(--_ink), var(--_ink));
+    background-size: 100% 100%;
+    box-decoration-break: clone;
+    color: inherit;
+    padding-inline: 0.1em;
+  }
+  .t-highlight[data-effect='underline'] {
+    background-position: 0 100%;
+    background-size: 100% 0.18em;
+  }
+  .t-highlight[data-effect='strike'] {
+    background-position: 0 55%;
+    background-size: 100% 0.12em;
+  }
+  .t-highlight[data-effect='circle'] {
+    background-image: none;
+    padding-inline: 0.3em;
+  }
+  .t-highlight[data-effect='circle']::after {
+    content: '';
+    position: absolute;
+    inset: -0.15em -0.1em;
+    border: 0.1em solid var(--_ink);
+    border-radius: 50%;
+    clip-path: inset(0 0 0 0);
+    pointer-events: none;
+    rotate: -2deg;
+  }
+  .t-highlight[data-state='hidden']:not([data-effect='circle']) {
+    background-size: 0 100%;
+  }
+  .t-highlight[data-effect='underline'][data-state='hidden'] {
+    background-size: 0 0.18em;
+  }
+  .t-highlight[data-effect='strike'][data-state='hidden'] {
+    background-size: 0 0.12em;
+  }
+  .t-highlight[data-state='hidden']::after {
+    clip-path: inset(0 100% 0 0);
+  }
+  .t-highlight[data-state='shown'] {
+    transition: background-size var(--tessen-motion-duration-slower)
+      var(--tessen-motion-easing-decelerate);
+  }
+  .t-highlight[data-state='shown']::after {
+    transition: clip-path var(--tessen-motion-duration-slower)
+      var(--tessen-motion-easing-decelerate);
+  }
+}

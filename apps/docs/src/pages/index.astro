@@ -137,7 +137,7 @@ export function Settings() {
         <p>Una muestra del catálogo.</p>
       </div>
       <a class="t-button" data-variant="secondary" data-size="md" href="/components/">
-        Ver los {components.length}
+        Ver los {components.filter((c) => c.category !== 'motion').length}
       </a>
     </div>
     <ul class="catalog">

@@ -1,16 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ComponentPreview from '../../components/ComponentPreview';
+import ComponentPreview, { previewSlugs } from '../../components/ComponentPreview';
 import Icon from '../../components/Icon.astro';
-import { byCategory, categoryLabel, components } from '../../lib/data';
+import { byCategory, categoryLabel } from '../../lib/data';
+import { MOTION, staticComponents as components } from '../../lib/motion';
 import { editorial } from '../../lib/editorial';
 
-const groups = byCategory();
+// Las piezas de movimiento tienen su propia sección.
+const groups = byCategory().filter(([category]) => category !== MOTION);
+const missing = components.filter((c) => !previewSlugs.includes(c.slug));
+if (missing.length > 0) {
+  throw new Error(`Components without a preview: ${missing.map((c) => c.slug).join(', ')}`);
+}
 ---
 
 <Base title="Componentes" current="components" wide>
   <h1>Biblioteca de componentes</h1>
-  <p class="lead">Cada muestra es el componente real. Tócala, cambia la apariencia y mira cómo responde.</p>
+  <p class="lead">Cada muestra es el componente real. Tócala, cambia la apariencia y mira cómo responde. Las animaciones y transiciones están en <a href="/motion/">Motion</a>.</p>
 
   <div data-catalog>
     <div class="filters">

@@ -1,0 +1,15 @@
+/* CountUp: a number that counts to its value. Contract: @tessen-ui/core countUpContract. */
+@layer tessen.components {
+  .t-count-up {
+    position: relative;
+    font-variant-numeric: tabular-nums;
+  }
+  .t-count-up__value {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
