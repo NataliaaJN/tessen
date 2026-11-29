@@ -1,6 +1,28 @@
 // Catálogo: una muestra viva y compacta de cada componente, hecha con @tessen-ui/react.
 import {
   Accordion,
+  AvatarGroup,
+  Calendar,
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+  DatePicker,
+  Fieldset,
+  FileUpload,
+  InputGroup,
+  InputGroupAddon,
+  Listbox,
+  MeterGroup,
+  MultiSelect,
+  NumberInput,
+  OtpInput,
+  PasswordInput,
+  ScrollTop,
+  Splitter,
+  Toolbar,
+  ToolbarSeparator,
+  Tree,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
@@ -103,6 +125,12 @@ const fruit = [
 const toaster = createToaster();
 
 const block = (label: string) => <div className="pv-block">{label}</div>;
+
+const sampleOptions = [
+  { value: 'manzana', label: 'Manzana' },
+  { value: 'pera', label: 'Pera' },
+  { value: 'cereza', label: 'Cereza' },
+];
 
 const previews: Record<string, () => ReactNode> = {
   ...motionPreviews,
@@ -279,6 +307,83 @@ const previews: Record<string, () => ReactNode> = {
         </DrawerClose>
       </DrawerContent>
     </Drawer>
+  ),
+  'number-input': () => <NumberInput aria-label="Cantidad" defaultValue={2} min={0} />,
+  'password-input': () => <PasswordInput aria-label="Contraseña" defaultValue="tessen-2026" />,
+  'otp-input': () => <OtpInput aria-label="Código" length={4} defaultValue="48" size="sm" />,
+  'input-group': () => (
+    <InputGroup>
+      <InputGroupAddon>https://</InputGroupAddon>
+      <Input aria-label="Dominio" placeholder="tessen.dev" />
+    </InputGroup>
+  ),
+  fieldset: () => (
+    <Fieldset legend="Avisos">
+      <Checkbox defaultChecked>Por correo</Checkbox>
+      <Checkbox>En el móvil</Checkbox>
+    </Fieldset>
+  ),
+  listbox: () => <Listbox aria-label="Fruta" items={sampleOptions} defaultValue="pera" size="sm" />,
+  'multi-select': () => (
+    <MultiSelect label="Frutas" items={sampleOptions} defaultValue={['pera']} />
+  ),
+  calendar: () => <Calendar defaultValue="2026-03-12" locale="es-ES" size="sm" />,
+  'date-picker': () => (
+    <DatePicker label="Entrega" locale="es-ES" placeholder="Elige una fecha" />
+  ),
+  'file-upload': () => <FileUpload label="Adjuntos" hint="Suelta archivos o haz clic" />,
+  tree: () => (
+    <Tree
+      aria-label="Archivos"
+      size="sm"
+      defaultExpanded={['src']}
+      items={[
+        { value: 'src', label: 'src', children: [{ value: 'app', label: 'App' }] },
+        { value: 'readme', label: 'README' },
+      ]}
+    />
+  ),
+  'meter-group': () => (
+    <MeterGroup
+      aria-label="Espacio"
+      items={[
+        { label: 'Fotos', value: 45 },
+        { label: 'Vídeo', value: 25, tone: 'warning' },
+      ]}
+    />
+  ),
+  'avatar-group': () => (
+    <AvatarGroup
+      aria-label="Equipo"
+      max={3}
+      items={[
+        { name: 'Ada Lovelace' },
+        { name: 'Alan Turing' },
+        { name: 'Grace Hopper' },
+        { name: 'Katherine Johnson' },
+      ]}
+    />
+  ),
+  toolbar: () => (
+    <Toolbar aria-label="Formato">
+      <Button variant="ghost" size="sm">
+        Negrita
+      </Button>
+      <ToolbarSeparator />
+      <Button variant="ghost" size="sm">
+        Enlace
+      </Button>
+    </Toolbar>
+  ),
+  splitter: () => <Splitter defaultSize={40} start="Menú" end="Contenido" />,
+  'scroll-top': () => <ScrollTop threshold={0} placement="sticky" label="Volver arriba" />,
+  'context-menu': () => (
+    <ContextMenu>
+      <ContextMenuTrigger>Haz clic derecho aquí</ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem value="copy">Copiar</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
   ),
   rating: () => (
     <Stack gap="2" align="center">

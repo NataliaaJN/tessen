@@ -1,0 +1,146 @@
+/* FileUpload: a native file input that covers its drop area. Contract: @tessen-ui/core fileUploadContract. Overrides: --t-file-upload-radius. */
+@layer tessen.components {
+  .t-file-upload {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tessen-space-2);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+  }
+  .t-file-upload__zone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--tessen-space-1);
+    padding: var(--tessen-space-6) var(--tessen-space-4);
+    border: 1px dashed var(--tessen-color-input-border);
+    border-radius: var(--t-file-upload-radius, var(--tessen-radius-lg));
+    background: var(--tessen-color-input-background);
+    text-align: center;
+    transition:
+      border-color var(--tessen-motion-duration-fast) var(--tessen-motion-easing-standard),
+      background-color var(--tessen-motion-duration-fast) var(--tessen-motion-easing-standard);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        border-color: var(--tessen-color-input-border-hover);
+      }
+    }
+    &[data-dragging] {
+      border-color: var(--tessen-color-action-primary-default);
+      background: var(--tessen-color-action-primary-subtle);
+    }
+    &:has(:focus-visible) {
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+      outline-offset: var(--tessen-focus-ring-offset);
+    }
+    &[data-disabled] {
+      background: var(--tessen-color-surface-sunken);
+      color: var(--tessen-color-text-disabled);
+    }
+  }
+  .t-file-upload[data-invalid] .t-file-upload__zone {
+    border-color: var(--tessen-color-input-border-invalid);
+  }
+  .t-file-upload__label {
+    font-size: var(--tessen-font-size-md);
+    font-weight: var(--tessen-font-weight-semibold);
+  }
+  .t-file-upload__hint {
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-sm);
+  }
+  .t-file-upload__input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+  .t-file-upload__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tessen-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .t-file-upload__file {
+    display: flex;
+    align-items: center;
+    gap: var(--tessen-space-3);
+    padding: var(--tessen-space-2) var(--tessen-space-2) var(--tessen-space-2) var(--tessen-space-3);
+    border: 1px solid var(--tessen-color-border-subtle);
+    border-radius: var(--tessen-radius-md);
+    font-size: var(--tessen-font-size-sm);
+  }
+  .t-file-upload__name {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .t-file-upload__size {
+    color: var(--tessen-color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .t-file-upload__remove {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tessen-radius-sm);
+    background: transparent;
+    color: var(--tessen-color-text-secondary);
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: var(--tessen-color-surface-sunken);
+        color: var(--tessen-color-text-primary);
+      }
+    }
+    &:focus-visible {
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    svg {
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+    }
+  }
+  .t-file-upload__error {
+    margin: 0;
+    color: var(--tessen-color-text-primary);
+    font-size: var(--tessen-font-size-sm);
+    border-inline-start: 3px solid var(--tessen-color-action-danger-default);
+    padding-inline-start: var(--tessen-space-2);
+  }
+  .t-file-upload__error + .t-file-upload__error {
+    margin-block-start: var(--tessen-space-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t-file-upload__zone {
+      transition: none;
+    }
+  }
+}

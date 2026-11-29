@@ -59,9 +59,11 @@ export function vuePropStatus(component, prop, vueProps) {
  */
 export function partsOf(name, exportNames, allRoots) {
   const roots = new Set(allRoots);
+  // `InputGroupAddon` is a part of `InputGroup`, not of `Input`.
+  const longer = allRoots.filter((r) => r !== name && r.startsWith(name));
   return exportNames
     .filter((e) => e !== name && e.startsWith(name) && /^[A-Z]/.test(e.slice(name.length)))
-    .filter((e) => !roots.has(e))
+    .filter((e) => !roots.has(e) && !longer.some((r) => e.startsWith(r)))
     .sort();
 }
 

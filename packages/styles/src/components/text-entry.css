@@ -1,0 +1,234 @@
+/* NumberInput, PasswordInput, OtpInput, InputGroup and Fieldset. Contracts: @tessen-ui/core numberInputContract, passwordInputContract, otpInputContract, inputGroupContract, fieldsetContract. Overrides: --t-input-radius, --t-fieldset-radius. */
+@layer tessen.components {
+  .t-number-input,
+  .t-password-input,
+  .t-otp {
+    &[data-size='sm'] {
+      --_height: var(--tessen-size-control-sm);
+      --_font-size: var(--tessen-font-size-sm);
+    }
+    &[data-size='md'] {
+      --_height: var(--tessen-size-control-md);
+      --_font-size: var(--tessen-font-size-md);
+    }
+    &[data-size='lg'] {
+      --_height: var(--tessen-size-control-lg);
+      --_font-size: var(--tessen-font-size-lg);
+    }
+  }
+
+  .t-number-input,
+  .t-password-input {
+    --_border: var(--tessen-color-input-border);
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    block-size: var(--_height);
+    border: 1px solid var(--_border);
+    border-radius: var(--t-input-radius, var(--tessen-radius-md));
+    background: var(--tessen-color-input-background);
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.08);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+    font-size: var(--_font-size);
+
+    @media (hover: hover) {
+      &:hover:not([data-invalid]) {
+        --_border: var(--tessen-color-input-border-hover);
+      }
+    }
+    &[data-invalid] {
+      --_border: var(--tessen-color-input-border-invalid);
+    }
+    &:has(input:focus) {
+      --_border: var(--tessen-color-border-focus);
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+      outline-offset: calc(var(--tessen-focus-ring-offset) * -1);
+    }
+    &:has(input:disabled) {
+      background: var(--tessen-color-surface-sunken);
+      color: var(--tessen-color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  .t-number-input__control,
+  .t-password-input__control {
+    flex: 1;
+    min-inline-size: 0;
+    block-size: 100%;
+    padding: 0 var(--tessen-space-3);
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+
+    &::placeholder {
+      color: var(--tessen-color-input-placeholder);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+  .t-number-input__control {
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .t-number-input__button,
+  .t-password-input__toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    align-self: stretch;
+    inline-size: var(--_height);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--tessen-color-text-secondary);
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        color: var(--tessen-color-text-primary);
+      }
+    }
+    &:focus-visible {
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+      outline-offset: calc(var(--tessen-focus-ring-offset) * -1);
+      border-radius: var(--tessen-radius-md);
+    }
+    &:disabled {
+      color: var(--tessen-color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    svg {
+      inline-size: 1.125em;
+      block-size: 1.125em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  /* The buttons follow the control in the DOM; here they frame it. */
+  .t-number-input__button[data-part='decrement'] {
+    order: -1;
+    border-inline-end: 1px solid var(--tessen-color-border-subtle);
+  }
+  .t-number-input__button[data-part='increment'] {
+    border-inline-start: 1px solid var(--tessen-color-border-subtle);
+  }
+
+  .t-otp {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--tessen-space-2);
+    font-family: var(--tessen-font-family-sans);
+  }
+  .t-otp__box {
+    box-sizing: border-box;
+    inline-size: var(--_height);
+    block-size: calc(var(--_height) * 1.15);
+    padding: 0;
+    border: 1px solid var(--tessen-color-input-border);
+    border-radius: var(--t-input-radius, var(--tessen-radius-md));
+    background: var(--tessen-color-input-background);
+    color: var(--tessen-color-text-primary);
+    font: inherit;
+    font-size: var(--_font-size);
+    font-weight: var(--tessen-font-weight-semibold);
+    text-align: center;
+
+    &:focus {
+      border-color: var(--tessen-color-border-focus);
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+      outline-offset: calc(var(--tessen-focus-ring-offset) * -1);
+    }
+    &[aria-invalid='true'] {
+      border-color: var(--tessen-color-input-border-invalid);
+    }
+    &:disabled {
+      background: var(--tessen-color-surface-sunken);
+      color: var(--tessen-color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  .t-input-group {
+    display: flex;
+    align-items: stretch;
+    inline-size: 100%;
+    font-family: var(--tessen-font-family-sans);
+
+    > * {
+      position: relative;
+      min-inline-size: 0;
+    }
+    > :not(.t-input-group__addon, .t-button, .t-icon-button) {
+      flex: 1;
+    }
+    > :not(:first-child) {
+      margin-inline-start: -1px;
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+    > :not(:last-child) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+    > :focus-within,
+    > :focus-visible {
+      z-index: 1;
+    }
+  }
+  .t-input-group__addon {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    padding-inline: var(--tessen-space-3);
+    border: 1px solid var(--tessen-color-input-border);
+    border-radius: var(--t-input-radius, var(--tessen-radius-md));
+    background: var(--tessen-color-surface-sunken);
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-sm);
+    white-space: nowrap;
+  }
+
+  .t-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tessen-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    border: 0;
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+
+    &[data-variant='outline'] {
+      padding: var(--tessen-space-4);
+      border: 1px solid var(--tessen-color-border-subtle);
+      border-radius: var(--t-fieldset-radius, var(--tessen-radius-lg));
+    }
+    &[data-variant='plain'] {
+      padding: 0;
+    }
+  }
+  .t-fieldset__legend {
+    padding: 0;
+    font-size: var(--tessen-font-size-sm);
+    font-weight: var(--tessen-font-weight-semibold);
+  }
+  .t-fieldset[data-variant='outline'] > .t-fieldset__legend {
+    padding-inline: var(--tessen-space-2);
+  }
+  .t-fieldset[data-variant='plain'] > .t-fieldset__legend {
+    margin-block-end: var(--tessen-space-3);
+  }
+}

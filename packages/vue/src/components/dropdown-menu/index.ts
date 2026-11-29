@@ -3,3 +3,8 @@ export { default as TDropdownMenuTrigger } from './DropdownMenuTrigger.vue';
 export { default as TDropdownMenuContent } from './DropdownMenuContent.vue';
 export { default as TDropdownMenuItem } from './DropdownMenuItem.vue';
 export { default as TDropdownMenuSeparator } from './DropdownMenuSeparator.vue';
+export { default as TContextMenu } from './DropdownMenu.vue';
+export { default as TContextMenuTrigger } from './ContextMenuTrigger.vue';
+export { default as TContextMenuContent } from './DropdownMenuContent.vue';
+export { default as TContextMenuItem } from './DropdownMenuItem.vue';
+export { default as TContextMenuSeparator } from './DropdownMenuSeparator.vue';
