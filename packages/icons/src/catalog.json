@@ -26,7 +26,20 @@
       "expand": "ampliar pantalla completa",
       "collapse": "reducir salir pantalla completa",
       "compass": "brújula explorar",
-      "map-pin": "ubicación mapa marcador"
+      "map-pin": "ubicación mapa marcador",
+      "arrow-up-down": "flechas vertical intercambiar",
+      "arrow-left-right": "flechas horizontal intercambiar",
+      "arrow-up-left": "flecha diagonal arriba izquierda",
+      "arrow-down-right": "flecha diagonal abajo derecha",
+      "corner-down-left": "intro enter volver línea",
+      "corner-down-right": "subelemento respuesta sangría",
+      "chevrons-up": "plegar todo subir",
+      "chevrons-down": "desplegar todo bajar",
+      "map": "mapa plano",
+      "navigation": "navegar dirección puntero gps",
+      "panel-left": "panel izquierdo",
+      "panel-top": "panel superior cabecera",
+      "panel-bottom": "panel inferior pie"
     }
   },
   {
@@ -64,7 +77,22 @@
       "ellipsis": "más opciones puntos",
       "ellipsis-vertical": "más opciones puntos vertical",
       "grip": "arrastrar mover asa",
-      "move": "mover desplazar"
+      "move": "mover desplazar",
+      "square-plus": "añadir cuadrado nuevo",
+      "square-check": "casilla marcada hecho",
+      "square-pen": "redactar editar escribir",
+      "eraser": "borrador limpiar goma",
+      "scissors": "tijeras cortar",
+      "crop": "recortar imagen",
+      "rotate-cw": "girar derecha rotar",
+      "rotate-ccw": "girar izquierda rotar",
+      "repeat": "repetir bucle",
+      "shuffle": "aleatorio mezclar",
+      "maximize": "maximizar esquinas",
+      "minimize": "minimizar esquinas",
+      "pin": "fijar chincheta anclar",
+      "trash-restore": "restaurar papelera recuperar",
+      "command": "comando atajo teclado"
     }
   },
   {
@@ -92,7 +120,18 @@
       "unlock": "desbloquear abierto",
       "key": "llave clave acceso",
       "eye": "ver mostrar ojo",
-      "eye-off": "ocultar esconder"
+      "eye-off": "ocultar esconder",
+      "octagon-alert": "crítico detener peligro",
+      "square-alert": "aviso cuadrado",
+      "bell-ring": "alarma sonando aviso",
+      "circle-dot": "activo opción radio",
+      "circle-dashed": "pendiente borrador",
+      "hourglass": "reloj arena espera",
+      "timer": "temporizador cronómetro",
+      "alarm-clock": "despertador alarma",
+      "fingerprint": "huella biometría identidad",
+      "shield-alert": "riesgo seguridad aviso",
+      "badge-check": "verificado insignia certificado"
     }
   },
   {
@@ -112,7 +151,19 @@
       "heart": "me gusta favorito corazón",
       "star": "estrella favorito valorar",
       "thumbs-up": "pulgar bien aprobar",
-      "bookmark": "marcador guardar"
+      "bookmark": "marcador guardar",
+      "user-minus": "quitar usuario expulsar",
+      "user-x": "usuario bloqueado eliminar",
+      "circle-user": "avatar cuenta perfil",
+      "contact": "agenda contacto ficha",
+      "smile": "sonrisa contento emoji",
+      "meh": "neutral emoji",
+      "frown": "triste emoji",
+      "thumbs-down": "pulgar mal rechazar",
+      "megaphone": "anuncio altavoz marketing",
+      "reply": "responder contestar",
+      "forward": "reenviar",
+      "rss": "suscripción noticias feed"
     }
   },
   {
@@ -134,7 +185,20 @@
       "book": "libro guías documentación",
       "list": "lista elementos",
       "list-checks": "tareas lista comprobación",
-      "table": "tabla datos"
+      "table": "tabla datos",
+      "file-check": "archivo aprobado",
+      "file-x": "archivo error eliminar",
+      "file-minus": "quitar archivo",
+      "file-image": "archivo imagen",
+      "files": "varios documentos copias",
+      "folder-plus": "nueva carpeta",
+      "folder-minus": "quitar carpeta",
+      "folder-check": "carpeta sincronizada",
+      "calendar-check": "cita confirmada",
+      "calendar-plus": "nuevo evento",
+      "clipboard-check": "tarea completada portapapeles",
+      "newspaper": "periódico noticias artículo",
+      "sticky-note": "nota adhesiva apunte"
     }
   },
   {
@@ -160,7 +224,24 @@
       "package": "paquete caja",
       "branch": "rama git versión",
       "database": "base de datos",
-      "cloud": "nube"
+      "cloud": "nube",
+      "layout": "diseño plantilla maquetación",
+      "columns": "columnas",
+      "rows": "filas",
+      "square": "cuadrado forma",
+      "circle": "círculo forma",
+      "triangle": "triángulo forma",
+      "hexagon": "hexágono forma",
+      "diamond": "rombo forma",
+      "pipette": "cuentagotas color selector",
+      "brush": "pincel pintar",
+      "contrast": "contraste accesibilidad",
+      "bug": "error depurar insecto",
+      "server": "servidor alojamiento",
+      "cpu": "procesador chip",
+      "commit": "git confirmación",
+      "merge": "git fusionar",
+      "pull-request": "git petición cambios"
     }
   },
   {
@@ -182,7 +263,18 @@
       "smartphone": "móvil teléfono",
       "wifi": "wifi conexión red",
       "battery": "batería energía",
-      "printer": "imprimir impresora"
+      "printer": "imprimir impresora",
+      "music": "música nota audio",
+      "headphones": "auriculares cascos",
+      "film": "película cine",
+      "mic-off": "micrófono silenciado",
+      "video-off": "vídeo apagado cámara",
+      "wifi-off": "sin conexión red",
+      "bluetooth": "bluetooth inalámbrico",
+      "keyboard": "teclado",
+      "mouse": "ratón",
+      "plug": "enchufe conectar integración",
+      "qr-code": "código qr escanear"
     }
   },
   {
@@ -201,7 +293,74 @@
       "chart-pie": "gráfico circular sectores",
       "trending-up": "subida crecimiento",
       "trending-down": "bajada descenso",
-      "percent": "porcentaje descuento"
+      "percent": "porcentaje descuento",
+      "store": "tienda comercio local",
+      "ticket": "entrada cupón",
+      "banknote": "billete dinero efectivo",
+      "coins": "monedas dinero saldo",
+      "piggy-bank": "hucha ahorro",
+      "calculator": "calculadora cuentas",
+      "chart-area": "gráfico área",
+      "activity": "actividad pulso métricas",
+      "target": "objetivo diana meta",
+      "gauge": "indicador velocidad rendimiento"
+    }
+  },
+  {
+    "id": "editor",
+    "label": "Texto y editor",
+    "icons": {
+      "bold": "negrita",
+      "italic": "cursiva",
+      "underline": "subrayado",
+      "strikethrough": "tachado",
+      "heading": "encabezado título",
+      "align-left": "alinear izquierda",
+      "align-center": "centrar texto",
+      "align-right": "alinear derecha",
+      "align-justify": "justificar texto",
+      "list-ordered": "lista numerada",
+      "indent": "aumentar sangría",
+      "outdent": "reducir sangría",
+      "quote": "cita comillas",
+      "text-cursor": "cursor texto entrada",
+      "link-off": "quitar enlace desvincular"
+    }
+  },
+  {
+    "id": "places",
+    "label": "Lugares y transporte",
+    "icons": {
+      "building": "edificio empresa oficina",
+      "briefcase": "maletín trabajo",
+      "graduation-cap": "graduación estudios curso",
+      "plane": "avión vuelo viaje",
+      "car": "coche vehículo",
+      "bike": "bicicleta",
+      "anchor": "ancla puerto",
+      "rocket": "cohete lanzamiento despliegue",
+      "trophy": "trofeo premio logro",
+      "lightbulb": "idea bombilla consejo",
+      "wrench": "llave herramienta mantenimiento",
+      "umbrella": "paraguas lluvia protección"
+    }
+  },
+  {
+    "id": "nature",
+    "label": "Clima y naturaleza",
+    "icons": {
+      "cloud-rain": "lluvia nube",
+      "cloud-snow": "nieve nube",
+      "cloud-lightning": "tormenta rayo",
+      "cloud-upload": "subir a la nube",
+      "cloud-download": "descargar de la nube",
+      "snowflake": "copo nieve frío",
+      "droplet": "gota agua humedad",
+      "flame": "fuego llama tendencia",
+      "wind": "viento aire",
+      "thermometer": "temperatura termómetro",
+      "leaf": "hoja ecología",
+      "coffee": "café taza descanso"
     }
   }
 ]
