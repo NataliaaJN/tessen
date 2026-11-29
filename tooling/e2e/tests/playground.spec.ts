@@ -61,12 +61,12 @@ test('a prop change updates both previews and the code (US-03)', async ({ page }
 });
 
 test('every component renders in Vue and React without errors', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   await open(page);
   const slugs = await page
     .locator('#component option')
     .evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
-  expect(slugs.length).toBe(47);
+  expect(slugs.length).toBe(96);
   for (const slug of slugs) {
     await page.locator('#component').selectOption(slug);
     for (const fw of ['Vue', 'React'] as const) {
