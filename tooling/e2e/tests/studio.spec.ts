@@ -38,7 +38,9 @@ test.afterEach(({ page }) => {
   expect(problems.get(page) ?? []).toEqual([]);
 });
 
-test('renders the real components in the preview iframe with the base theme', async ({ page }) => {
+test('renders the real components in the preview iframe with the starting theme', async ({
+  page,
+}) => {
   await expect(page).toHaveTitle(/Theme Studio/);
   expect(await previewVar(page, '--tessen-radius-base')).toBe('9px');
   await expect(page.getByText(/120 pares correctos/)).toBeVisible();
@@ -78,7 +80,7 @@ test('the compare switch shows the base theme and back', async ({ page }) => {
 });
 
 test('a bad override fails the contrast audit and the proposed fix clears it', async ({ page }) => {
-  await page.getByRole('tab', { name: 'Avanzado' }).click();
+  await page.getByRole('tab', { name: 'Tokens' }).click();
   await page
     .getByLabel('color.text.primary, modo claro')
     .selectOption({ value: '{color.neutral.200}' });

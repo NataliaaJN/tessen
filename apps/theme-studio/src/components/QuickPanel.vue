@@ -31,7 +31,7 @@ function fontOptions(kind: 'sans' | 'display' | 'mono'): string[] {
 <template>
   <div class="panel-body">
     <section aria-labelledby="q-accent">
-      <h3 id="q-accent">Acento</h3>
+      <h3 id="q-accent">Color de acento</h3>
       <ul class="swatches" aria-label="Colores sugeridos">
         <li v-for="s in ACCENT_SWATCHES" :key="s.hex">
           <button
@@ -61,14 +61,13 @@ function fontOptions(kind: 'sans' | 'display' | 'mono'): string[] {
         </li>
       </ol>
       <p class="hint">
-        Tu color tiene contraste {{ seed.white }}:1 con blanco y {{ seed.black }}:1 con negro. Los
-        componentes usan los pasos 700–800 con texto blanco y 400 sobre superficies oscuras, así que
-        la escala conserva el contraste con cualquier tono.
+        Contraste de tu color: {{ seed.white }}:1 con blanco y {{ seed.black }}:1 con negro. La
+        escala generada mantiene los componentes legibles con cualquier tono.
       </p>
     </section>
 
     <section aria-labelledby="q-shape">
-      <h3 id="q-shape">Geometría</h3>
+      <h3 id="q-shape">Forma y densidad</h3>
       <label class="range">
         <span class="range__head">
           <span>Radio de esquina</span>
@@ -86,10 +85,7 @@ function fontOptions(kind: 'sans' | 'display' | 'mono'): string[] {
         />
         <span class="range__ends"><span>Preciso</span><span>Orgánico</span></span>
       </label>
-    </section>
-
-    <section aria-labelledby="q-density">
-      <h3 id="q-density">Densidad</h3>
+      <p class="field-label" aria-hidden="true">Densidad</p>
       <TRadioGroup
         aria-label="Densidad"
         orientation="horizontal"
@@ -98,22 +94,6 @@ function fontOptions(kind: 'sans' | 'display' | 'mono'): string[] {
       >
         <TRadio v-for="[value, label] in densities" :key="value" :value="value">{{ label }}</TRadio>
       </TRadioGroup>
-    </section>
-
-    <section aria-labelledby="q-motion">
-      <h3 id="q-motion">Movimiento</h3>
-      <TRadioGroup
-        aria-label="Movimiento"
-        orientation="horizontal"
-        :model-value="theme.motion"
-        @update:model-value="(v: string) => edit('Movimiento', (t) => (t.motion = v as MotionMode))"
-      >
-        <TRadio v-for="[value, label] in motions" :key="value" :value="value">{{ label }}</TRadio>
-      </TRadioGroup>
-      <p class="hint">
-        «Reducido» añade <code>data-tessen-motion="reduced"</code> a tu <code>&lt;html&gt;</code>;
-        «Sin movimiento» pone las duraciones a 0 ms en el CSS exportado.
-      </p>
     </section>
 
     <section aria-labelledby="q-type">
@@ -138,8 +118,24 @@ function fontOptions(kind: 'sans' | 'display' | 'mono'): string[] {
         </TNativeSelect>
       </label>
       <p class="hint">
-        Studio no descarga fuentes: deben estar instaladas o cargadas en tu aplicación (por ejemplo
-        con <code>@font-face</code>). Si no, el navegador usa la alternativa del sistema.
+        La vista previa incluye Manrope, Outfit y JetBrains Mono. Las demás deben estar instaladas o
+        cargadas en tu aplicación.
+      </p>
+    </section>
+
+    <section aria-labelledby="q-motion">
+      <h3 id="q-motion">Movimiento</h3>
+      <TRadioGroup
+        aria-label="Movimiento"
+        orientation="horizontal"
+        :model-value="theme.motion"
+        @update:model-value="(v: string) => edit('Movimiento', (t) => (t.motion = v as MotionMode))"
+      >
+        <TRadio v-for="[value, label] in motions" :key="value" :value="value">{{ label }}</TRadio>
+      </TRadioGroup>
+      <p class="hint">
+        «Reducido» necesita <code>data-tessen-motion="reduced"</code> en tu
+        <code>&lt;html&gt;</code>. «Sin movimiento» exporta las duraciones a 0 ms.
       </p>
     </section>
   </div>

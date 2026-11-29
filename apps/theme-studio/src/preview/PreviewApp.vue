@@ -9,6 +9,7 @@ import { isApplyMessage } from './protocol';
 import type { PreviewScene } from './protocol';
 
 const scene = ref<PreviewScene>('components');
+const revision = ref('');
 
 function onMessage(event: MessageEvent): void {
   // Only the Studio that embeds this page may drive it.
@@ -25,6 +26,7 @@ function onMessage(event: MessageEvent): void {
   if (motion === 'full') delete root.dataset.tessenMotion;
   else root.dataset.tessenMotion = motion;
   scene.value = next;
+  revision.value = `${mode} ${css}`;
 }
 
 onMounted(() => {
@@ -36,7 +38,7 @@ onBeforeUnmount(() => window.removeEventListener('message', onMessage));
 
 <template>
   <main class="stage" :data-scene="scene">
-    <ComponentsScene v-if="scene === 'components'" />
+    <ComponentsScene v-if="scene === 'components'" :revision="revision" />
     <FormsScene v-else-if="scene === 'forms'" />
     <DashboardScene v-else-if="scene === 'dashboard'" />
     <LandingScene v-else-if="scene === 'landing'" />

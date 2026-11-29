@@ -23,13 +23,6 @@
     margin: 0;
   }
 
-  .group {
-    font-family: var(--tessen-font-family-display);
-    font-size: var(--tessen-typography-heading-sm-font-size);
-    font-weight: var(--tessen-typography-heading-sm-font-weight);
-    margin-block-end: var(--tessen-space-3);
-  }
-
   .muted {
     color: var(--tessen-color-text-secondary);
   }
@@ -116,6 +109,124 @@
     font-size: var(--tessen-typography-caption-font-size);
   }
 
+  /* Components scene: what you export, then a gallery shaped like the documentation catalog. */
+  .summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: var(--tessen-space-5) var(--tessen-space-8);
+    align-items: center;
+    margin-block-end: var(--tessen-space-5);
+  }
+
+  .summary h1 {
+    font-family: var(--tessen-font-family-display);
+    font-size: var(--tessen-typography-heading-lg-font-size);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-block-end: var(--tessen-space-2);
+    text-wrap: balance;
+  }
+
+  .summary__text p,
+  .summary__scale p {
+    color: var(--tessen-color-text-secondary);
+  }
+
+  .summary__code {
+    margin: 0;
+    padding: var(--tessen-space-4) var(--tessen-space-5);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--tessen-color-border-subtle);
+    border-radius: calc(var(--tessen-radius-base) * 1.6);
+    background: var(--tessen-color-surface-default);
+    color: var(--tessen-color-text-secondary);
+    font-family: var(--tessen-font-family-mono);
+    font-size: var(--tessen-typography-caption-font-size);
+    line-height: 1.9;
+  }
+
+  .summary__code b {
+    color: var(--tessen-color-text-link);
+  }
+
+  .summary__scale {
+    grid-column: 1 / -1;
+  }
+
+  .summary__scale ol {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: var(--tessen-space-1);
+    margin: var(--tessen-space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+    color: var(--tessen-color-text-tertiary);
+    font-size: var(--tessen-typography-caption-font-size);
+  }
+
+  .summary__scale li span {
+    display: block;
+    block-size: 2.25rem;
+    margin-block-end: var(--tessen-space-1);
+    border: 1px solid var(--tessen-color-border-subtle);
+    border-radius: calc(var(--tessen-radius-base) * 0.9);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--tessen-space-4);
+  }
+
+  .piece {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: var(--tessen-space-4) var(--tessen-space-5) var(--tessen-space-5);
+    border: 1px solid var(--tessen-color-border-subtle);
+    border-radius: calc(var(--tessen-radius-base) * 2.4);
+    background: var(--tessen-color-surface-raised);
+  }
+
+  .piece__category {
+    color: var(--tessen-color-text-tertiary);
+    font-size: var(--tessen-typography-caption-font-size);
+  }
+
+  .piece__stage {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    place-content: center;
+    justify-items: center;
+    min-block-size: 12rem;
+    padding-block: var(--tessen-space-4);
+  }
+
+  .piece__stage > .fill {
+    inline-size: 100%;
+    max-inline-size: 20rem;
+  }
+
+  .piece__name {
+    font-family: var(--tessen-font-family-display);
+    font-size: var(--tessen-typography-heading-sm-font-size);
+    font-weight: var(--tessen-typography-heading-sm-font-weight);
+    letter-spacing: -0.02em;
+  }
+
+  .piece__description {
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-typography-body-sm-font-size);
+  }
+
+  .error {
+    color: var(--tessen-color-feedback-danger-text);
+    font-size: var(--tessen-typography-body-sm-font-size);
+  }
+
   /* Narrow frames: collapse the multi-column grids. */
   @media (max-width: 760px) {
     .kpis,
@@ -125,6 +236,12 @@
   }
 
   @media (max-width: 640px) {
+    .summary {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .summary__scale ol {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
     .stage {
       padding: var(--tessen-space-4);
     }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { slugify } from '@tessen-ui/theme';
-import { TButton, TSwitch } from '@tessen-ui/vue';
+import { TButton } from '@tessen-ui/vue';
 import { ref } from 'vue';
 import {
   canRedo,
@@ -8,13 +8,13 @@ import {
   edit,
   importText,
   redo,
-  reset,
   say,
   shareUrl,
   studio,
   theme,
   undo,
 } from '../state';
+import HistoryMenu from './HistoryMenu.vue';
 
 const base = import.meta.env.BASE_URL;
 const file = ref<HTMLInputElement | null>(null);
@@ -64,26 +64,7 @@ async function share(): Promise<void> {
       />
     </label>
 
-    <div class="bar__group" role="group" aria-label="Modo de color de la vista previa">
-      <button
-        type="button"
-        :aria-pressed="theme.previewMode === 'light'"
-        @click="edit('Modo', (t) => (t.previewMode = 'light'))"
-      >
-        Claro
-      </button>
-      <button
-        type="button"
-        :aria-pressed="theme.previewMode === 'dark'"
-        @click="edit('Modo', (t) => (t.previewMode = 'dark'))"
-      >
-        Oscuro
-      </button>
-    </div>
-
-    <TSwitch v-model="studio.compare" size="sm">Comparar con la base</TSwitch>
-
-    <div class="bar__group bar__actions">
+    <div class="bar__history" role="group" aria-label="Cambios">
       <TButton
         size="sm"
         variant="ghost"
@@ -100,7 +81,10 @@ async function share(): Promise<void> {
         @click="redo"
         >Rehacer</TButton
       >
-      <TButton size="sm" variant="ghost" @click="reset">Restablecer</TButton>
+      <HistoryMenu />
+    </div>
+
+    <div class="bar__actions" role="group" aria-label="Archivo del tema">
       <TButton size="sm" variant="outline" @click="file?.click()">Importar</TButton>
       <TButton size="sm" variant="outline" @click="share">Copiar enlace</TButton>
       <TButton size="sm" @click="studio.exportOpen = true">Exportar</TButton>

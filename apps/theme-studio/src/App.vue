@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { TTab, TTabList, TTabPanel, TTabs } from '@tessen-ui/vue';
+import type { ThemeMode } from '@tessen-ui/theme';
+import { TSwitch, TTab, TTabList, TTabPanel, TTabs } from '@tessen-ui/vue';
 import { onBeforeUnmount, onMounted } from 'vue';
 import AdvancedPanel from './components/AdvancedPanel.vue';
 import AuditBar from './components/AuditBar.vue';
 import ExportDialog from './components/ExportDialog.vue';
 import HeaderBar from './components/HeaderBar.vue';
-import LeftPanel from './components/LeftPanel.vue';
 import PreviewFrame from './components/PreviewFrame.vue';
 import QuickPanel from './components/QuickPanel.vue';
-import { redo, studio, undo } from './state';
+import ThemesPanel from './components/ThemesPanel.vue';
+import { edit, redo, studio, theme, undo } from './state';
 import type { Panel, Scene, Viewport } from './state';
 
 const scenes: [Scene, string][] = [
@@ -22,6 +23,10 @@ const viewports: [Viewport, string][] = [
   ['fluid', 'Completo'],
   ['tablet', 'Tableta'],
   ['mobile', 'Móvil'],
+];
+const modes: [ThemeMode, string][] = [
+  ['light', 'Claro'],
+  ['dark', 'Oscuro'],
 ];
 
 function onKey(e: KeyboardEvent): void {
@@ -47,13 +52,26 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
       <button type="button" class="link-button" @click="studio.notice = null">Cerrar</button>
     </p>
 
-    <aside class="side side--left" aria-label="Presets, temas guardados e historial">
-      <LeftPanel />
+    <aside class="inspector" aria-label="Editor del tema">
+      <TTabs
+        :model-value="studio.panel"
+        variant="underline"
+        @update:model-value="(v: string | undefined) => (studio.panel = v as Panel)"
+      >
+        <TTabList aria-label="Sección del editor">
+          <TTab value="themes">Temas</TTab>
+          <TTab value="quick">Ajustes</TTab>
+          <TTab value="advanced">Tokens</TTab>
+        </TTabList>
+        <TTabPanel value="themes"><ThemesPanel /></TTabPanel>
+        <TTabPanel value="quick"><QuickPanel /></TTabPanel>
+        <TTabPanel value="advanced"><AdvancedPanel /></TTabPanel>
+      </TTabs>
     </aside>
 
-    <main id="preview" class="center" aria-label="Vista previa">
+    <main id="preview" class="stage" aria-label="Vista previa">
       <div class="toolbar">
-        <div class="bar__group" role="group" aria-label="Escena">
+        <div class="segmented" role="group" aria-label="Escena">
           <button
             v-for="[id, label] in scenes"
             :key="id"
@@ -64,36 +82,36 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
             {{ label }}
           </button>
         </div>
-        <div class="bar__group" role="group" aria-label="Ancho de la vista previa">
-          <button
-            v-for="[id, label] in viewports"
-            :key="id"
-            type="button"
-            :aria-pressed="studio.viewport === id"
-            @click="studio.viewport = id"
-          >
-            {{ label }}
-          </button>
+        <div class="toolbar__view">
+          <span v-if="studio.compare" class="badge-compare">Mostrando el tema base</span>
+          <TSwitch v-model="studio.compare" size="sm">Comparar con la base</TSwitch>
+          <div class="segmented" role="group" aria-label="Modo de color de la vista previa">
+            <button
+              v-for="[id, label] in modes"
+              :key="id"
+              type="button"
+              :aria-pressed="theme.previewMode === id"
+              @click="edit('Modo', (t) => (t.previewMode = id))"
+            >
+              {{ label }}
+            </button>
+          </div>
+          <div class="segmented" role="group" aria-label="Ancho de la vista previa">
+            <button
+              v-for="[id, label] in viewports"
+              :key="id"
+              type="button"
+              :aria-pressed="studio.viewport === id"
+              @click="studio.viewport = id"
+            >
+              {{ label }}
+            </button>
+          </div>
         </div>
-        <span v-if="studio.compare" class="badge-compare">Mostrando el tema base</span>
       </div>
       <PreviewFrame />
       <AuditBar />
     </main>
-
-    <aside class="side side--right" aria-label="Ajustes del tema">
-      <TTabs
-        :model-value="studio.panel"
-        @update:model-value="(v: string | undefined) => (studio.panel = v as Panel)"
-      >
-        <TTabList aria-label="Modo del editor">
-          <TTab value="quick">Rápido</TTab>
-          <TTab value="advanced">Avanzado</TTab>
-        </TTabList>
-        <TTabPanel value="quick"><QuickPanel /></TTabPanel>
-        <TTabPanel value="advanced"><AdvancedPanel /></TTabPanel>
-      </TTabs>
-    </aside>
   </div>
   <ExportDialog />
 </template>
