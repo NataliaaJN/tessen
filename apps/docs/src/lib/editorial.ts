@@ -11,6 +11,90 @@ export interface Editorial {
 }
 
 export const editorial: Record<string, Editorial> = {
+  'number-input': {
+    use: 'Pide un número exacto que se puede ajustar paso a paso.',
+    instead: [['slider', 'importa más la posición dentro de un rango que la cifra exacta.'], ['input', 'es un código o un teléfono, no una cantidad.']],
+    rules: ['Fija `min`, `max` y `step` cuando existan.', 'El valor vacío es `null`, no cero.'],
+  },
+  'password-input': {
+    use: 'Pide una contraseña y permite mostrarla para revisarla.',
+    instead: [['otp-input', 'se escribe un código de un solo uso.']],
+    rules: ['Indica `autocomplete` (`current-password` o `new-password`).', 'No bloquees pegar.'],
+  },
+  'otp-input': {
+    use: 'Recoge un código corto de un solo uso, un carácter por casilla.',
+    instead: [['input', 'la longitud no es fija.']],
+    rules: ['Da un nombre accesible al grupo.', 'No envíes el formulario sin dejar corregir.'],
+  },
+  'input-group': {
+    use: 'Une un control con un prefijo, un sufijo o un botón.',
+    instead: [['input', 'basta un icono dentro del campo (`leading`/`trailing`).']],
+    rules: ['El texto del complemento no sustituye a la etiqueta del campo.'],
+  },
+  fieldset: {
+    use: 'Agrupa campos relacionados bajo un mismo título nativo.',
+    instead: [['field', 'es un solo control.']],
+    rules: ['Usa un `legend` corto. `disabled` desactiva todo el grupo.'],
+  },
+  listbox: {
+    use: 'Muestra opciones siempre visibles para elegir una o varias.',
+    instead: [['select', 'el espacio es escaso.'], ['radio-group', 'son pocas opciones y solo se elige una.']],
+    rules: ['Da un nombre accesible a la lista.'],
+  },
+  'multi-select': {
+    use: 'Elige varias opciones desde un campo compacto.',
+    instead: [['listbox', 'las opciones deben estar siempre visibles.'], ['combobox', 'hay que filtrar una lista larga para elegir una.']],
+    rules: ['El panel se abre en la capa superior del navegador: ningún contenedor lo recorta.'],
+  },
+  calendar: {
+    use: 'Elige un día viendo el mes completo.',
+    instead: [['date-picker', 'forma parte de un formulario y el espacio es escaso.']],
+    rules: ['Las fechas son texto ISO `yyyy-mm-dd`.', 'Pasa `locale` para traducir meses y días.'],
+  },
+  'date-picker': {
+    use: 'Campo de formulario que muestra una fecha y abre un calendario.',
+    instead: [['calendar', 'el calendario debe estar siempre visible.'], ['input', 'la fecha es lejana y conocida, como un nacimiento.']],
+    rules: ['Limita con `min` y `max`.', 'El panel se abre en la capa superior del navegador: ningún contenedor lo recorta.'],
+  },
+  'file-upload': {
+    use: 'Elige o suelta archivos y revisa la lista antes de enviarla.',
+    instead: [['drop-zone', 'solo quieres la zona animada, sin validación.']],
+    rules: ['No sube nada: envía el formulario o sube los archivos tú.', 'Valida también en el servidor.'],
+  },
+  tree: {
+    use: 'Navega y selecciona en una jerarquía con ramas que se abren.',
+    instead: [['accordion', 'hay un solo nivel con contenido dentro.'], ['list', 'no hay jerarquía.']],
+    rules: ['Da un nombre accesible al árbol.', 'Mantén etiquetas cortas y únicas.'],
+  },
+  'meter-group': {
+    use: 'Reparte un total en partes dentro de una sola barra con leyenda.',
+    instead: [['progress', 'mides el avance de una tarea.']],
+    rules: ['No dependas del color: la leyenda lleva los datos.', 'Pocas categorías, como mucho cinco.'],
+  },
+  'avatar-group': {
+    use: 'Resume quién participa con avatares superpuestos.',
+    instead: [['avatar', 'es una sola persona.'], ['list', 'hay que ver o actuar sobre cada una.']],
+    rules: ['Usa `max` para acotar y nombra el grupo.'],
+  },
+  toolbar: {
+    use: 'Agrupa controles frecuentes con una sola parada de tabulación.',
+    instead: [['button-group', 'son pocos botones relacionados.']],
+    rules: ['Da un nombre accesible. Úsala a partir de tres controles.'],
+  },
+  splitter: {
+    use: 'Reparte el espacio entre dos paneles que la persona puede redimensionar.',
+    instead: [['grid', 'la proporción es fija.']],
+    rules: ['Fija `min` y `max` para que ningún panel desaparezca.'],
+  },
+  'scroll-top': {
+    use: 'Ofrece volver arriba cuando la página ya se ha desplazado.',
+    rules: ['Úsalo solo en contenidos largos.', 'No tapes controles con él.'],
+  },
+  'context-menu': {
+    use: 'Ofrece acciones sobre un elemento al hacer clic derecho o pulsación larga.',
+    instead: [['dropdown-menu', 'las acciones deben descubrirse con un botón visible.']],
+    rules: ['Nunca sea el único camino a una acción.'],
+  },
   accordion: {
     use: 'Apila secciones de contenido relacionado para que cada persona despliegue solo lo que necesita.',
     instead: [['tabs', 'las secciones son pares y una debe estar siempre visible.']],

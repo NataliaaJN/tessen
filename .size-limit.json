@@ -24,7 +24,7 @@
     "name": "react: everything",
     "path": "packages/react/dist/index.js",
     "ignore": ["react", "react-dom"],
-    "limit": "112 kB"
+    "limit": "123 kB"
   },
   {
     "name": "vue: TButton",
@@ -51,11 +51,11 @@
     "name": "vue: everything",
     "path": "packages/vue/dist/index.js",
     "ignore": ["vue"],
-    "limit": "115 kB"
+    "limit": "127 kB"
   },
   {
     "name": "styles: index.css",
     "path": "packages/styles/dist/index.css",
-    "limit": "24 kB"
+    "limit": "26 kB"
   }
 ]

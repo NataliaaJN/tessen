@@ -1,0 +1,191 @@
+/* Calendar and DatePicker. Contracts: @tessen-ui/core calendarContract / datePickerContract. Overrides: --t-calendar-radius, --t-select-radius. */
+@layer tessen.components {
+  .t-calendar {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--tessen-space-2);
+    padding: var(--tessen-space-3);
+    border: 1px solid var(--tessen-color-border-subtle);
+    border-radius: var(--t-calendar-radius, var(--tessen-radius-lg));
+    background: var(--tessen-color-surface-overlay);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+
+    &[data-size='sm'] {
+      --_day: 1.875rem;
+      font-size: var(--tessen-font-size-xs);
+    }
+    &[data-size='md'] {
+      --_day: 2.25rem;
+      font-size: var(--tessen-font-size-sm);
+    }
+  }
+  .t-calendar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tessen-space-2);
+  }
+  .t-calendar__title {
+    font-weight: var(--tessen-font-weight-semibold);
+    text-transform: capitalize;
+  }
+  .t-calendar__grid {
+    border-collapse: collapse;
+
+    td {
+      padding: 1px;
+      text-align: center;
+    }
+  }
+  .t-calendar__weekday {
+    inline-size: var(--_day);
+    padding: 0 0 var(--tessen-space-1);
+    color: var(--tessen-color-text-secondary);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-calendar__nav,
+  .t-calendar__day {
+    display: grid;
+    place-items: center;
+    inline-size: var(--_day);
+    block-size: var(--_day);
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--tessen-radius-md);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-disabled='true'], [aria-pressed='true']) {
+        background: var(--tessen-color-action-primary-subtle);
+      }
+    }
+    &:focus-visible {
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+      outline-offset: calc(var(--tessen-focus-ring-offset) * -1);
+    }
+    &:disabled,
+    &[aria-disabled='true'] {
+      color: var(--tessen-color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+  .t-calendar__nav {
+    font-size: 1.25rem;
+  }
+  .t-calendar__day {
+    &[aria-current='date'] {
+      border-color: var(--tessen-color-action-primary-default);
+    }
+    &[aria-pressed='true'] {
+      background: var(--tessen-color-action-primary-default);
+      color: var(--tessen-color-text-on-action);
+      font-weight: var(--tessen-font-weight-semibold);
+    }
+  }
+
+  .t-date-picker {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--tessen-space-1);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+
+    &[data-size='sm'] {
+      --_height: var(--tessen-size-control-sm);
+      --_font-size: var(--tessen-font-size-sm);
+    }
+    &[data-size='md'] {
+      --_height: var(--tessen-size-control-md);
+      --_font-size: var(--tessen-font-size-md);
+    }
+    &[data-size='lg'] {
+      --_height: var(--tessen-size-control-lg);
+      --_font-size: var(--tessen-font-size-lg);
+    }
+  }
+  .t-date-picker__label {
+    font-size: var(--tessen-font-size-sm);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-date-picker__trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tessen-space-2);
+    inline-size: 100%;
+    block-size: var(--_height);
+    padding-inline: var(--tessen-space-3);
+    border: 1px solid var(--tessen-color-input-border);
+    border-radius: var(--t-select-radius, var(--tessen-radius-md));
+    background: var(--tessen-color-input-background);
+    color: var(--tessen-color-text-primary);
+    font: inherit;
+    font-size: var(--_font-size);
+    text-align: start;
+    cursor: pointer;
+
+    &:focus-visible {
+      border-color: var(--tessen-color-border-focus);
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+      outline-offset: calc(var(--tessen-focus-ring-offset) * -1);
+    }
+    &[data-invalid] {
+      border-color: var(--tessen-color-input-border-invalid);
+    }
+    &:disabled {
+      background: var(--tessen-color-surface-sunken);
+      color: var(--tessen-color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    svg {
+      flex: none;
+      inline-size: 1rem;
+      block-size: 1rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+  .t-date-picker__value[data-placeholder] {
+    color: var(--tessen-color-input-placeholder);
+  }
+  /* Shown in the top layer when the browser can; positioned here otherwise. */
+  .t-date-picker__panel {
+    position: absolute;
+    z-index: var(--tessen-layer-popover);
+    inset-block-start: calc(100% + var(--tessen-space-1));
+    inset-inline-start: 0;
+    border-radius: var(--t-calendar-radius, var(--tessen-radius-lg));
+    box-shadow: var(--tessen-elevation-overlay);
+  }
+
+  @media (forced-colors: active) {
+    .t-calendar__day[aria-pressed='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  /* In the top layer: placed by script, and free of the browser's default popover box. */
+  .t-date-picker__panel:popover-open {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: transparent;
+    color: var(--tessen-color-text-primary);
+  }
+}

@@ -12,3 +12,17 @@ export type {
   DropdownMenuSeparatorProps,
   DropdownMenuTriggerProps,
 } from './DropdownMenu.tsx';
+export {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from './ContextMenu.tsx';
+export type {
+  ContextMenuProps,
+  ContextMenuContentProps,
+  ContextMenuItemProps,
+  ContextMenuSeparatorProps,
+  ContextMenuTriggerProps,
+} from './ContextMenu.tsx';

@@ -1,0 +1,186 @@
+/* Listbox and MultiSelect. Contracts: @tessen-ui/core listboxContract / multiSelectContract. Overrides: --t-listbox-radius, --t-listbox-height, --t-select-radius. */
+@layer tessen.components {
+  .t-listbox {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    max-block-size: var(--t-listbox-height, 16rem);
+    padding: var(--tessen-space-1);
+    overflow-y: auto;
+    border: 1px solid var(--tessen-color-input-border);
+    border-radius: var(--t-listbox-radius, var(--tessen-radius-lg));
+    background: var(--tessen-color-input-background);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+
+    &[data-size='sm'] {
+      --_font-size: var(--tessen-font-size-sm);
+    }
+    &[data-size='md'] {
+      --_font-size: var(--tessen-font-size-md);
+    }
+    &[data-size='lg'] {
+      --_font-size: var(--tessen-font-size-lg);
+    }
+    &:focus-visible {
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+      outline-offset: calc(var(--tessen-focus-ring-offset) * -1);
+    }
+    &[aria-disabled='true'] {
+      background: var(--tessen-color-surface-sunken);
+    }
+  }
+  .t-listbox__option {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--tessen-space-2);
+    padding: var(--tessen-space-2) var(--tessen-space-3);
+    border-radius: var(--tessen-radius-sm);
+    font-size: var(--_font-size);
+    cursor: pointer;
+    user-select: none;
+
+    @media (hover: hover) {
+      &:hover:not([aria-disabled='true']) {
+        background: var(--tessen-color-action-primary-subtle);
+      }
+    }
+    &[aria-disabled='true'] {
+      color: var(--tessen-color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+  .t-listbox:focus-visible .t-listbox__option[data-active] {
+    background: var(--tessen-color-action-primary-subtle);
+  }
+  .t-listbox[aria-disabled='true'] .t-listbox__option {
+    color: var(--tessen-color-text-disabled);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* A drawn check mark, so it never lands in the accessible name. */
+  .t-listbox__indicator {
+    flex: none;
+    inline-size: 0.625rem;
+    block-size: 0.3125rem;
+    margin-block-end: 0.25rem;
+    border-inline-start: 2px solid var(--tessen-color-action-primary-default);
+    border-block-end: 2px solid var(--tessen-color-action-primary-default);
+    transform: rotate(-45deg);
+    visibility: hidden;
+  }
+  .t-listbox__option[aria-selected='true'] {
+    font-weight: var(--tessen-font-weight-medium);
+
+    .t-listbox__indicator {
+      visibility: visible;
+    }
+  }
+
+  .t-multi-select {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--tessen-space-1);
+    color: var(--tessen-color-text-primary);
+    font-family: var(--tessen-font-family-sans);
+
+    &[data-size='sm'] {
+      --_height: var(--tessen-size-control-sm);
+      --_font-size: var(--tessen-font-size-sm);
+    }
+    &[data-size='md'] {
+      --_height: var(--tessen-size-control-md);
+      --_font-size: var(--tessen-font-size-md);
+    }
+    &[data-size='lg'] {
+      --_height: var(--tessen-size-control-lg);
+      --_font-size: var(--tessen-font-size-lg);
+    }
+  }
+  .t-multi-select__label {
+    font-size: var(--tessen-font-size-sm);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-multi-select__trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tessen-space-2);
+    inline-size: 100%;
+    block-size: var(--_height);
+    padding-inline: var(--tessen-space-3);
+    border: 1px solid var(--tessen-color-input-border);
+    border-radius: var(--t-select-radius, var(--tessen-radius-md));
+    background: var(--tessen-color-input-background);
+    color: var(--tessen-color-text-primary);
+    font: inherit;
+    font-size: var(--_font-size);
+    text-align: start;
+    cursor: pointer;
+
+    &:focus-visible {
+      border-color: var(--tessen-color-border-focus);
+      outline: var(--tessen-focus-ring-width) solid var(--tessen-color-focus-ring);
+      outline-offset: calc(var(--tessen-focus-ring-offset) * -1);
+    }
+    &[data-invalid] {
+      border-color: var(--tessen-color-input-border-invalid);
+    }
+    &:disabled {
+      background: var(--tessen-color-surface-sunken);
+      color: var(--tessen-color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+  .t-multi-select__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &[data-placeholder] {
+      color: var(--tessen-color-input-placeholder);
+    }
+  }
+  .t-multi-select__chevron {
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    margin-block-end: 0.25rem;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .t-multi-select__trigger[aria-expanded='true'] .t-multi-select__chevron {
+    margin-block: 0.25rem 0;
+    transform: rotate(-135deg);
+  }
+  /* Shown in the top layer when the browser can; positioned here otherwise. */
+  .t-multi-select__panel {
+    position: absolute;
+    z-index: var(--tessen-layer-popover);
+    inset-block-start: calc(100% + var(--tessen-space-1));
+    inset-inline: 0;
+    border-radius: var(--t-listbox-radius, var(--tessen-radius-lg));
+    box-shadow: var(--tessen-elevation-overlay);
+
+    .t-listbox {
+      background: var(--tessen-color-surface-overlay);
+    }
+  }
+
+  /* In the top layer: placed by script, and free of the browser's default popover box. */
+  .t-multi-select__panel:popover-open {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: transparent;
+    color: var(--tessen-color-text-primary);
+  }
+}

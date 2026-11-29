@@ -12,7 +12,9 @@ describe('public API (@tessen-ui/vue)', () => {
 
   it('has no duplicate or engine-shaped exports', () => {
     expect(new Set(names).size).toBe(names.length);
-    expect(names.filter((name) => /zag|machine|connect|presence|context/i.test(name))).toEqual([]);
+    // `ContextMenu` is a component (a right click menu), not an engine context.
+    const engine = /zag|machine|connect|presence|context/i;
+    expect(names.filter((name) => engine.test(name.replace('ContextMenu', '')))).toEqual([]);
   });
 
   it('exports every T1 component of the catalog', () => {
@@ -103,6 +105,36 @@ describe('public API (@tessen-ui/vue)', () => {
       'TAccordionItem',
       'TAccordionTrigger',
       'TAccordionContent',
+    ]) {
+      expect(names, name).toContain(name);
+    }
+  });
+
+  it('exports the form, data and layout components', () => {
+    for (const name of [
+      'TNumberInput',
+      'TPasswordInput',
+      'TOtpInput',
+      'TInputGroup',
+      'TInputGroupAddon',
+      'TFieldset',
+      'TListbox',
+      'TMultiSelect',
+      'TCalendar',
+      'TDatePicker',
+      'TFileUpload',
+      'TTree',
+      'TMeterGroup',
+      'TAvatarGroup',
+      'TToolbar',
+      'TToolbarSeparator',
+      'TSplitter',
+      'TScrollTop',
+      'TContextMenu',
+      'TContextMenuTrigger',
+      'TContextMenuContent',
+      'TContextMenuItem',
+      'TContextMenuSeparator',
     ]) {
       expect(names, name).toContain(name);
     }

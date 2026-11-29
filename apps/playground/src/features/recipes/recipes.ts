@@ -1,5 +1,22 @@
 import {
   accordionContract,
+  numberInputContract,
+  passwordInputContract,
+  otpInputContract,
+  inputGroupContract,
+  fieldsetContract,
+  listboxContract,
+  multiSelectContract,
+  calendarContract,
+  datePickerContract,
+  fileUploadContract,
+  treeContract,
+  meterGroupContract,
+  avatarGroupContract,
+  toolbarContract,
+  splitterContract,
+  scrollTopContract,
+  contextMenuContract,
   alertContract,
   alertDialogContract,
   aspectRatioContract,
@@ -649,6 +666,169 @@ const visuallyHidden = defineRecipe({
       'You can read this, ',
       h('VisuallyHidden', root, 'but this is only for screen readers, '),
       'and Tab shows it when it is focusable.',
+    ),
+});
+
+// ── Form and data batch ─────────────────────────────────────────────────────
+const choices = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana', disabled: true },
+  { value: 'cherry', label: 'Cherry' },
+];
+
+const numberInput = defineRecipe({
+  contract: numberInputContract,
+  build: (_s, root) => h('NumberInput', { 'aria-label': 'Quantity', ...root, min: 0, max: 10 }),
+});
+
+const passwordInput = defineRecipe({
+  contract: passwordInputContract,
+  build: (_s, root) => h('PasswordInput', { 'aria-label': 'Password', ...root }),
+});
+
+const otpInput = defineRecipe({
+  contract: otpInputContract,
+  skip: ['length', 'boxLabel'],
+  controls: [num('boxes', 'Length', 6, { min: 3, max: 8 })],
+  build: (s, root) => h('OtpInput', { 'aria-label': 'Code', ...root, length: Number(s['boxes']) }),
+});
+
+const inputGroup = defineRecipe({
+  contract: inputGroupContract,
+  build: (_s, root) =>
+    h(
+      'InputGroup',
+      root,
+      h('InputGroupAddon', {}, 'https://'),
+      h('Input', { 'aria-label': 'Domain' }),
+    ),
+});
+
+const fieldset = defineRecipe({
+  contract: fieldsetContract,
+  skip: ['legend'],
+  controls: [text('title', 'Legend', 'Address')],
+  build: (s, root) =>
+    h(
+      'Fieldset',
+      { ...root, legend: word(s['title'] ?? '') },
+      h('Input', { 'aria-label': 'Street', placeholder: 'Street' }),
+    ),
+});
+
+const listbox = defineRecipe({
+  contract: listboxContract,
+  build: (_s, root) => h('Listbox', { 'aria-label': 'Fruit', ...root, items: choices }),
+});
+
+const multiSelect = defineRecipe({
+  contract: multiSelectContract,
+  skip: ['label', 'maxLabels', 'countLabel'],
+  build: (_s, root) => h('MultiSelect', { ...root, label: 'Fruits', items: choices }),
+});
+
+const calendar = defineRecipe({
+  contract: calendarContract,
+  skip: ['weekStartsOn'],
+  build: (_s, root) => h('Calendar', { ...root, defaultValue: '2026-03-12' }),
+});
+
+const datePicker = defineRecipe({
+  contract: datePickerContract,
+  skip: ['label', 'weekStartsOn'],
+  build: (_s, root) => h('DatePicker', { ...root, label: 'Due date' }),
+});
+
+const fileUpload = defineRecipe({
+  contract: fileUploadContract,
+  skip: ['label', 'maxSize', 'maxFiles'],
+  build: (_s, root) => h('FileUpload', { ...root, label: 'Attachments' }),
+});
+
+const tree = defineRecipe({
+  contract: treeContract,
+  skip: ['expanded', 'defaultExpanded'],
+  build: (_s, root) =>
+    h('Tree', {
+      'aria-label': 'Files',
+      ...root,
+      defaultExpanded: ['src'],
+      items: [
+        { value: 'src', label: 'src', children: [{ value: 'app', label: 'App' }] },
+        { value: 'readme', label: 'README' },
+      ],
+    }),
+});
+
+const meterGroup = defineRecipe({
+  contract: meterGroupContract,
+  build: (_s, root) =>
+    h('MeterGroup', {
+      'aria-label': 'Storage',
+      ...root,
+      items: [
+        { label: 'Photos', value: 45 },
+        { label: 'Video', value: 25 },
+      ],
+    }),
+});
+
+const avatarGroup = defineRecipe({
+  contract: avatarGroupContract,
+  skip: ['moreLabel'],
+  controls: [num('visible', 'Max', 3, { min: 1, max: 4 })],
+  build: (s, root) =>
+    h('AvatarGroup', {
+      'aria-label': 'Team',
+      ...root,
+      max: Number(s['visible']),
+      items: [
+        { name: 'Ada Lovelace' },
+        { name: 'Alan Turing' },
+        { name: 'Grace Hopper' },
+        { name: 'Katherine Johnson' },
+      ],
+    }),
+});
+
+const toolbar = defineRecipe({
+  contract: toolbarContract,
+  build: (_s, root) =>
+    h(
+      'Toolbar',
+      { 'aria-label': 'Format', ...root },
+      h('Button', { variant: 'ghost' }, 'Bold'),
+      h('ToolbarSeparator'),
+      h('Button', { variant: 'ghost' }, 'Link'),
+    ),
+});
+
+const splitter = defineRecipe({
+  contract: splitterContract,
+  skip: ['size', 'defaultSize'],
+  build: (_s, root) =>
+    withSlots(h('Splitter', { ...root, style: { inlineSize: '20rem' } }), {
+      start: ['Navigation'],
+      end: ['Content'],
+    }),
+});
+
+const scrollTop = defineRecipe({
+  contract: scrollTopContract,
+  skip: ['threshold', 'target'],
+  defaults: { placement: 'sticky' },
+  build: (_s, root) => h('ScrollTop', { ...root, threshold: 0 }),
+});
+
+const contextMenu = defineRecipe({
+  contract: contextMenuContract,
+  skip: ['defaultOpen'],
+  build: (_s, root) =>
+    h(
+      'ContextMenu',
+      root,
+      h('ContextMenuTrigger', {}, 'Right click here'),
+      h('ContextMenuContent', {}, h('ContextMenuItem', { value: 'copy' }, 'Copy')),
     ),
 });
 
@@ -1621,6 +1801,23 @@ export const recipes: Recipe[] = [
   aspectRatio,
   divider,
   visuallyHidden,
+  numberInput,
+  passwordInput,
+  otpInput,
+  inputGroup,
+  fieldset,
+  listbox,
+  multiSelect,
+  calendar,
+  datePicker,
+  fileUpload,
+  tree,
+  meterGroup,
+  avatarGroup,
+  toolbar,
+  splitter,
+  scrollTop,
+  contextMenu,
 ].sort((a, b) => a.name.localeCompare(b.name));
 
 export const recipeBySlug = (slug: string): Recipe | undefined =>
