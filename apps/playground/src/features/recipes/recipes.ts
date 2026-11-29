@@ -46,6 +46,7 @@ import {
   progressRingContract,
   burstContract,
   knobContract,
+  cardDeckContract,
   cardFanContract,
   dropZoneContract,
   scrollFadeContract,
@@ -948,6 +949,20 @@ const knobRecipe = defineRecipe({
   build: (_s, root) => h('Knob', { ...root, label: 'Volume' }),
 });
 
+const cardDeckRecipe = defineRecipe({
+  contract: cardDeckContract,
+  skip: ['items'],
+  build: (_s, root) =>
+    h('CardDeck', {
+      ...root,
+      items: [
+        { value: 'idea', title: 'Idea', description: 'Drag me away' },
+        { value: 'form', title: 'Form' },
+        { value: 'detail', title: 'Detail' },
+      ],
+    }),
+});
+
 const cardFanRecipe = defineRecipe({
   contract: cardFanContract,
   skip: ['items', 'value', 'defaultValue'],
@@ -1052,9 +1067,10 @@ const preloaderRecipe = defineRecipe({
 
 const flipGridRecipe = defineRecipe({
   contract: flipGridContract,
-  skip: ['items', 'allLabel'],
+  skip: ['items', 'allLabel', 'columnOptions', 'columnsLabel'],
   build: (_s, root) =>
     h('FlipGrid', {
+      columnOptions: [4, 2],
       ...root,
       items: [
         { value: 'paper', label: 'Paper', group: 'Matter' },
@@ -1168,6 +1184,7 @@ export const recipes: Recipe[] = [
   progressRingRecipe,
   burstRecipe,
   knobRecipe,
+  cardDeckRecipe,
   cardFanRecipe,
   dropZoneRecipe,
   scrollFadeRecipe,

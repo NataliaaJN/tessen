@@ -76,6 +76,7 @@ export * from './components/signature/index.js';
 export * from './components/progress-ring/index.js';
 export * from './components/burst/index.js';
 export * from './components/knob/index.js';
+export * from './components/card-deck/index.js';
 export * from './components/card-fan/index.js';
 export * from './components/drop-zone/index.js';
 export * from './components/scroll-fade/index.js';

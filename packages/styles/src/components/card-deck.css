@@ -1,0 +1,77 @@
+/* CardDeck: a pile whose top card is dragged to the back. Contract: @tessen-ui/core cardDeckContract. Overrides: --t-card-deck-width, --t-card-deck-height. */
+@layer tessen.components {
+  .t-card-deck {
+    display: grid;
+    justify-items: center;
+    gap: var(--tessen-space-3);
+    inline-size: 100%;
+    /* A card flung sideways must not make the page scroll. */
+    overflow-x: clip;
+    font-family: var(--tessen-font-family-sans);
+    color: var(--tessen-color-text-primary);
+  }
+  .t-card-deck__list {
+    display: grid;
+    inline-size: var(--t-card-deck-width, 12rem);
+    margin: 0;
+    /* Room for the cards that peek above and tilt to the side. */
+    padding: 2rem 0 var(--tessen-space-3);
+    list-style: none;
+    isolation: isolate;
+  }
+  .t-card-deck__card {
+    --_shown: min(var(--_depth), 3);
+    grid-area: 1 / 1;
+    z-index: calc(var(--_count) - var(--_depth));
+    box-sizing: border-box;
+    display: grid;
+    align-content: end;
+    gap: var(--tessen-space-1);
+    block-size: var(--t-card-deck-height, 14rem);
+    padding: var(--tessen-space-4);
+    border: 1px solid color-mix(in srgb, var(--tessen-color-text-primary) 16%, transparent);
+    border-radius: var(--tessen-radius-lg);
+    background: var(--tessen-color-surface-raised);
+    box-shadow: 0 0.25rem 0.75rem color-mix(in srgb, black 24%, transparent);
+    translate: 0 calc(var(--_shown) * -0.625rem);
+    rotate: calc(var(--_shown) * -4deg);
+    scale: calc(1 - var(--_shown) * 0.03);
+    user-select: none;
+    transition:
+      translate var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate),
+      rotate var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate),
+      scale var(--tessen-motion-duration-slow) var(--tessen-motion-easing-decelerate);
+  }
+  .t-card-deck__card[data-top] {
+    cursor: grab;
+    touch-action: none;
+  }
+  /* While held it follows the pointer 1:1. */
+  .t-card-deck__card[data-dragging] {
+    translate: var(--_x, 0px) var(--_y, 0px);
+    scale: 1.04;
+    cursor: grabbing;
+    transition: scale var(--tessen-motion-duration-fast) var(--tessen-motion-easing-decelerate);
+  }
+  .t-card-deck__title {
+    font-size: var(--tessen-font-size-sm);
+    font-weight: var(--tessen-font-weight-medium);
+  }
+  .t-card-deck__description {
+    color: var(--tessen-color-text-secondary);
+    font-size: var(--tessen-font-size-sm);
+  }
+  .t-card-deck__controls {
+    display: flex;
+    gap: var(--tessen-space-2);
+  }
+  [data-tessen-motion='reduced'] .t-card-deck__card,
+  [data-tessen-motion='off'] .t-card-deck__card {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-tessen-motion-override]) .t-card-deck__card {
+      transition: none;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { flipGridVariants } from '@tessen-ui/core/contracts/flip-grid';
-import { motionAllowed, type GridItem } from '@tessen-ui/core/motion';
+import { flipPlay, flipSnapshot, type GridItem } from '@tessen-ui/core/motion';
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 
 defineOptions({ name: 'TFlipGrid' });
@@ -10,8 +10,12 @@ const props = withDefaults(
     items: GridItem[];
     /** Name of the filter that shows everything. */
     allLabel?: string;
+    /** Column counts the person can switch between; the first one starts. Pieces become square. */
+    columnOptions?: number[];
+    /** Accessible name of the column buttons. */
+    columnsLabel?: string;
   }>(),
-  { allLabel: 'All' },
+  { allLabel: 'All', columnOptions: undefined, columnsLabel: 'Columns' },
 );
 
 const list = useTemplateRef<HTMLElement>('list');
@@ -22,29 +26,24 @@ const shown = computed(() =>
 );
 const resolved = computed(() => flipGridVariants());
 
-const cells = () => [...(list.value?.children ?? [])] as HTMLElement[];
+const chosen = ref<number>();
+const columns = computed(() => chosen.value ?? props.columnOptions?.[0]);
 
-/** Filters, then plays each piece from where it was; new ones fade in (FLIP). */
-async function choose(group: string | undefined) {
-  const before = new Map(
-    cells().map((cell) => [cell.dataset['value'], { x: cell.offsetLeft, y: cell.offsetTop }]),
-  );
-  filter.value = group;
+/** Applies a change, then plays the pieces from where they were. */
+async function change(apply: () => void) {
+  const element = list.value;
+  const before = element && flipSnapshot(element);
+  apply();
   await nextTick();
-  for (const cell of cells()) {
-    if (typeof cell.animate !== 'function' || !motionAllowed(cell)) continue;
-    const from = before.get(cell.dataset['value']);
-    const frames = from
-      ? [
-          { translate: `${from.x - cell.offsetLeft}px ${from.y - cell.offsetTop}px` },
-          { translate: '0 0' },
-        ]
-      : [
-          { opacity: 0, scale: 0.9 },
-          { opacity: 1, scale: 1 },
-        ];
-    cell.animate(frames, { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
-  }
+  if (element && before) flipPlay(element, before);
+}
+
+function choose(group: string | undefined) {
+  if (group !== filter.value) void change(() => (filter.value = group));
+}
+
+function setColumns(count: number) {
+  if (count !== columns.value) void change(() => (chosen.value = count));
 }
 </script>
 
@@ -70,16 +69,35 @@ async function choose(group: string | undefined) {
         {{ group }}
       </button>
     </div>
-    <ul ref="list" class="t-flip-grid__list">
-      <li
-        v-for="item in shown"
-        :key="item.value"
-        class="t-flip-grid__item"
-        :data-value="item.value"
+    <div v-if="columnOptions" class="t-flip-grid__filters" role="group" :aria-label="columnsLabel">
+      <button
+        v-for="count in columnOptions"
+        :key="count"
+        type="button"
+        class="t-flip-grid__columns"
+        :aria-pressed="columns === count"
+        @click="setColumns(count)"
       >
-        <span v-if="item.icon" aria-hidden="true">{{ item.icon }}</span>
-        <span>{{ item.label }}</span>
-      </li>
-    </ul>
+        {{ count }}
+      </button>
+    </div>
+    <div class="t-flip-grid__stage">
+      <ul
+        ref="list"
+        class="t-flip-grid__list"
+        :data-columns="columns"
+        :style="columns ? { '--_columns': columns } : undefined"
+      >
+        <li
+          v-for="item in shown"
+          :key="item.value"
+          class="t-flip-grid__item"
+          :data-value="item.value"
+        >
+          <span v-if="item.icon" aria-hidden="true">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </li>
+      </ul>
+    </div>
   </div>
 </template>

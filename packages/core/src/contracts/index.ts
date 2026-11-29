@@ -175,6 +175,8 @@ export { burstContract, burstVariants } from './burst.contract.ts';
 export type { BurstVariantProps } from './burst.contract.ts';
 export { knobContract, knobVariants } from './knob.contract.ts';
 export type { KnobVariantProps } from './knob.contract.ts';
+export { cardDeckContract, cardDeckVariants } from './card-deck.contract.ts';
+export type { CardDeckVariantProps } from './card-deck.contract.ts';
 export { cardFanContract, cardFanVariants } from './card-fan.contract.ts';
 export type { CardFanVariantProps } from './card-fan.contract.ts';
 export { dropZoneContract, dropZoneVariants } from './drop-zone.contract.ts';

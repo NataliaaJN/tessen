@@ -76,6 +76,7 @@ export * from './components/signature/index.ts';
 export * from './components/progress-ring/index.ts';
 export * from './components/burst/index.ts';
 export * from './components/knob/index.ts';
+export * from './components/card-deck/index.ts';
 export * from './components/card-fan/index.ts';
 export * from './components/drop-zone/index.ts';
 export * from './components/scroll-fade/index.ts';

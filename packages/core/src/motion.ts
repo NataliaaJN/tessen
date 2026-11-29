@@ -288,3 +288,158 @@ export function scatter(count: number): number[] {
   while (gcd(step, count) !== 1) step++;
   return Array.from({ length: count }, (_, index) => (index * step) % count);
 }
+
+interface Box {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+interface FlipElement {
+  dataset: Record<string, string | undefined>;
+  style: { left: string; top: string; width: string; height: string };
+  innerHTML: string;
+  getBoundingClientRect(): Box;
+  getAnimations?(): { cancel(): void }[];
+  animate?(frames: object[], options: object): { onfinish: unknown; oncancel: unknown };
+  closest: ElementLike['closest'];
+  cloneNode(deep: boolean): unknown;
+  setAttribute(name: string, value: string): void;
+  removeAttribute(name: string): void;
+  remove(): void;
+}
+
+/** A list whose pieces are its direct children with `data-value`. A real element satisfies it. */
+export interface FlipList {
+  children: ArrayLike<unknown>;
+  getBoundingClientRect(): Box;
+}
+
+export interface FlipSnapshot {
+  /** Room the list takes in the page, including a height change still in flight. */
+  height: number;
+  items: Map<string, Box & { node: unknown }>;
+}
+
+type StyleGlobal = { getComputedStyle?: (element: unknown) => { marginBottom: string } };
+
+/** Strong ease-in-out: for things that are already on screen and travel. */
+export const FLIP_EASING = 'cubic-bezier(0.65, 0, 0.35, 1)';
+export const FLIP_MS = 500;
+/** The cascade stops growing here, so long lists do not drag. */
+const FLIP_STAGGER_STEPS = 8;
+
+const flipChildren = (list: FlipList) => Array.from(list.children) as FlipElement[];
+
+const boxIn = (element: FlipElement, origin: Box): Box => {
+  const rect = element.getBoundingClientRect();
+  return {
+    left: rect.left - origin.left,
+    top: rect.top - origin.top,
+    width: rect.width,
+    height: rect.height,
+  };
+};
+
+/**
+ * Where every piece is as seen now, including any movement in flight, so a change made half way
+ * through starts from there. Take it before changing the DOM.
+ */
+export function flipSnapshot(list: FlipList): FlipSnapshot {
+  const origin = list.getBoundingClientRect();
+  const items: FlipSnapshot['items'] = new Map();
+  for (const node of flipChildren(list)) {
+    const value = node.dataset['value'];
+    if (value !== undefined) items.set(value, { ...boxIn(node, origin), node });
+  }
+  const style = (globalThis as unknown as StyleGlobal).getComputedStyle?.(list);
+  return { height: origin.height + (parseFloat(style?.marginBottom ?? '') || 0), items };
+}
+
+/**
+ * Plays the change from `before` to the current DOM: pieces that stay travel and resize, new ones
+ * grow in, removed ones shrink out (as hidden copies) and what follows the list moves along.
+ * The pieces need `transform-origin: 0 0`.
+ */
+export function flipPlay(list: FlipList, before: FlipSnapshot, stagger = 40): void {
+  const element = list as unknown as FlipElement & { appendChild(node: unknown): unknown };
+  // Copies left by an earlier change go first: they carry no `data-value`.
+  for (const node of flipChildren(list)) if (node.dataset['value'] === undefined) node.remove();
+  const cells = flipChildren(list);
+  if (typeof element.animate !== 'function' || !motionAllowed(element)) return;
+  for (const node of [element, ...cells]) node.getAnimations?.().forEach((a) => a.cancel());
+
+  const origin = list.getBoundingClientRect();
+  const timing = { duration: FLIP_MS, easing: FLIP_EASING, fill: 'backwards' };
+  const hidden = { opacity: 0, scale: '0.6', transformOrigin: '50% 50%' };
+  const shown = { opacity: 1, scale: '1', transformOrigin: '50% 50%' };
+  const ratio = (a: number, b: number) => (a && b ? a / b : 1);
+  const stays = new Set<string>();
+
+  cells.forEach((cell, index) => {
+    const value = cell.dataset['value'] as string;
+    const delay = Math.min(index, FLIP_STAGGER_STEPS) * stagger;
+    const from = before.items.get(value);
+    if (!from) {
+      cell.animate?.([hidden, shown], { ...timing, delay });
+      return;
+    }
+    stays.add(value);
+    const to = boxIn(cell, origin);
+    cell.animate?.(
+      [
+        {
+          translate: `${from.left - to.left}px ${from.top - to.top}px`,
+          scale: `${ratio(from.width, to.width)} ${ratio(from.height, to.height)}`,
+        },
+        { translate: '0px 0px', scale: '1 1' },
+      ],
+      { ...timing, delay },
+    );
+  });
+
+  for (const [value, from] of before.items) {
+    if (stays.has(value)) continue;
+    const source = from.node as FlipElement;
+    const copy = source.cloneNode(false) as FlipElement;
+    copy.innerHTML = source.innerHTML;
+    copy.removeAttribute('data-value');
+    copy.setAttribute('data-leaving', '');
+    copy.setAttribute('aria-hidden', 'true');
+    Object.assign(copy.style, {
+      left: `${from.left}px`,
+      top: `${from.top}px`,
+      width: `${from.width}px`,
+      height: `${from.height}px`,
+    });
+    element.appendChild(copy);
+    const exit = copy.animate?.([shown, hidden], {
+      duration: FLIP_MS / 2,
+      easing: FLIP_EASING,
+      fill: 'forwards',
+    });
+    if (exit) exit.onfinish = exit.oncancel = () => copy.remove();
+    else copy.remove();
+  }
+
+  if (before.height !== origin.height) {
+    // The margin, not the height: resizing the grid itself would squash its rows on the way.
+    const room = `${before.height - origin.height}px`;
+    // As long as the last piece of the cascade, so none is left outside the room.
+    const duration =
+      FLIP_MS + Math.min(Math.max(cells.length - 1, 0), FLIP_STAGGER_STEPS) * stagger;
+    element.animate([{ marginBottom: room }, { marginBottom: '0px' }], { ...timing, duration });
+  }
+}
+
+/** Distance in px, or speed in px/ms, past which a dragged card leaves the top of its deck. */
+export const DECK_DISTANCE = 80;
+export const DECK_VELOCITY = 0.5;
+
+/** Whether a released drag sends the card to the back: far enough, or a quick flick. */
+export function deckRelease(dx: number, dy: number, ms: number): boolean {
+  const distance = Math.hypot(dx, dy);
+  const flick = distance > 12 && distance / Math.max(ms, 1) > DECK_VELOCITY;
+  return distance >= DECK_DISTANCE || flick;
+}

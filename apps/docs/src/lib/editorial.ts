@@ -365,6 +365,11 @@ export const editorial: Record<string, Editorial> = {
     instead: [["slider","la precisión importa más que el carácter."]],
     rules: ["Se arrastra en vertical y se maneja con las flechas."],
   },
+  "card-deck": {
+    use: "Recorre un mazo de tarjetas arrastrando la de arriba hasta el fondo.",
+    instead: [["card-stack","hay que ver todos los avisos a la vez."]],
+    rules: ["Una idea por tarjeta, con título corto."],
+  },
   "card-fan": {
     use: "Presenta pocas opciones como una mano de cartas.",
     instead: [["radio-group","es un formulario."]],

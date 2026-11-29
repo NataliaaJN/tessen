@@ -28,7 +28,7 @@ const GROUPS: { id: string; title: string; lead: string; slugs: string[] }[] = [
     id: 'puntero',
     title: 'Puntero y profundidad',
     lead: 'Respuestas a la posición del ratón y a la perspectiva.',
-    slugs: ['spotlight-card', 'magnetic', 'dock', 'flip-card', 'compare-slider', 'foil', 'card-fan', 'knob', 'pointer-trail', 'radial-gallery'],
+    slugs: ['spotlight-card', 'magnetic', 'dock', 'flip-card', 'compare-slider', 'foil', 'card-fan', 'card-deck', 'knob', 'pointer-trail', 'radial-gallery'],
   },
   {
     id: 'accion',

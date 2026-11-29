@@ -26,6 +26,7 @@ import {
   WeightWave,
   BorderBeam,
   Burst,
+  CardDeck,
   CardFan,
   DropZone,
   Foil,
@@ -52,7 +53,7 @@ import {
   Typewriter,
   Veil,
 } from '@tessen-ui/react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 
 const tools = [
   { value: 'draw', label: 'Anotar', icon: '✏️' },
@@ -157,6 +158,19 @@ export const motionPreviews: Record<string, () => ReactNode> = {
       <Button>Celebrar</Button>
     </Burst>
   ),
+  'card-deck': () => (
+    <CardDeck
+      nextLabel="Siguiente"
+      previousLabel="Anterior"
+      style={{ '--t-card-deck-width': '9rem', '--t-card-deck-height': '8rem' } as CSSProperties}
+      items={[
+        { value: 'idea', title: 'Idea', description: 'Arrástrame' },
+        { value: 'form', title: 'Forma', description: 'Y a por otra' },
+        { value: 'detail', title: 'Detalle', description: 'Con un gesto' },
+        { value: 'ship', title: 'Entrega', description: 'Vuelta a empezar' },
+      ]}
+    />
+  ),
   'card-fan': () => (
     <CardFan
       aria-label="Mano de opciones"
@@ -212,7 +226,9 @@ export const motionPreviews: Record<string, () => ReactNode> = {
   'flip-grid': () => (
     <FlipGrid
       allLabel="Todo"
-      style={{ inlineSize: 250 }}
+      columnsLabel="Columnas"
+      columnOptions={[3, 2]}
+      style={{ inlineSize: 220 }}
       items={[
         { value: 'paper', label: 'Papel', group: 'Materia' },
         { value: 'grid', label: 'Retícula', group: 'Forma' },

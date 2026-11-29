@@ -58,7 +58,7 @@
 .doc li:not(.demo *)::marker {
   color: var(--x-accent);
 }
-.doc li:not(.demo *) {
+.doc li:not(.demo *, .piece *) {
   margin-block: 0.35rem;
 }
 .doc code:not(.demo *) {

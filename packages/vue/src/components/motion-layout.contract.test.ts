@@ -7,6 +7,7 @@ import {
   logoCarouselContract,
   preloaderContract,
   flipGridContract,
+  cardDeckContract,
   floatingMenuContract,
   underlayNavContract,
   slideshowContract,
@@ -25,6 +26,7 @@ import {
   TLogoCarousel,
   TPreloader,
   TFlipGrid,
+  TCardDeck,
   TFloatingMenu,
   TUnderlayNav,
   TSlideshow,
@@ -77,6 +79,20 @@ const cases: [Parameters<typeof runContract>[0], Component, VueAdapterOptions][]
       props: { progress: 40, label: 'Loading' },
       labelAs: 'none',
       slots: { default: 'Your workspace is ready' },
+    },
+  ],
+  [
+    cardDeckContract,
+    TCardDeck,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', title: 'One' },
+          { value: 'two', title: 'Two' },
+          { value: 'three', title: 'Three' },
+        ],
+      },
     },
   ],
   [

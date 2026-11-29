@@ -7,6 +7,7 @@ import {
   logoCarouselContract,
   preloaderContract,
   flipGridContract,
+  cardDeckContract,
   floatingMenuContract,
   underlayNavContract,
   slideshowContract,
@@ -25,6 +26,7 @@ import {
   LogoCarousel,
   Preloader,
   FlipGrid,
+  CardDeck,
   FloatingMenu,
   UnderlayNav,
   Slideshow,
@@ -76,6 +78,20 @@ const cases: [Parameters<typeof runContract>[0], unknown, ReactAdapterOptions][]
     {
       labelAs: 'none',
       props: { progress: 40, label: 'Loading', children: 'Your workspace is ready' },
+    },
+  ],
+  [
+    cardDeckContract,
+    CardDeck,
+    {
+      labelAs: 'none',
+      props: {
+        items: [
+          { value: 'one', title: 'One' },
+          { value: 'two', title: 'Two' },
+          { value: 'three', title: 'Three' },
+        ],
+      },
     },
   ],
   [
