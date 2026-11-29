@@ -1,5 +1,4 @@
 import {
-  PRESETS,
   ThemeError,
   auditTheme,
   decodeTheme,
@@ -13,12 +12,13 @@ import type { Theme } from '@tessen-ui/theme';
 import { computed, reactive, watch } from 'vue';
 import { contrastPairs, tokenData } from './data';
 import * as H from './history';
+import { STARTER, STUDIO_PRESETS } from './presets';
 import { loadDraft, loadSaved, newId, persistDraft, persistSaved } from './storage';
 import type { SavedTheme } from './storage';
 
 export type Scene = 'components' | 'forms' | 'dashboard' | 'landing' | 'typography';
 export type Viewport = 'fluid' | 'tablet' | 'mobile';
-export type Panel = 'quick' | 'advanced';
+export type Panel = 'themes' | 'quick' | 'advanced';
 
 export interface Notice {
   kind: 'info' | 'error' | 'success';
@@ -39,12 +39,12 @@ function fromUrl(): Theme | null {
 }
 
 const shared = fromUrl();
-const initial = shared ?? loadDraft() ?? defaultTheme();
+const initial = shared ?? loadDraft() ?? STARTER.theme;
 
 export const studio = reactive({
   history: H.createHistory(initial, shared ? 'Tema compartido' : 'Inicio'),
   saved: loadSaved() as SavedTheme[],
-  panel: 'quick' as Panel,
+  panel: 'themes' as Panel,
   scene: 'components' as Scene,
   viewport: 'fluid' as Viewport,
   /** Show the base theme instead of the edited one (THS-07). */
@@ -95,7 +95,7 @@ export function reset(): void {
 }
 
 export function applyPreset(id: string): void {
-  const preset = PRESETS.find((p) => p.id === id);
+  const preset = STUDIO_PRESETS.find((p) => p.id === id);
   if (!preset) return;
   studio.history = H.commit(studio.history, clone(preset.theme), `Preset ${preset.label}`);
 }
