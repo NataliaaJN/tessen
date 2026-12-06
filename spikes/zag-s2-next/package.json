@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@tessen-ui/spike-zag-s2": "workspace:*",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

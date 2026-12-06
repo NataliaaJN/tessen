@@ -12,7 +12,7 @@
     "ssr": "playwright test -c playwright.ssr.config.ts"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@tessen-ui/react": "workspace:*",
     "@tessen-ui/styles": "workspace:*",
     "@tessen-ui/tsconfig": "workspace:*",
