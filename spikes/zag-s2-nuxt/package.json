@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@tessen-ui/spike-zag-s2": "workspace:*",
-    "nuxt": "4.7.0",
+    "nuxt": "4.7.1",
     "vue": "catalog:"
   }
 }
